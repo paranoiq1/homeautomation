@@ -1,0 +1,21 @@
+# Sekrety: nigdy do repo
+secrets.yaml
+.env
+*.env
+flows_cred.json
+.flows_cred.json.backup
+coordinator_backup.json
+database.db
+*.db
+*.db-shm
+*.db-wal
+passwd
+*.pem
+*.key
+# EMS-ESP: eksport ustawień zawiera hasła
+ems-esp-settings*.json
+emsesp_settings*.json
+# Śmieci
+.DS_Store
+*.swp
+__pycache__/

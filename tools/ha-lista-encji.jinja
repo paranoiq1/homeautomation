@@ -1,0 +1,6 @@
+{#- Home Assistant → Narzędzia deweloperskie → Szablon. Wklej całość, skopiuj wynik z prawej strony. -#}
+{#- Kolumny: entity_id | stan | jednostka | nazwa | integracja/platforma (o ile znana) -#}
+liczba encji: {{ states | count }}
+{% for s in states | sort(attribute='entity_id') -%}
+{{ s.entity_id }} | {{ s.state | truncate(40, true, '…') }} | {{ s.attributes.unit_of_measurement | default('') }} | {{ s.attributes.friendly_name | default('') }} | {{ device_attr(s.entity_id, 'manufacturer') or '' }} {{ device_attr(s.entity_id, 'model') or '' }}
+{% endfor %}

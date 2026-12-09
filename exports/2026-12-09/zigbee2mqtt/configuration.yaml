@@ -1,0 +1,144 @@
+permit_join: true
+homeassistant:
+  enabled: true
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mqtt
+  user: mqtt_user
+  password: 
+  discovery: true
+  discovery_prefix: ha
+  force_disable_retain: false
+  keepalive: 60
+  reject_unauthorized: true
+  version: 4
+serial:
+  port: tcp://192.168.1.41:6638
+  baudrate: 115200
+  adapter: zstack
+advanced:
+  log_level: info
+  transmit_power: 20
+version: 4
+external_converters:
+  - external_extensions/fut089z.js
+frontend:
+  enabled: true
+ota:
+  zigbee_ota_override_index_location: my_index.json
+devices:
+  '0xa4c138d84c596863':
+    friendly_name: oswietlenie-przedpokoj-podlogowe
+    icon: device_icons/00aff844fb6d31365b64627d124bb560.png
+  '0xa4c138d2acdc6ac0':
+    friendly_name: oswietlenie-schody-lampa
+    icon: device_icons/00aff844fb6d31365b64627d124bb560.png
+  '0xa4c13881fc9a2b3b':
+    friendly_name: '[OŚWIETLENIE][SYPIALNIA] Lampa główna'
+  '0xa4c13825efa3688a':
+    friendly_name: oswietlenie-lazienka-lampa
+    icon: device_icons/00aff844fb6d31365b64627d124bb560.png
+  '0xa4c138f256d3ad59':
+    friendly_name: oswietlenie-bawialnia-lampa
+    state_action: true
+    icon: device_icons/16f8d8cc397b0be7cb28911c9eda3d6e.png
+  '0xa4c1383d31460b41':
+    friendly_name: oswietlenie-spizarnia-lampa
+    icon: device_icons/16f8d8cc397b0be7cb28911c9eda3d6e.png
+  '0xa4c13852c6b4ab1d':
+    friendly_name: gniazdko-kuchnia-zamrazarka
+    icon: device_icons/7f6be149e188b9d7b0fda29fb638249d.png
+  '0xa4c138e7fe45dfd4':
+    friendly_name: gniazdko-kuchnia-piekarnik
+    icon: device_icons/7f6be149e188b9d7b0fda29fb638249d.png
+  '0xa4c1381e96eee083':
+    friendly_name: gniazdko-kuchnia-lodowka
+    icon: device_icons/7f6be149e188b9d7b0fda29fb638249d.png
+  '0x54ef4410000d6bb0':
+    friendly_name: czujnik-salon-lux_outdoor
+    icon: device_icons/956bdca587d0b5a2cd6200ffdcb3e3d1.png
+  '0x04cf8cdf3c8a21d6':
+    friendly_name: czujnik-salon-lux_indoor
+    illuminance_raw: true
+    icon: device_icons/956bdca587d0b5a2cd6200ffdcb3e3d1.png
+  '0x003c84fffeabbbfb':
+    friendly_name: '0x003c84fffeabbbfb'
+  '0xa4c138330377ae72':
+    friendly_name: czujnik-spizarnia-kontaktron
+    icon: device_icons/67d8a38ea355da6e701908018fd64f87.png
+  '0xa4c13880c6164fc9':
+    friendly_name: oswietlenie-kotlownia-lampa
+    icon: device_icons/16f8d8cc397b0be7cb28911c9eda3d6e.png
+  '0xa4c138bad6d8269b':
+    friendly_name: gniazdko-kotlownia-ogrzewanie
+    icon: device_icons/7f6be149e188b9d7b0fda29fb638249d.png
+  '0xa4c13870647fd85b':
+    friendly_name: gniazdko-kotlownia-odkurzacz
+    icon: device_icons/7f6be149e188b9d7b0fda29fb638249d.png
+  '0xa4c138363e8658f8':
+    friendly_name: oswietlenie-sypialniamala-biurko
+  '0xa4c13883996f4e90':
+    friendly_name: oswietlenie-sypialniamala-niebo
+  '0x6c5cb1fffefabcd7':
+    friendly_name: pilot-kotlownia-zaluzje
+    icon: device_icons/ade03d77fed4efe5f2f6d9cbdd7e4bd2.png
+  '0xa4c1385af58aad51':
+    friendly_name: gniazdko-sypialniamala-szafa
+    icon: device_icons/00aff844fb6d31365b64627d124bb560.png
+  '0xa4c13811e18bf63d':
+    friendly_name: gniazdko-sypialniamala-polki
+    icon: device_icons/00aff844fb6d31365b64627d124bb560.png
+  '0xa4c13897c76cadfa':
+    friendly_name: gniazdko-sypialniamala-lozko
+    icon: device_icons/00aff844fb6d31365b64627d124bb560.png
+  '0xa4c1386fbc126ce1':
+    friendly_name: gniazdko-przedpokoj-domofon
+    icon: device_icons/00aff844fb6d31365b64627d124bb560.png
+  '0xa4c1383c371b100f':
+    friendly_name: oswietlenie-sypialniamala-wlacznik_dol
+    icon: device_icons/ade03d77fed4efe5f2f6d9cbdd7e4bd2.png
+  '0xa4c1383bd0c6e369':
+    friendly_name: oswietlenie-kuchnia-led
+    icon: device_icons/1f6aa14592b3be7dce1dd9369ff5a1cc.png
+  '0xa4c1383ba058a5a7':
+    friendly_name: oswietlenie-sypialniamala-lampka_nocna_dol
+    icon: device_icons/1f6aa14592b3be7dce1dd9369ff5a1cc.png
+  '0xa4c138d9318385fa':
+    friendly_name: oswietlenie-sypialniamala-biurko2
+    icon: device_icons/1f6aa14592b3be7dce1dd9369ff5a1cc.png
+  '0xf4b3b1fffec53a43':
+    friendly_name: oswietlenie-sypialniamala-wlacznik_remote1
+    icon: device_icons/343d4f27640cbcb1efebbc9a5e3c1c17.png
+  '0x70ac08fffe95ca7b':
+    friendly_name: oswietlenie-lazienka-wlacznik_remote
+    icon: device_icons/343d4f27640cbcb1efebbc9a5e3c1c17.png
+    homeassistant: {}
+    optimistic: true
+    retain: true
+  '0xb43a31fffe101bad':
+    friendly_name: oswietlenie-bawialnia-wlacznik_remote
+    icon: device_icons/343d4f27640cbcb1efebbc9a5e3c1c17.png
+  '0xa4c138a31ee53d38':
+    friendly_name: gniazdko-kuchnia-ekspres
+    icon: device_icons/7f6be149e188b9d7b0fda29fb638249d.png
+  '0xb43a31fffe10101b':
+    friendly_name: oswietlenie-sypialniamala-wlacznik_remote2
+    icon: device_icons/343d4f27640cbcb1efebbc9a5e3c1c17.png
+  '0xbc026efffe7a4f71':
+    friendly_name: oswietlenie-sypialniamala-wlacznik_remote3
+    icon: device_icons/81724e85577470921fd124f98bb93d82.png
+  '0xa4c138c5b2c77d9e':
+    friendly_name: oswietlenie-sypialniamala-niebo2
+    icon: device_icons/d06bca045b293617daa1e4a58c77d24e.png
+  '0xa4c1389659e68bfb':
+    friendly_name: czujnik-kotlownia-kontaktron
+  '0xa4c138c64a72759f':
+    friendly_name: gniazdko-kotlownia-rack
+  '0xa4c138c23228f7ac':
+    friendly_name: przedpokoj-dzwonek
+groups:
+  '1000':
+    friendly_name: '[SALON][OŚWIETLENIE] Lampa główna'
+blocklist: []
+availability:
+  enabled: true

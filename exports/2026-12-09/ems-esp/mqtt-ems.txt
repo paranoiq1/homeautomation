@@ -1,0 +1,44 @@
+ems/boiler_data
+{"reset":"","chimneysweeper":"","heatingoff":"off","heatingactive":"off","tapwateractive":"off","selflowtemp":34,"heatingpumpmod":100,"outdoortemp":-3.7,"curflowtemp":37.7,"syspress":0.9,"headertemp":37.7,"exhausttemp":0,"burngas":"off","flamecurr":0,"fanwork":"off","ignwork":"off","burnmaxpower":100,"burnminperiod":10,"absburnpow":0,"heatblock":38.2,"boilhyston":-8,"boilhystoff":6,"curveon":"on","curvebase":50,"curveend":65,"summertemp":16,"nofrostmode":"off","nofrosttemp":5,"heatingactivated":"on","heatingtemp":55,"heatingpump":"on","pumpmodmax":100,"pumpmodmin":80,"pumpcharacter":"proportional","selburnpow":100,"curburnpow":0,"burnstarts":24881,"burnworkmin":555296,"burn2workmin":0,"heatworkmin":504225,"heatstarts":16426,"ubauptime":1684972,"lastcode":" --(2964) 08.12.2026 23:21 - 08.12.2026 23:22","servicecode":"--","servicecodenumber":200,"maintenance":"date","maintenancetime":6000,"maintenancedate":"24.11.2025","emergencyops":"off","emergencytemp":60,"pc0flow":0,"meterheat":0,"gasmeterheat":26625.8,"nompower":15,"nrgtotal":1308.92,"nrgheat":1087.97}
+
+ems/boiler_data_dhw
+{"meter":0,"gasmeter":6612.1,"settemp":40,"seltemp":55,"seltemplow":40,"seltempsingle":54,"comfort1":"high comfort","flowtempoffset":30,"chargeoptimization":"off","maxtemp":70,"circpump":"off","hyston":-4,"hystoff":0,"disinfectiontemp":60,"circmode":"off","circ":"off","curtemp":59.9,"curtemp2":59.9,"curflow":0,"activated":"on","onetime":"off","disinfecting":"off","charging":"off","recharging":"off","tempok":"off","3wayvalve":"off","starts":8455,"workm":51071,"nrg":220.95}
+
+ems/thermostat_data
+{"lastcode":" --(2964) 08.12.2026 23:22-08.12.2026 23:22","datetime":"09.12.2026 21:13","intoffset":-1.4,"floordry":"off","dampedoutdoortemp":-2.3,"floordrytemp":0,"building":"medium","minexttemp":-13,"damping":"on","solar":"off"}
+
+ems/thermostat_data_hc1
+{"seltemp":19,"currtemp":21.4,"haclimate":"roomTemp","mode":"manual","modetype":"comfort","ecotemp":15,"manualtemp":19,"comforttemp":17.5,"summertemp":16,"designtemp":50,"offsettemp":0,"baseflowtemp":30,"maxflowtemp":60,"roominfluence":3,"roominflfactor":4,"curroominfl":0,"nofrostmode":"outdoor","nofrosttemp":5,"targetflowtemp":0,"heatingtype":"radiator","summersetmode":"winter","summermode":"winter","vacationmode":"off","controlmode":"room","program":"prog 1","tempautotemp":-1,"cooltemp":0,"fastheatup":0,"switchonoptimization":"off","reducemode":"reduce","noreducetemp":-31,"reducetemp":0,"coolingon":"off","hpmode":"heating","control":"RC200","remotetemp":null,"remotehum":null,"switchprogmode":"level","redthreshold":17,"solarinfl":0,"currsolarinfl":0,"heatingpid":"medium","pumpopt":"on","inttime":16,"rftemp":21.4}
+
+ems/thermostat_data_hc2
+{"seltemp":21,"currtemp":21.5,"haclimate":"roomTemp","mode":"manual","modetype":"comfort","ecotemp":21,"manualtemp":21,"comforttemp":22,"summertemp":16,"designtemp":39,"offsettemp":0,"baseflowtemp":20,"maxflowtemp":36,"roominfluence":3,"roominflfactor":4,"curroominfl":-1.5,"nofrostmode":"outdoor","nofrosttemp":5,"targetflowtemp":29,"heatingtype":"floor","summersetmode":"auto","summermode":"winter","vacationmode":"off","controlmode":"outside basepoint","program":"prog 2","tempautotemp":21,"cooltemp":0,"fastheatup":1,"switchonoptimization":"off","reducemode":"outdoor","noreducetemp":-31,"reducetemp":0,"coolingon":"off","hpmode":"heating","control":"RC310","remotetemp":null,"remotehum":null,"switchprogmode":"absolute","redthreshold":19,"solarinfl":0,"currsolarinfl":0,"heatingpid":"medium","pumpopt":"on","inttimefloor":250}
+
+ems/thermostat_data_dhw
+{"mode":"own prog","circmode":"own prog","chargeduration":15,"charge":"off","extra":"off","disinfecting":"off","disinfectday":"tu","disinfecttime":420,"dailyheating":"off","dailyheattime":120}
+
+ems/mixer_data_hc1
+{"valvestatus":0,"flowsettemp":0,"pumpstatus":"on","activated":"off","valvesettime":120,"flowtempoffset":5}
+
+ems/mixer_data_hc2
+{"flowtemphc":26.1,"valvestatus":37,"flowsettemp":29,"pumpstatus":"on","activated":"on","valvesettime":120,"flowtempoffset":5}
+
+ems/heartbeat
+{"bus_status":"connected","uptime":"000+12:07:01.473","uptime_sec":43621,"rxreceived":101085,"rxfails":2,"txreads":22302,"txwrites":6,"txfails":0,"mqttcount":45291,"mqttfails":0,"mqttreconnects":3,"apicalls":0,"apifails":0,"sensorreads":8754,"sensorfails":0,"freemem":152,"max_alloc":107,"rssi":-46,"wifistrength":100,"wifireconnects":0}
+
+ems/temperaturesensor_data
+{"gateway_temperature":33.8}
+
+ems/analogsensor_data
+{"core_voltage":3.36,"supply_voltage":12.51,"led":"off"}
+
+ems/heating_active
+off
+
+ems/tapwater_active
+off
+
+ems/shower_active
+off
+
+ems/shower_data
+{"duration":565}

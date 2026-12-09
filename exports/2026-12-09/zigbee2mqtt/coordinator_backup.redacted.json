@@ -1,0 +1,722 @@
+{
+  "metadata": {
+    "format": "zigpy/open-coordinator-backup",
+    "version": 1,
+    "source": "zigbee-herdsman@3.4.11",
+    "internal": {
+      "date": "2026-12-05T20:53:30.703Z",
+      "znpVersion": 1
+    }
+  },
+  "stack_specific": {
+    "zstack": {
+      "tclk_seed": "<REDACTED>"
+    }
+  },
+  "coordinator_ieee": "00124b002e143dfd",
+  "pan_id": "1a62",
+  "extended_pan_id": "00124b002e143dfd",
+  "nwk_update_id": 0,
+  "security_level": 5,
+  "channel": 11,
+  "channel_mask": [
+    11
+  ],
+  "network_key": {
+    "key": "<REDACTED>",
+    "sequence_number": 0,
+    "frame_counter": 47948640
+  },
+  "devices": [
+    {
+      "nwk_address": "a824",
+      "ieee_address": "a4c1385a139727ac",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 286
+      }
+    },
+    {
+      "nwk_address": "be70",
+      "ieee_address": "a4c138cac90f1d94",
+      "is_child": false
+    },
+    {
+      "nwk_address": "1564",
+      "ieee_address": "a4c13815f3bb8c9e",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 224
+      }
+    },
+    {
+      "nwk_address": "964c",
+      "ieee_address": "a4c1382efc77d8e9",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "4a84",
+      "ieee_address": "a4c1388b250dc845",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "3fd9",
+      "ieee_address": "a4c138977903b49d",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 220
+      }
+    },
+    {
+      "nwk_address": "7e0a",
+      "ieee_address": "a4c13836b2f6e6dc",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "7cb0",
+      "ieee_address": "a4c138981e3c4cfa",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "653e",
+      "ieee_address": "a4c138e889303a77",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "1609",
+      "ieee_address": "a4c13837b9762d81",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "ad5f",
+      "ieee_address": "a4c1384cb9f14c1f",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "796",
+      "ieee_address": "a4c138bea6a1f365",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "8c15",
+      "ieee_address": "a4c13817bd2a8181",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "6cf0",
+      "ieee_address": "a4c1387581dda9af",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "2977",
+      "ieee_address": "a4c138be59ea9d3d",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "d051",
+      "ieee_address": "a4c1384c46767c9f",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 219
+      }
+    },
+    {
+      "nwk_address": "6296",
+      "ieee_address": "a4c138797567c2f8",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "860e",
+      "ieee_address": "a4c13844229e7b14",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 77
+      }
+    },
+    {
+      "nwk_address": "201e",
+      "ieee_address": "a4c13825e104e776",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "f71c",
+      "ieee_address": "a4c13816f84eefdd",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "6b1b",
+      "ieee_address": "a4c1381236d593f5",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "fa42",
+      "ieee_address": "a4c138ace5770c24",
+      "is_child": false
+    },
+    {
+      "nwk_address": "a67a",
+      "ieee_address": "003c84fffec26c4f",
+      "is_child": false
+    },
+    {
+      "nwk_address": "776",
+      "ieee_address": "a4c138ac8d2c17b0",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 77
+      }
+    },
+    {
+      "nwk_address": "a72a",
+      "ieee_address": "a4c138430ba57d06",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "4eb6",
+      "ieee_address": "a4c138d84c596863",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "a4f0",
+      "ieee_address": "54ef4410000d6bb0",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "1202",
+      "ieee_address": "a4c138ef81ec16d1",
+      "is_child": false
+    },
+    {
+      "nwk_address": "7932",
+      "ieee_address": "04cf8cdf3c8a21d6",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 0
+      }
+    },
+    {
+      "nwk_address": "100",
+      "ieee_address": "a4c1381036fa675b",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "46cf",
+      "ieee_address": "a4c13874200f1c72",
+      "is_child": false
+    },
+    {
+      "nwk_address": "c69a",
+      "ieee_address": "a4c138d2acdc6ac0",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "d3a9",
+      "ieee_address": "a4c13831564d4c76",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "c828",
+      "ieee_address": "a4c1381f176d395a",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 77
+      }
+    },
+    {
+      "nwk_address": "758b",
+      "ieee_address": "a4c1389313c9782c",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "e335",
+      "ieee_address": "a4c1385141c40ed0",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 214
+      }
+    },
+    {
+      "nwk_address": "45c8",
+      "ieee_address": "a4c13825efa3688a",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 16819558,
+        "tx_counter": 211
+      }
+    },
+    {
+      "nwk_address": "b575",
+      "ieee_address": "a4c138f256d3ad59",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "2242",
+      "ieee_address": "a4c1383d31460b41",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 198
+      }
+    },
+    {
+      "nwk_address": "154",
+      "ieee_address": "a4c13852c6b4ab1d",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "49a3",
+      "ieee_address": "a4c138e7fe45dfd4",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "836f",
+      "ieee_address": "a4c1381e96eee083",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "5b5d",
+      "ieee_address": "a4c138eb6d87dd72",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 209
+      }
+    },
+    {
+      "nwk_address": "fb55",
+      "ieee_address": "a4c138330377ae72",
+      "is_child": true,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 0
+      }
+    },
+    {
+      "nwk_address": "2619",
+      "ieee_address": "a4c138747e09b953",
+      "is_child": false
+    },
+    {
+      "nwk_address": "2436",
+      "ieee_address": "a4c138a7399b4763",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 198
+      }
+    },
+    {
+      "nwk_address": "cf1d",
+      "ieee_address": "a4c1389659e68bfb",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 0
+      }
+    },
+    {
+      "nwk_address": "d5d8",
+      "ieee_address": "00124b002933b2b9",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 198
+      }
+    },
+    {
+      "nwk_address": "1f0a",
+      "ieee_address": "a4c13880c6164fc9",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 198
+      }
+    },
+    {
+      "nwk_address": "e8d5",
+      "ieee_address": "70b3d52b6004cd3f",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 165
+      }
+    },
+    {
+      "nwk_address": "122c",
+      "ieee_address": "70b3d52b6004b58b",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "7484",
+      "ieee_address": "a4c138bad6d8269b",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 165
+      }
+    },
+    {
+      "nwk_address": "b9a",
+      "ieee_address": "a4c13870647fd85b",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 165
+      }
+    },
+    {
+      "nwk_address": "3f98",
+      "ieee_address": "94deb8fffec55758",
+      "is_child": false
+    },
+    {
+      "nwk_address": "5de2",
+      "ieee_address": "a4c138c5b2c77d9e",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 110
+      }
+    },
+    {
+      "nwk_address": "1957",
+      "ieee_address": "a4c13866d77f8805",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 154
+      }
+    },
+    {
+      "nwk_address": "f680",
+      "ieee_address": "6c5cb1fffefabcd7",
+      "is_child": true,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 0
+      }
+    },
+    {
+      "nwk_address": "e34f",
+      "ieee_address": "a4c1385af58aad51",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 154
+      }
+    },
+    {
+      "nwk_address": "1652",
+      "ieee_address": "a4c13811e18bf63d",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 154
+      }
+    },
+    {
+      "nwk_address": "afa2",
+      "ieee_address": "a4c13897c76cadfa",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 154
+      }
+    },
+    {
+      "nwk_address": "92a7",
+      "ieee_address": "a4c1383bd0c6e369",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "2b1c",
+      "ieee_address": "a4c1386fbc126ce1",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 154
+      }
+    },
+    {
+      "nwk_address": "c41f",
+      "ieee_address": "a4c1383c371b100f",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "53f6",
+      "ieee_address": "f4b3b1fffec53a43",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 0
+      }
+    },
+    {
+      "nwk_address": "16bf",
+      "ieee_address": "a4c138d9318385fa",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "f83",
+      "ieee_address": "a4c138641f55b3a1",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "6c53",
+      "ieee_address": "70ac08fffe95ca7b",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "81bb",
+      "ieee_address": "b43a31fffe101bad",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 0
+      }
+    },
+    {
+      "nwk_address": "f72b",
+      "ieee_address": "a4c138a31ee53d38",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "ad6c",
+      "ieee_address": "a4c1383ba058a5a7",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "e069",
+      "ieee_address": "b43a31fffe10101b",
+      "is_child": false,
+      "link_key": {
+        "key": "<REDACTED>",
+        "rx_counter": 0,
+        "tx_counter": 143
+      }
+    },
+    {
+      "nwk_address": "ebe4",
+      "ieee_address": "bc026efffe7a4f71",
+      "is_child": false
+    },
+    {
+      "nwk_address": "a07b",
+      "ieee_address": "a4c138d9ae3f4f0a",
+      "is_child": false
+    },
+    {
+      "nwk_address": "ea34",
+      "ieee_address": "a4c138c7024cdc7b",
+      "is_child": false
+    }
+  ]
+}

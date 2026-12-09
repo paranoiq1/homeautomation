@@ -1,0 +1,193 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Oswietlenie-kotlownia",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "input_kontaktron",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "Kotlownia Kontaktron",
+        "topic": "zigbee2mqtt/czujnik-kotlownia-kontaktron",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 120,
+        "y": 280,
+        "wires": [
+            [
+                "switch_contact",
+                "61ccf5201f5fa110"
+            ]
+        ]
+    },
+    {
+        "id": "switch_contact",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Open or Closed?",
+        "property": "payload.contact",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "false"
+            },
+            {
+                "t": "true"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 380,
+        "y": 280,
+        "wires": [
+            [
+                "turn_on"
+            ],
+            [
+                "turn_off"
+            ]
+        ]
+    },
+    {
+        "id": "turn_on",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Set ON",
+        "func": "return {\n    payload: { state: \"ON\" }\n};",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 240,
+        "wires": [
+            [
+                "mqtt_light",
+                "auto_off_timer",
+                "61ccf5201f5fa110"
+            ]
+        ]
+    },
+    {
+        "id": "turn_off",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Set OFF",
+        "func": "return {\n    payload: { state: \"OFF\" }\n};",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 320,
+        "wires": [
+            [
+                "mqtt_light",
+                "61ccf5201f5fa110"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_light",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "Kotlownia Light",
+        "topic": "zigbee2mqtt/oswietlenie-kotlownia-lampa/set",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "aef2564a59ab60e2",
+        "x": 840,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "auto_off_timer",
+        "type": "trigger",
+        "z": "f6f2187d.f17ca8",
+        "name": "Auto OFF after 5 min",
+        "op1": "",
+        "op2": "{\"state\":\"OFF\"}",
+        "op1type": "nul",
+        "op2type": "json",
+        "duration": "5",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "min",
+        "reset": "payload.state",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 610,
+        "y": 380,
+        "wires": [
+            [
+                "mqtt_light",
+                "61ccf5201f5fa110"
+            ]
+        ]
+    },
+    {
+        "id": "61ccf5201f5fa110",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 15",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "aef2564a59ab60e2",
+        "type": "mqtt-broker",
+        "name": "mqtt_broker",
+        "broker": "mqtt",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "rekuperator/status",
+        "willQos": "1",
+        "willRetain": "true",
+        "willPayload": "offline",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
