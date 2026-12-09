@@ -1,0 +1,49 @@
+# Urządzenia Shelly z eksportu DHCP UniFi (9.12.2026). Lista dla tools/zbierz-shelly.sh:
+#   ./tools/zbierz-shelly.sh -f tools/shelly-ip.txt
+# Kolumny po IP to tylko komentarz (skrypt bierze pierwszą kolumnę).
+# Format: IP  model  prefiks MQTT (z ruchu MQTT; "-" = nie publikuje albo nie dopasowano)  nazwa w DHCP  [dzierżawa]
+#
+# Bramki BLU (głowice i czujniki BT): najważniejsze dla ogrzewania
+192.168.1.81    shellyblugwg3   sterownik-antresola-bluetooth       shellyblugwg3-8cbfeaa68438     [stała]
+192.168.1.225   shellyblugwg3   sterownik-rekuperator-bluetooth     shellyblugwg3-b08184e6da9c     [DYNAMICZNA]
+#
+# Oświetlenie
+192.168.1.37    shellyplus1     oswietlenie-sypialniamala-awaryjne  (bez nazwy)                    [DYNAMICZNA]
+192.168.1.59    shellyplus2pm   oswietlenie-kuchnia-led             oświetlenie-kuchnia-pusty      [stała]
+192.168.1.61    shellydimmerg3  -                                   oświetlenie-sypialnia-lampa    [DYNAMICZNA]
+192.168.1.63    shellydimmer2   -  (Gen1)                           Shelly dimmer - Salon          [stała]
+192.168.1.66    shelly1minig3   -                                   (bez nazwy)                    [DYNAMICZNA]
+192.168.1.67    shellyplus2pm   oswietlenie-kuchnia                 oświetlenie-kuchnia-szyna      [stała]
+192.168.1.68    shelly1minig3   -                                   oswietlenie-schowek-lampy      [stała]
+192.168.1.69    shelly1minig3   -                                   oświetlenie -kuchnia-lampki    [stała]
+192.168.1.70    shellyplus1     - (prawdop. oswietlenie-salon-stol) oswietlenie-salon-stol         [stała]
+192.168.1.71    shellyplusi4    - (prawdop. akcje-salon-stol)       Shelly i4 Salon stół           [stała]
+192.168.1.73    shellyplus2pm   oswietlenie-antresola               oswietlenie-antresola-lampy2   [stała]
+192.168.1.75    shellyplus2pm   oswietlenie-sypialniamala-lampa (!) oswietlenie-salon-ledy         [stała]
+192.168.1.77    shellydimmerg3  oswietlenie-salon-szyna             oswietlenie-salon-szyna        [stała]
+192.168.1.79    shellyplus1     -                                   oswietlenie-sypialnia-lampa    [stała]
+192.168.1.82    shellyplus1     -                                   oswietlenie-sypialniamala-lampa [stała]
+192.168.1.239   shelly1minig3   - (prawdop. oswietlenie-przedpokoj-lampa) oswietlenie-przedpokoj-lampa [stała]
+#
+# Żaluzje
+192.168.1.51    shellyplus2pm   zaluzje-sypialniamala               zaluzje-sypialniamala-1        [stała]
+192.168.1.52    shellyplus2pm   zaluzje-sypialnia-lewa              Żaluzje sypialnia lewa         [stała]
+192.168.1.53    shellyplus2pm   zaluzje-sypialnia-srodkowa          Żaluzje sypialnia środek       [stała]
+192.168.1.54    shellyplus2pm   zaluzje-sypialnia-prawa             Żaluzje sypialnia prawa        [stała]
+192.168.1.55    shellyplus2pm   zaluzje-salon-lewa                  Żaluzje salon lewa             [stała]
+192.168.1.56    shellyplus2pm   zaluzje-salon-prawa                 Żaluzje salon prawa            [stała]
+192.168.1.57    shellyplus2pm   zaluzje-bawialnia-lewa              Żaluzje bawialnia lewa         [stała]
+192.168.1.58    shellyplus2pm   zaluzje-bawialnia-prawa             Żaluzje bawialnia prawa        [stała]
+#
+# Gniazdka
+192.168.1.84    shellyplugsg3   -                                   (bez nazwy)                    [DYNAMICZNA]
+192.168.1.103   shellyplugsg3   gniazdko-antresola-rekuperator      (bez nazwy)                    [DYNAMICZNA]
+192.168.1.165   shellyplugsg3   gniazdko-kotlownia-suszarka         gniazdko-kotlownia-suszarka    [DYNAMICZNA]
+192.168.1.173   shellyplugsg3   gniazdko-kotlownia-pralka           (bez nazwy)                    [DYNAMICZNA]
+#
+# Liczniki energii
+192.168.1.74    shellyproem50   licznik-rozdzielnia-prad_1          (bez nazwy)                    [stała]
+192.168.1.78    shellyproem50   licznik-rozdzielnia-prad_2          (bez nazwy)                    [stała]
+#
+# Niepewne: brak nazwy hosta, MAC z tej samej puli co Shelly i4 (08:b6:1f). Jeśli to nie Shelly, skrypt wypisze "NIE ODPOWIADA".
+192.168.1.170   ?               -                                   08:b6:1f:cd:9e:f4              [stała]

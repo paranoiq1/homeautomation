@@ -1,6 +1,6 @@
 # Ogrzewanie: projekt automatyzacji
 
-Status: **projekt, do akceptacji**. Nic jeszcze nie jest wdrożone. Decyzje oznaczone **D1–D4** czekają na Twoją odpowiedź. Przy każdej jest moja rekomendacja.
+Status: **projekt**. Nic jeszcze nie jest wdrożone. Decyzje D1–D3 podjęte 10.12 (oznaczone niżej), D4 czeka na odpowiedź.
 
 ## 0. Wymagania (z Twoich odpowiedzi)
 
@@ -12,6 +12,23 @@ Status: **projekt, do akceptacji**. Nic jeszcze nie jest wdrożone. Decyzje ozna
 | W4 | Logika w Node-RED, HA tylko do pokazywania danych i zmiany ustawień. Komunikacja przez MQTT, nie przez integracje. |
 | W5 | Każda automatyzacja ma fallback, czyli działa sensownie, gdy Node-RED (albo całe Pi) nie działa. |
 | W6 | Docelowo: obecność, urlop, otwarte okna. |
+
+## 0a. Sprzęt (stan 10.12, szczegóły w `siec-i-bluetooth.md`)
+
+**Głowice HC1 (4 szt.):**
+
+| Grzejnik | Bramka BLU | Komponent | Bateria |
+|---|---|---|---|
+| łazienka dół | `sterownik-rekuperator-bluetooth` (.225) | blutrv:200 | 63% |
+| łazienka góra | `sterownik-antresola-bluetooth` (.81) | blutrv:202 | 77% |
+| biuro (antresola) lewy | `sterownik-antresola-bluetooth` (.81) | blutrv:201 | 100% |
+| biuro (antresola) prawy | `sterownik-antresola-bluetooth` (.81) | blutrv:200 | **25%** |
+
+Położenie zaworu: bramki **nie wysyłają go w MQTT** (zdarzenia `blutrv` mają tylko znacznik czasu, numer pakietu i RSSI). HA pobiera je przez natywną integrację Shelly. Node-RED będzie je czytał przez **RPC po MQTT**: `BluTrv.GetRemoteStatus` wysłane na `shelly/<bramka>/rpc`, odpowiedź na własny temat Node-RED, co 1–2 min.
+
+**Czujniki pokojowe (Bluetooth, BTHome):** sypialnia, sypialnia mała, bawialnia, salon, łazienka dół (termometry Xiaomi z pvvx) oraz biuro i dwa dodatkowe (Shelly BLU H&T). Dziś widzi je tylko HA (dekoduje u siebie). Żeby trafiły do Node-RED, trzeba je **sparować z bramką BLU jako urządzenia BTHome**; bramka opublikuje wartości (`bthomesensor`) w MQTT. **Propozycja pokoi dla średniej HC2: sypialnia, sypialnia mała, bawialnia** (zewnętrzne, z oknami). Do potwierdzenia. Czujnik w bawialni ma 32% baterii.
+
+Alternatywa bez baterii: 4 urządzenia AirGradient w sieci (Wi-Fi, zasilane z sieci, obsługują MQTT). Gdzie stoją?
 
 ## 1. Schemat
 
@@ -47,7 +64,7 @@ Pętla jest samoregulująca. Głowica w zimnym pokoju się otwiera, obieg rusza,
 
 Wszystkie progi są parametrami, które zmieniasz z HA: `PROG_ON`, `PROG_OFF`, opóźnienia, temperatura ON i OFF.
 
-### D1. Jak „włączać” HC1?
+### D1. Jak „włączać” HC1? (**decyzja 10.12: 1a**)
 
 | Opcja | Jak działa | Plusy | Minusy |
 |---|---|---|---|
@@ -61,17 +78,20 @@ Wszystkie progi są parametrami, które zmieniasz z HA: `PROG_ON`, `PROG_OFF`, o
 - Pompa obiegu HC1 (PC1 na MM100): jaki model? Czy jest zawór różnicy ciśnień albo bypass? Przy zamkniętych głowicach pompa pracuje na zamknięte zawory.
 - Pompa chodzi teraz mimo nieaktywnego obiegu. Najpewniej przyczyną jest ochrona przed zamarzaniem (`nofrostmode: outdoor`, próg 5°C, na zewnątrz −3,7°C). Szczegóły w `ustalenia-2026-12-09.md`.
 
-## 3. Harmonogramy głowic
+## 3. Harmonogramy głowic (**decyzja 10.12: harmonogramy zostają w Shelly**)
 
-### D3. Gdzie trzymać harmonogram?
+Shelly sam steruje głowicami według swoich harmonogramów i nic tego nie obchodzi. Node-RED jest tylko tłumaczem między HA a Shelly:
 
-| Opcja | Opis | Plusy | Minusy |
-|---|---|---|---|
-| 3a | Pomocnik `schedule` w HA dla każdej głowicy plus `input_number` komfort/eko. Do MQTT przez `mqtt_statestream` (integracja HA z konfiguracji YAML, bez automatyzacji). Node-RED ustawia głowice. | natywny edytor tygodniowy w HA, szybko | HA staje się potrzebne do działania; tylko 2 poziomy temperatury |
-| 3b | Harmonogram trzymany w Node-RED (JSON z retain pod `dom/ogrzewanie/harmonogram/<glowica>`). Edycja w HA przez encje MQTT discovery. Node-RED sprawdza poprawność i wysyła temperatury do głowic (`BluTrv.Call` → `TRV.SetTarget`). | HA jest tylko edytorem | prosty edytor tekstowy do czasu własnej karty w nowym HA (etap 4) |
-| **3c** | Jak 3b, a dodatkowo Node-RED **zapisuje harmonogram w bramce BLU** (harmonogramy Shelly wywołujące `BluTrv.Call`) | harmonogramy działają bez Pi, Node-RED i HA (fallback na poziomie urządzenia) | trzeba sprawdzić, czy harmonogramy bramki obsługują `BluTrv.Call` |
+```
+HA (edycja) → MQTT → Node-RED (sprawdzenie poprawności) → RPC po MQTT → harmonogram w Shelly
+Shelly (odczyt harmonogramu) → Node-RED → encje w HA (podgląd)
+```
 
-**Rekomendacja: 3c.** Źródłem prawdy jest Node-RED, harmonogram wykonuje bramka, a HA służy do edycji. Ręczna zmiana z HA („do następnego punktu harmonogramu”) to bezpośrednie `TRV.SetTarget`. Następny punkt harmonogramu w bramce sam ją nadpisze. Jeśli sprawdzenie 3c wypadnie źle, zostaje 3b, a przy awarii głowica trzyma ostatnią temperaturę.
+- Źródłem prawdy jest **harmonogram w Shelly**. Node-RED odczytuje go przy starcie, co godzinę i po każdej zmianie, więc zmiana zrobiona w aplikacji Shelly też będzie widoczna w HA.
+- Przy awarii Node-RED albo HA głowice dalej działają według harmonogramu. To jest fallback na poziomie urządzenia.
+- Gdzie dokładnie Shelly trzyma harmonogram głowicy: w samej głowicy (reguły harmonogramu TRV) czy w bramce (zadania `Schedule.*`)? Od tego zależy, jakie wywołania RPC użyje Node-RED. Pokaże to eksport `tools/zbierz-shelly.sh`, który dla każdej głowicy pobiera konfigurację, stan i reguły harmonogramu.
+- Edytor w HA: na start encje z MQTT discovery (np. godziny i temperatury jako `text`/`number` dla każdej głowicy i typu dnia). W nowym HA (etap 4) własna karta z widokiem tygodnia.
+- Ręczna zmiana „do następnego punktu harmonogramu”: `TRV.SetTarget` przez bramkę, bez ruszania harmonogramu.
 
 ## 4. HC2: wirtualna temperatura pokojowa
 
@@ -99,7 +119,7 @@ Wirtualna temperatura działa w RC310 tylko przez `roominfluence` (dziś **3 K**
 
 **Okna (później):** gdy okno w pokoju jest otwarte, czujnik tego pokoju wypada ze średniej na czas otwarcia plus 30 min. Inaczej każde wietrzenie podnosi temperaturę zasilania podłogówki.
 
-### D2. Jak podać tę temperaturę do RC310?
+### D2. Jak podać tę temperaturę do RC310? (**decyzja 10.12: najpierw test 2a**)
 
 | Opcja | Jak | Plusy | Minusy / ryzyko |
 |---|---|---|---|
@@ -108,13 +128,15 @@ Wirtualna temperatura działa w RC310 tylko przez `roominfluence` (dziś **3 K**
 
 **Rekomendacja:** przetestować **2a** w kontrolowanym oknie (scenariusz w punkcie 7). Jeśli zachowanie przy utracie pilota okaże się złe (błąd, który blokuje grzanie), przejść na **2b**. Logika liczenia średniej jest ta sama, różni się tylko węzeł wyjściowy.
 
+**Fallback (ustalony 10.12):** gdy czujniki nie odpowiadają (bateria, zasięg) albo Node-RED nie działa, wraca „stara” temperatura, czyli czujnik RC310 z korektą `intoffset` (około −1,5 K). Korekta działa tylko w zakresie ±3 K, a przy bardzo ciepłej ścianie (suszarka) to za mało. Dlatego jest to stan awaryjny, a nie docelowy. Do rozważenia później: Shelly `gniazdko-kotlownia-suszarka` mierzy moc suszarki, więc Node-RED wie, kiedy ściana się grzeje, i może to pokazać albo uwzględnić.
+
 ## 5. Bezpieczne stany i fallbacki
 
 Zasada: **przy awarii HC1 ma grzać**, bo ON kosztuje tylko trochę sprawności, a OFF to zimne łazienki. **HC2 wraca do czujnika RC310.**
 
 | Awaria | HC1 | HC2 | Głowice | CWU |
 |---|---|---|---|---|
-| Node-RED nie działa | watchdog ustawia `manualtemp` 28 (ON) | 2a: watchdog wyłącza emulację; 2b: zostaje ostatnie przesunięcie (≤ ±2 K) | 3c: harmonogram w bramce działa dalej | RC310, własny program |
+| Node-RED nie działa | watchdog ustawia `manualtemp` 28 (ON) | 2a: watchdog wyłącza emulację, RC310 wraca do własnego czujnika z korektą | harmonogramy w Shelly działają dalej | RC310, własny program |
 | Całe Pi4 nie działa | jak wyżej (watchdog w EMS-ESP nie potrzebuje Pi) | jak wyżej | jak wyżej | jak wyżej |
 | HA nie działa | bez wpływu (nie da się tylko zmieniać ustawień) | bez wpływu | bez wpływu | bez wpływu |
 | EMS-ESP nie działa | RC310 trzyma ostatnią wartość, **ryzyko: 17 = zimne łazienki**, potrzebny alert | 2a: RC310 traci pilota, do przetestowania; 2b: OK | – | – |
@@ -189,8 +211,11 @@ Kanał powiadomień do wyboru (`plan.md`, decyzja D8).
 
 ## 10. Czego potrzebuję do ogrzewania
 
-1. Lista głowic: pokój, nazwa w Shelly, przez którą bramkę.
-2. Model i firmware bramki BLU, jej prefiks MQTT, zrzut `<prefiks bramki>/#` z około 5 minut (stan głowic z polami).
-3. Czujniki dla HC2: **które 3 pokoje** i jakie czujniki (model, jak trafiają do MQTT). W Zigbee nie ma żadnego czujnika temperatury.
-4. Szkic wag i godzin profili (może być luźny, dopracujemy w trybie cienia).
-5. Pompa HC1 i bypass (punkt 2).
+| # | Co | Stan |
+|---|---|---|
+| 1 | Lista głowic i bramek | **jest** (punkt 0a) |
+| 2 | Eksport z bramek BLU: komponenty, harmonogramy głowic | `./tools/zbierz-shelly.sh -f tools/shelly-ip.txt` |
+| 3 | Potwierdzenie pokoi dla średniej HC2 (propozycja: sypialnia, sypialnia mała, bawialnia) i zgoda na sparowanie ich czujników z bramką BLU | pytanie |
+| 4 | Szkic wag i godzin profili | luźno, dopracujemy w trybie cienia |
+| 5 | Pompa HC1: model, bypass | pytanie |
+| 6 | Wymiana baterii: głowica biuro prawy (25%), czujnik bawialnia (32%) | do zrobienia |

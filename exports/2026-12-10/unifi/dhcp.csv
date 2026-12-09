@@ -1,0 +1,78 @@
+MAC Address,IP Address,Hostname,Local DNS Record,Lease Type,Name,Expiration Time
+00:09:b0:4e:d0:4c,192.168.1.32,Onkyo-TX-8250-4ED04C,,Fixed,Onkyo-TX-8250-4ED04C d0:4c,1970-01-01T01:00:00.000+01:00
+00:80:64:d9:bc:a7,192.168.1.43,HomeAssistant,,Fixed,Home Assistant (primary),1970-01-01T01:00:00.000+01:00
+08:b6:1f:cd:9e:f4,192.168.1.170,,,Fixed,08:b6:1f:cd:9e:f4,1970-01-01T01:00:00.000+01:00
+08:b6:1f:cd:a2:c8,192.168.1.71,shellyplusi4-08b61fcda2c8,,Fixed,Shelly i4 Salon stół,1970-01-01T01:00:00.000+01:00
+08:f9:e0:e8:98:bc,192.168.1.78,shellyproem50-08f9e0e898bc,,Fixed,shellyproem50-08f9e0e898bc 98:bc,1970-01-01T01:00:00.000+01:00
+08:f9:e0:e8:a6:18,192.168.1.74,shellyproem50-08f9e0e8a618,,Fixed,shellyproem50-08f9e0e8a618 a6:18,1970-01-01T01:00:00.000+01:00
+18:fe:34:db:9f:c8,192.168.1.7,smart-unifon,,Fixed,Smart Unifon,1970-01-01T01:00:00.000+01:00
+1a:2e:d8:f6:77:a3,192.168.1.100,21081111RG,,Fixed,Telefon Marcin (Xiaomi 11T),1970-01-01T01:00:00.000+01:00
+28:37:2f:35:f7:98,192.168.1.173,shellyplugsg3-28372f35f798,,Dynamic,shellyplugsg3-28372f35f798 f7:98,2026-12-10T16:51:53.000+01:00
+28:6b:35:a4:f5:6f,192.168.1.102,SDCF2D0752,,Fixed,Laptop SDC - SDCF2D0752,1970-01-01T01:00:00.000+01:00
+2c:bc:bb:30:94:e8,192.168.1.79,shellyplus1-2cbcbb3094e8,,Fixed,oswietlenie-sypialnia-lampa,1970-01-01T01:00:00.000+01:00
+2c:bc:bb:37:69:5c,192.168.1.67,shellyplus2pm-2cbcbb37695c,,Fixed,oświetlenie-kuchnia-szyna,1970-01-01T01:00:00.000+01:00
+30:76:f5:7b:43:c4,192.168.1.45,ems-esp,,Dynamic,ems-esp 43:c4,2026-12-10T22:09:49.000+01:00
+3c:8a:1f:05:3b:b0,192.168.1.182,wled-WLED,,Dynamic,wled-WLED 3b:b0,2026-12-10T16:04:34.000+01:00
+3c:e9:0e:c3:5f:46,192.168.1.80,ZAMEL-MEW-01-3CE90EC35F46,,Fixed,Miernik ZAMEL-MEW-01-3CE90EC35F46,1970-01-01T01:00:00.000+01:00
+44:3e:07:36:7a:f9,192.168.1.206,Electrolux_Appliance,,Dynamic,Electrolux_Appliance 7a:f9,2026-12-10T16:02:53.000+01:00
+54:2a:1b:53:2b:68,192.168.1.30,SonosZP,,Fixed,Sonos Ikea Symfonisk (salon),1970-01-01T01:00:00.000+01:00
+54:2a:1b:54:12:94,192.168.1.31,SonosZP,,Fixed,Sonos Ikea Symfonisk (sypialnia),1970-01-01T01:00:00.000+01:00
+54:32:04:68:4c:78,192.168.1.68,shelly1minig3-543204684c78,,Fixed,oswietlenie-schowek-lampy,1970-01-01T01:00:00.000+01:00
+54:32:04:68:a3:38,192.168.1.165,shellyplugsg3-54320468a338,,Dynamic,gniazdko-kotlownia-suszarka,2026-12-10T17:44:09.000+01:00
+54:32:04:6e:21:90,192.168.1.239,shelly1minig3-5432046e2190,,Fixed,oswietlenie-przedpokoj-lampa,1970-01-01T01:00:00.000+01:00
+54:43:b2:3e:46:80,192.168.1.58,shellyplus2pm-5443b23e4680,,Fixed,Żaluzje bawialnia prawa,1970-01-01T01:00:00.000+01:00
+54:43:b2:3e:46:b0,192.168.1.54,shellyplus2pm-5443b23e46b0,,Fixed,Żaluzje sypialnia prawa,1970-01-01T01:00:00.000+01:00
+54:43:b2:3e:ed:c8,192.168.1.52,shellyplus2pm-5443b23eedc8,,Fixed,Żaluzje sypialnia lewa,1970-01-01T01:00:00.000+01:00
+54:43:b2:3f:03:0c,192.168.1.57,shellyplus2pm-5443b23f030c,,Fixed,Żaluzje bawialnia lewa,1970-01-01T01:00:00.000+01:00
+54:43:b2:3f:40:24,192.168.1.53,shellyplus2pm-5443b23f4024,,Fixed,Żaluzje sypialnia środek,1970-01-01T01:00:00.000+01:00
+54:43:b2:3f:46:44,192.168.1.51,shellyplus2pm-5443b23f4644,,Fixed,zaluzje-sypialniamala-1,1970-01-01T01:00:00.000+01:00
+54:43:b2:3f:6c:ec,192.168.1.55,shellyplus2pm-5443b23f6cec,,Fixed,Żaluzje salon lewa,1970-01-01T01:00:00.000+01:00
+5a:db:8a:f4:6c:d7,192.168.1.106,21081111RG,,Fixed,21081111RG 6c:d7,1970-01-01T01:00:00.000+01:00
+64:b7:08:38:d1:90,192.168.1.9,,,Fixed,Piec gazowy (EMS ESP Gateway),1970-01-01T01:00:00.000+01:00
+74:4d:bd:c0:4d:dc,192.168.1.28,esp32c3-C04DDC,,Fixed,Airgradient-C04DDC,1970-01-01T01:00:00.000+01:00
+78:11:dc:4b:f8:ab,192.168.1.15,zhimi-airpurifier-m1_miio70923729,,Fixed,Oczyszczacz powietrza,1970-01-01T01:00:00.000+01:00
+78:11:dc:ed:94:af,192.168.1.18,,,Fixed,Odkurzacz Xiaomi Roborock (góra),1970-01-01T01:00:00.000+01:00
+78:21:84:6d:e0:b7,192.168.1.41,Kamera,,Fixed,Smart - Zigbee Gateway UZG 01,1970-01-01T01:00:00.000+01:00
+7c:01:3e:5b:e3:c9,192.168.1.194,,,Dynamic,TCL Android Smart TV e3:c9,2026-12-10T20:25:14.000+01:00
+84:fc:e6:07:6b:a8,192.168.1.26,esp32c3-076BA8,,Fixed,Airgradient-076BA8,1970-01-01T01:00:00.000+01:00
+84:fc:e6:0f:d0:44,192.168.1.29,esp32c3-0FD044,,Fixed,Airgradient-0FD044 d0:44,1970-01-01T01:00:00.000+01:00
+88:12:ac:7f:1e:7e,192.168.1.16,smart >> out/target/product/px3,,Fixed,Sonoff Smart Wall Switch 1,1970-01-01T01:00:00.000+01:00
+88:12:ac:7f:88:19,192.168.1.17,smart >> out/target/product/px3,,Fixed,Sonoff Smart Wall Switch 2,1970-01-01T01:00:00.000+01:00
+8c:bf:ea:a6:84:38,192.168.1.81,shellyblugwg3-8cbfeaa68438,,Fixed,shellyblugwg3-8cbfeaa68438 84:38,1970-01-01T01:00:00.000+01:00
+90:09:d0:1d:84:75,192.168.1.22,DS220,,Dynamic,DS220 84:75,2026-12-10T15:09:12.000+01:00
+90:15:06:81:0a:c4,192.168.1.70,shellyplus1-901506810ac4,,Fixed,oswietlenie-salon-stol,1970-01-01T01:00:00.000+01:00
+90:15:06:81:20:84,192.168.1.37,shellyplus1-901506812084,,Dynamic,shellyplus1-901506812084 20:84,2026-12-10T16:59:35.000+01:00
+90:15:06:81:b5:d0,192.168.1.82,shellyplus1-90150681b5d0,,Fixed,oswietlenie-sypialniamala-lampa,1970-01-01T01:00:00.000+01:00
+a0:dd:6c:28:96:00,192.168.1.59,shellyplus2pm-a0dd6c289600,,Fixed,oświetlenie-kuchnia-pusty,1970-01-01T01:00:00.000+01:00
+a6:64:30:51:cb:c8,192.168.1.105,POCO-M4-Pro-5G,,Fixed,POCO-M4-Pro-5G cb:c8,1970-01-01T01:00:00.000+01:00
+a8:48:fa:cc:c4:5f,192.168.1.72,ZAMEL-MEW-01-A848FACCC45F,,Fixed,Miernik ZAMEL-MEW-01-A848FACCC45F,1970-01-01T01:00:00.000+01:00
+a8:93:4a:22:43:1a,192.168.1.10,esp32c3-076BA8,,Fixed,Drukarka,1970-01-01T01:00:00.000+01:00
+ac:8b:a9:64:8d:bf,192.168.1.83,,,Dynamic,U6 IW,2026-12-10T12:19:07.000+01:00
+ae:b5:01:4e:a8:d0,192.168.1.244,motorola-edge-70-fusion,,Dynamic,motorola-edge-70-fusion a8:d0,2026-12-10T17:21:22.000+01:00
+b0:4a:39:70:fc:66,192.168.1.19,roborock-vacuum-a51,,Fixed,Odkurzacz Roborock S8 (dół),1970-01-01T01:00:00.000+01:00
+b0:4a:39:b5:5d:3a,192.168.1.132,roborock-vacuum-a51,,Dynamic,roborock-vacuum-a51 5d:3a,2026-12-10T15:41:18.000+01:00
+b0:81:84:e6:da:9c,192.168.1.225,shellyblugwg3-b08184e6da9c,,Dynamic,shellyblugwg3-b08184e6da9c da:9c,2026-12-10T15:32:08.000+01:00
+b0:81:84:f1:84:04,192.168.1.77,shellydimmerg3-b08184f18404,,Fixed,oswietlenie-salon-szyna,1970-01-01T01:00:00.000+01:00
+b4:8a:0a:00:05:5c,192.168.1.56,shellyplus2pm-b48a0a00055c,,Fixed,Żaluzje salon prawa,1970-01-01T01:00:00.000+01:00
+be:f2:b6:58:c1:b5,192.168.1.166,Redmi-Note-11-Pro-5G,,Dynamic,Redmi-Note-11-Pro-5G c1:b5,2026-12-10T19:10:29.000+01:00
+c4:3d:1a:e4:fa:57,192.168.1.14,D8J7BY3,,Dynamic,D8J7BY3 fa:57,2026-12-10T19:19:20.000+01:00
+cc:7b:5c:52:33:24,192.168.1.63,shellydimmer2-CC7B5C523324,,Fixed,Shelly dimmer - Salon,1970-01-01T01:00:00.000+01:00
+d0:76:02:5c:4c:3f,192.168.1.13,schody,,Fixed,Kamera Schody,1970-01-01T01:00:00.000+01:00
+d0:76:02:5c:b3:67,192.168.1.12,Kamera,,Fixed,Kamera Salon,1970-01-01T01:00:00.000+01:00
+d4:8a:fc:79:9a:f8,192.168.1.73,shellyplus2pm-d48afc799af8,,Fixed,oswietlenie-antresola-lampy2,1970-01-01T01:00:00.000+01:00
+d8:3a:dd:34:c5:b1,192.168.1.40,rpi4-primary,,Fixed,rpi4-primary c5:b1,1970-01-01T01:00:00.000+01:00
+d8:b3:70:e3:f1:1c,192.168.1.6,,,Dynamic,U6+ Reku p13,2026-12-10T12:17:53.000+01:00
+d8:b3:70:e9:45:94,192.168.1.76,,,Dynamic,U6+ schowek,2026-12-10T12:17:54.000+01:00
+dc:b4:d9:d4:20:e4,192.168.1.61,shellydimmerg3-dcb4d9d420e4,,Dynamic,oświetlenie-sypialnia-lampa,2026-12-10T17:35:32.000+01:00
+dc:da:0c:e3:34:a4,192.168.1.66,shelly1minig3-dcda0ce334a4,,Dynamic,shelly1minig3-dcda0ce334a4 34:a4,2026-12-10T18:12:28.000+01:00
+dc:da:0c:e6:62:60,192.168.1.69,shelly1minig3-dcda0ce66260,,Fixed,oświetlenie -kuchnia-lampki,1970-01-01T01:00:00.000+01:00
+e4:b0:63:fa:53:50,192.168.1.84,shellyplugsg3-e4b063fa5350,,Dynamic,shellyplugsg3-e4b063fa5350 53:50,2026-12-10T20:36:12.000+01:00
+e4:b0:63:fa:6d:b4,192.168.1.103,shellyplugsg3-e4b063fa6db4,,Dynamic,shellyplugsg3-e4b063fa6db4 6d:b4,2026-12-10T19:37:52.000+01:00
+e8:fd:f8:ea:b5:80,192.168.1.42,Elfin EW11,,Fixed,Rekuperator (Elfom serial port),1970-01-01T01:00:00.000+01:00
+ec:71:db:90:31:9f,192.168.1.11,E,,Fixed,Kamera Balkon,1970-01-01T01:00:00.000+01:00
+ec:da:3b:1c:2f:f0,192.168.1.27,esp32c3-1C2FF0,,Fixed,Airgradient-1C2FF0,1970-01-01T01:00:00.000+01:00
+f0:d4:15:31:ac:fe,192.168.1.176,marcin-Lenovo-ideapad-720S-14IK,,Dynamic,marcin-Lenovo-ideapad-720S-14IK ac:fe,2026-12-10T21:46:04.000+01:00
+f4:65:0b:7b:7c:fc,192.168.1.144,wled-WLED,,Dynamic,wled-WLED 7c:fc,2026-12-10T16:49:30.000+01:00
+f4:d1:08:69:a6:9a,192.168.1.21,DESKTOP-BVGSRCQ,,Dynamic,DESKTOP-BVGSRCQ a6:9a,2026-12-10T23:34:43.000+01:00
+f4:e2:c6:ae:0c:5d,192.168.1.134,,,Dynamic,USW Ultra,2026-12-10T15:57:57.000+01:00
+fc:b4:67:32:92:d4,192.168.1.75,shellyplus2pm-fcb4673292d4,,Fixed,oswietlenie-salon-ledy,1970-01-01T01:00:00.000+01:00

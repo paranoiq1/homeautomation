@@ -12,14 +12,16 @@ Stan na 9 grudnia 2026 (wieczorem uzupełniony o odpowiedzi na pytania i eksport
 |---|---|---|
 | Raspberry Pi 4 | Host dla Dockera: Mosquitto, Zigbee2MQTT, Node-RED, Pi-hole (nieskonfigurowany) | `192.168.1.40` |
 | Mosquitto | Broker MQTT, wspólny dla wszystkiego; w Dockerze kontener `mqtt` (tak go widzą Z2M i Node-RED) | `192.168.1.40:1883` |
-| Zigbee2MQTT | Sieć Zigbee, 35 urządzeń (patrz `zigbee-urzadzenia.md`); Z2M 2.x (herdsman 11.3.0, frontend windfront 2.15.5) | Pi4, frontend `http://192.168.1.40:8080` |
+| Zigbee2MQTT | Sieć Zigbee, 35 urządzeń (patrz `zigbee-urzadzenia.md`); Z2M **2.14.4** (herdsman 11.3.0, frontend windfront 2.15.5) | Pi4, frontend `http://192.168.1.40:8080` |
 | Node-RED | **Wszystkie automatyzacje**, wersja 4.0.9 | `http://192.168.1.40:1880` |
-| Home Assistant | Interfejs, encje, historia (automatyzacje są w Node-RED, nie w HA). HAOS: Core 2025.1.4, Supervisor 2026.06.2, OS 14.2. Docelowo nowa instalacja w Dockerze. | sieć domowa (sprzęt do ustalenia) |
+| Home Assistant | Interfejs, encje, historia (automatyzacje są w Node-RED, nie w HA). HAOS: Core 2025.1.4, Supervisor 2026.06.2, OS 14.2. Docelowo nowa instalacja w Dockerze. | `192.168.1.43` (prawdopodobnie terminal Dell Wyse) |
 | Koordynator Zigbee | ZigStar **UZG-01** (CC2652P7), po LAN, `tcp://192.168.1.41:6638` | kotłownia, przy gniazdku (kabli nie przenosimy) |
 | EMS-ESP (bramka EMS) | Odczyt i sterowanie kotłem Buderus przez MQTT, firmware 3.8.6 | `192.168.1.45` |
 | Shelly | Przekaźniki/wejścia przez MQTT; głowice **Shelly BLU TRV** (Bluetooth) przez bramkę BLU | prefiks `shelly/...` |
 | Sieć | UniFi (punkty dostępowe U6+), żaden AP nie pracuje na kanale 1 w 2,4 GHz | — |
-| Pozostałe | Synology DS220 (Docker), kamery Reolink, Tailscale, ESPHome, rekuperator (jedyna ładna karta w HA) | — |
+| Rekuperator | **Thessla Green AirPack4**, Modbus TCP przez Elfin EW11; obsługuje go Node-RED (zakładka `Airpack4`), publikuje `rekuperator/state/*` i własne discovery. Jedyna ładna karta w HA. | EW11: `192.168.1.42:5001` |
+| Bramki Shelly BLU | `sterownik-antresola-bluetooth` (.81) i `sterownik-rekuperator-bluetooth` (.225); 4 głowice BLU TRV i czujniki BT | patrz `siec-i-bluetooth.md` |
+| Pozostałe | Synology DS220 (.22, Docker), kamery Reolink (.11–.13), Sonos Symfonisk salon/sypialnia (.30/.31), AirGradient ×4 (.26–.29), liczniki ZAMEL MEW-01 i Shelly Pro EM, Smart Unifon (domofon, .7), Tailscale, ESPHome | pełna lista: `siec-i-bluetooth.md` |
 
 Zasada ogólna: urządzenia rozmawiają przez MQTT, Node-RED subskrybuje i publikuje na brokerze, a HA tylko wyświetla to, co dostaje przez MQTT discovery.
 

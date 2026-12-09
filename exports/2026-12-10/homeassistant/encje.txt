@@ -1,0 +1,1120 @@
+liczba encji: 1118
+automation.domofon_dzwoni | on |  | 🔔 Domofon dzwoni |  
+automation.ems_esp_wymaga_zrestartowania | off |  | EMS ESP wymaga zrestartowania |  
+automation.podlogowe_wlacz | unavailable |  | Podłogowe włącz  |  
+automation.regulacja_offsetu_na_piecu | off |  | Regulacja offsetu na piecu |  
+automation.rekuperator_off_due_to_pm2_5_level | on |  | Rekuperator off due to PM2.5 level |  
+automation.rekuperator_on_due_to_pm2_5 | on |  | Rekuperator on due to PM2.5 |  
+automation.remote_temp_rc200 | off |  | Remote Temp - RC200 |  
+automation.remotetemp_ems_esp | off |  | Remote Temp RC310 |  
+automation.shellies_announce_gen2 | off |  | Shellies Announce Gen2 |  
+automation.shellies_discovery_gen2 | on |  | Shellies Discovery Gen2 |  
+binary_sensor.0xa4c1389659e68bfb_battery_low | off |  | czujnik-kotlownia-kontaktron Battery | Tuya Door/window sensor
+binary_sensor.0xa4c1389659e68bfb_contact | off |  | czujnik-kotlownia-kontaktron | Tuya Door/window sensor
+binary_sensor.0xa4c1389659e68bfb_tamper | off |  | czujnik-kotlownia-kontaktron Tamper | Tuya Door/window sensor
+binary_sensor.21081111rg_android_auto | off |  | Marcin Tabakiernik  Android Auto | Xiaomi 21081111RG
+binary_sensor.airpack4_alarm | on |  | AirPack4 Alarm | Thessla Green AirPack4
+binary_sensor.airpack4_przepustnica_bypass_otwarta | off |  | AirPack4 Przepustnica bypass otwarta | Thessla Green AirPack4
+binary_sensor.airpack4_system_fpx_aktywny | off |  | AirPack4 System FPX aktywny | Thessla Green AirPack4
+binary_sensor.backups_stale | off |  | Backups Stale |  
+binary_sensor.czujnik_bawialnia_opening | on |  | czujnik-bawialnia Opening | Xiaomi BTHome sensor
+binary_sensor.czujnik_bawialnia_power | off |  | czujnik-bawialnia Power | Xiaomi BTHome sensor
+binary_sensor.czujnik_lazienkadol_opening | on |  | czujnik-lazienkadol Opening | Xiaomi Temperature/Humidity sensor
+binary_sensor.czujnik_lazienkadol_power | off |  | czujnik-lazienkadol Power | Xiaomi Temperature/Humidity sensor
+binary_sensor.czujnik_salon_opening | on |  | czujnik_salon Opening | Xiaomi Temperature/Humidity sensor
+binary_sensor.czujnik_salon_power | off |  | czujnik_salon Power | Xiaomi Temperature/Humidity sensor
+binary_sensor.czujnik_spizarnia_kontaktron_battery_low | off |  | czujnik-spizarnia-kontaktron Battery | Tuya Door/window sensor
+binary_sensor.czujnik_spizarnia_kontaktron_contact | off |  | czujnik-spizarnia-kontaktron | Tuya Door/window sensor
+binary_sensor.czujnik_spizarnia_kontaktron_tamper | off |  | czujnik-spizarnia-kontaktron Tamper | Tuya Door/window sensor
+binary_sensor.czujnik_sypialnia_opening | on |  | czujnik-sypialnia Opening | Xiaomi BTHome sensor
+binary_sensor.czujnik_sypialnia_power | on |  | czujnik-sypialnia Power | Xiaomi BTHome sensor
+binary_sensor.czujnik_sypialniamala_opening | on |  | czujnik-sypialniamala Opening | Xiaomi BTHome sensor
+binary_sensor.czujnik_sypialniamala_power | off |  | czujnik-sypialniamala Power | Xiaomi BTHome sensor
+binary_sensor.e_series_e540_animal | off |  | E Series E540 Animal | Reolink E Series E540
+binary_sensor.e_series_e540_motion | off |  | E Series E540 Motion | Reolink E Series E540
+binary_sensor.e_series_e540_person | off |  | E Series E540 Person | Reolink E Series E540
+binary_sensor.e_series_e540_vehicle | off |  | E Series E540 Vehicle | Reolink E Series E540
+binary_sensor.ems_boiler_dhw_3_way_valve_active | unavailable |  | EMS Boiler dhw 3-way valve active | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_dhw_charging | unavailable |  | EMS Boiler dhw Charging | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_dhw_recharging | unavailable |  | EMS Boiler dhw Recharging | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_dhw_temperature_ok | unavailable |  | EMS Boiler dhw Temperature ok | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_fan | unavailable |  | EMS Boiler Fan | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_gas | unavailable |  | EMS Boiler Gas | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_heating_active | unavailable |  | EMS Boiler Heating active | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_heating_pump | unavailable |  | EMS Boiler Heating pump | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_ignition | unavailable |  | EMS Boiler Ignition | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_boiler_tapwater_active | unavailable |  | EMS Boiler Tapwater active | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+binary_sensor.ems_shower_sensors_shower_active | unavailable |  | EMS Shower Sensors Shower Active | EMS-ESP EMS-ESP
+binary_sensor.ems_system_status | off |  | EMS System status | EMS-ESP EMS-ESP
+binary_sensor.ems_thermostat_dhw_extra | unavailable |  | EMS Thermostat dhw Extra |  RC200/RC200, CW100, CR120, CR50
+binary_sensor.ems_thermostat_hc1_cooling_on | unavailable |  | EMS Thermostat hc1 Cooling on |  RC200/RC200, CW100, CR120, CR50
+binary_sensor.ems_thermostat_hc1_vacation_mode | unavailable |  | EMS Thermostat hc1 Vacation mode |  RC200/RC200, CW100, CR120, CR50
+binary_sensor.ems_thermostat_hc2_cooling_on | unavailable |  | EMS Thermostat hc2 Cooling on |  RC200/RC200, CW100, CR120, CR50
+binary_sensor.ems_thermostat_hc2_vacation_mode | unavailable |  | EMS Thermostat hc2 Vacation mode |  RC200/RC200, CW100, CR120, CR50
+binary_sensor.gniazdko_kotlownia_suszarka_gniazdko_kotlownia_suszarka_overtemperature | unavailable |  | gniazdko-kotlownia-suszarka Overtemperature | Shelly Shelly Plug S Gen3
+binary_sensor.kinkiet_overcurrent | off |  | kinkiet overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.kinkiet_overheating | off |  | kinkiet overheating | Shelly Shelly Plus 2PM
+binary_sensor.kinkiet_overpowering | off |  | kinkiet overpowering | Shelly Shelly Plus 2PM
+binary_sensor.kinkiet_overvoltage | off |  | kinkiet overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.lampa_overcurrent | off |  | lampa overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.lampa_overheating | off |  | lampa overheating | Shelly Shelly Plus 2PM
+binary_sensor.lampa_overpowering | off |  | lampa overpowering | Shelly Shelly Plus 2PM
+binary_sensor.lampa_overvoltage | off |  | lampa overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_antresola_kinkiet_overtemperature | unavailable |  | kinkiet Overtemperature | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_antresola_lampa_overtemperature | unavailable |  | lampa Overtemperature | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_led_prawy_overcurrent | off |  | oswietlenie-kuchnia-led_prawy overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_led_prawy_overheating | off |  | oswietlenie-kuchnia-led_prawy overheating | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_led_prawy_overpowering | off |  | oswietlenie-kuchnia-led_prawy overpowering | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_led_prawy_overvoltage | off |  | oswietlenie-kuchnia-led_prawy overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_relay_0_overtemperature | unavailable |  | Relay 0 Overtemperature | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_relay_1_overtemperature | unavailable |  | Relay 1 Overtemperature | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_switch_0_overcurrent | off |  | oswietlenie-kuchnia-puste Switch 0 overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_switch_0_overheating | off |  | oswietlenie-kuchnia-puste Switch 0 overheating | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_switch_0_overpowering | off |  | oswietlenie-kuchnia-puste Switch 0 overpowering | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_switch_0_overvoltage | off |  | oswietlenie-kuchnia-puste Switch 0 overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_switch_1_overcurrent | off |  | oswietlenie-kuchnia-puste Switch 1 overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_switch_1_overheating | off |  | oswietlenie-kuchnia-puste Switch 1 overheating | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_switch_1_overpowering | off |  | oswietlenie-kuchnia-puste Switch 1 overpowering | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_puste_switch_1_overvoltage | off |  | oswietlenie-kuchnia-puste Switch 1 overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_szyna_oswietlenie_kuchnia_led_prawy_overtemperature | unavailable |  | oswietlenie-kuchnia-led_prawy Overtemperature | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_szyna_oswietlenie_kuchnia_szyna_overtemperature | unavailable |  | oswietlenie-kuchnia-szyna Overtemperature | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_szyna_overcurrent | off |  | oswietlenie-kuchnia-szyna overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_szyna_overheating | off |  | oswietlenie-kuchnia-szyna overheating | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_szyna_overpowering | off |  | oswietlenie-kuchnia-szyna overpowering | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_szyna_overvoltage | off |  | oswietlenie-kuchnia-szyna overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.oswietlenie_kuchnia_wiszace_relay_0_overtemperature | unavailable |  | Relay 0 Overtemperature | Shelly Shelly 1 Mini Gen3
+binary_sensor.oswietlenie_przedpokoj_lampy_relay_0_overtemperature | unavailable |  | Relay 0 Overtemperature | Shelly Shelly 1 Mini Gen3
+binary_sensor.oswietlenie_salon_stol_oswietlenie_salon_stol_overtemperature | unavailable |  | oswietlenie-salon-stol Overtemperature | Shelly Shelly Plus 1
+binary_sensor.oswietlenie_sypialnia_lampa_relay_0_overtemperature | unavailable |  | Relay 0 Overtemperature | Shelly Shelly Plus 1
+binary_sensor.oswietlenie_sypialniamala_awaryjne_wyl_relay_0_overtemperature | unavailable |  | Relay 0 Overtemperature | Shelly Shelly Plus 1
+binary_sensor.shellyplugsg3_e4b063fa6db4_switch_0_overcurrent | off |  | shellyplugsg3-e4b063fa6db4 Switch 0 overcurrent | Shelly Shelly Plug S Gen3
+binary_sensor.shellyplugsg3_e4b063fa6db4_switch_0_overheating | off |  | shellyplugsg3-e4b063fa6db4 Switch 0 overheating | Shelly Shelly Plug S Gen3
+binary_sensor.shellyplugsg3_e4b063fa6db4_switch_0_overpowering | off |  | shellyplugsg3-e4b063fa6db4 Switch 0 overpowering | Shelly Shelly Plug S Gen3
+binary_sensor.shellyplugsg3_e4b063fa6db4_switch_0_overvoltage | off |  | shellyplugsg3-e4b063fa6db4 Switch 0 overvoltage | Shelly Shelly Plug S Gen3
+binary_sensor.smart_unifon_aktywno_centralki | off |  | Smart Unifon Aktywność centralki | esp8266 smart_unifon_Proel
+binary_sensor.smart_unifon_dzwonek | off |  | Smart Unifon Dzwonek | esp8266 smart_unifon_Proel
+binary_sensor.smart_unifon_status_urz_dzenia | on |  | Smart Unifon Status urządzenia | esp8266 smart_unifon_Proel
+binary_sensor.zaluzja_overcurrent | off |  | zaluzja overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.zaluzja_overcurrent_2 | off |  | zaluzja overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.zaluzja_overheating | off |  | zaluzja overheating | Shelly Shelly Plus 2PM
+binary_sensor.zaluzja_overheating_2 | off |  | zaluzja overheating | Shelly Shelly Plus 2PM
+binary_sensor.zaluzja_overpowering | off |  | zaluzja overpowering | Shelly Shelly Plus 2PM
+binary_sensor.zaluzja_overpowering_2 | off |  | zaluzja overpowering | Shelly Shelly Plus 2PM
+binary_sensor.zaluzja_overvoltage | off |  | zaluzja overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.zaluzja_overvoltage_2 | off |  | zaluzja overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_bawialnia_lewa_overcurrent | off |  | zaluzje-bawialnia-lewa overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_bawialnia_lewa_overheating | off |  | zaluzje-bawialnia-lewa overheating | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_bawialnia_lewa_overpowering | off |  | zaluzje-bawialnia-lewa overpowering | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_bawialnia_lewa_overvoltage | off |  | zaluzje-bawialnia-lewa overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_bawialnia_prawa_overcurrent | off |  | zaluzje-bawialnia-prawa overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_bawialnia_prawa_overheating | off |  | zaluzje-bawialnia-prawa overheating | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_bawialnia_prawa_overpowering | off |  | zaluzje-bawialnia-prawa overpowering | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_bawialnia_prawa_overvoltage | off |  | zaluzje-bawialnia-prawa overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_salon_lewa_cover_0_overcurrent | off |  | zaluzje-salon-lewa Cover 0 overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_salon_lewa_cover_0_overheating | off |  | zaluzje-salon-lewa Cover 0 overheating | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_salon_lewa_cover_0_overpowering | off |  | zaluzje-salon-lewa Cover 0 overpowering | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_salon_lewa_cover_0_overvoltage | off |  | zaluzje-salon-lewa Cover 0 overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_salon_prawa_overcurrent | off |  | zaluzje-salon-prawa overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_salon_prawa_overheating | off |  | zaluzje-salon-prawa overheating | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_salon_prawa_overpowering | off |  | zaluzje-salon-prawa overpowering | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_salon_prawa_overvoltage | off |  | zaluzje-salon-prawa overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_sypialniamala_cover_0_overcurrent | off |  | zaluzje-sypialniamala Cover 0 overcurrent | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_sypialniamala_cover_0_overheating | off |  | zaluzje-sypialniamala Cover 0 overheating | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_sypialniamala_cover_0_overpowering | off |  | zaluzje-sypialniamala Cover 0 overpowering | Shelly Shelly Plus 2PM
+binary_sensor.zaluzje_sypialniamala_cover_0_overvoltage | off |  | zaluzje-sypialniamala Cover 0 overvoltage | Shelly Shelly Plus 2PM
+binary_sensor.zigbee2mqtt_bridge_connection_state | on |  | Zigbee2MQTT Bridge Connection state | Zigbee2MQTT Bridge
+binary_sensor.zigbee_server_uzg_01_socket | unavailable |  | Socket | XZG UZG-01
+binary_sensor.zigbee_server_uzg_01_update_esp32 | unavailable |  | Update ESP32 | XZG UZG-01
+binary_sensor.zigbee_server_uzg_01_update_zigbee | unavailable |  | Update Zigbee | XZG UZG-01
+button.akcje_salon_stol_restart | unavailable |  | Restart | Shelly Shelly Plus i4
+button.e_series_e540_guard_go_to | unknown |  | E Series E540 Guard go to | Reolink E Series E540
+button.e_series_e540_guard_set_current_position | unknown |  | E Series E540 Guard set current position | Reolink E Series E540
+button.e_series_e540_ptz_calibrate | unknown |  | E Series E540 PTZ calibrate | Reolink E Series E540
+button.e_series_e540_ptz_down | unknown |  | E Series E540 PTZ down | Reolink E Series E540
+button.e_series_e540_ptz_left | unknown |  | E Series E540 PTZ left | Reolink E Series E540
+button.e_series_e540_ptz_right | unknown |  | E Series E540 PTZ right | Reolink E Series E540
+button.e_series_e540_ptz_stop | unknown |  | E Series E540 PTZ stop | Reolink E Series E540
+button.e_series_e540_ptz_up | unknown |  | E Series E540 PTZ up | Reolink E Series E540
+button.gniazdko_kotlownia_suszarka_restart | unavailable |  | Restart | Shelly Shelly Plug S Gen3
+button.i_9psl_calibrate_co2_sensor | unknown |  | I-9PSL Calibrate CO2 sensor | AirGradient AirGradient ONE
+button.i_9psl_calibrate_co2_sensor_2 | unknown |  | I-9PSL Calibrate CO2 sensor | AirGradient AirGradient ONE
+button.i_9psl_test_led_bar | unknown |  | I-9PSL Test LED bar | AirGradient AirGradient ONE
+button.i_9psl_test_led_bar_2 | unknown |  | I-9PSL Test LED bar | AirGradient AirGradient ONE
+button.licznik_rozdzielnia_prad_1_restart | unavailable |  | Restart | Shelly Shelly Pro EM
+button.licznik_rozdzielnia_prad_2_restart | unavailable |  | Restart | Shelly Shelly Pro EM
+button.oswietlenie_antresola_reboot | unknown |  | oswietlenie-antresola Reboot | Shelly Shelly Plus 2PM
+button.oswietlenie_antresola_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.oswietlenie_kuchnia_led_identify | unknown |  | oswietlenie-kuchnia-led Identify | Gledopto Zigbee LED Controller WW/CW (pro)
+button.oswietlenie_kuchnia_puste_reboot | unknown |  | oswietlenie-kuchnia-puste Reboot | Shelly Shelly Plus 2PM
+button.oswietlenie_kuchnia_puste_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.oswietlenie_kuchnia_szyna_reboot | unknown |  | oswietlenie-kuchnia-szyna Reboot | Shelly Shelly Plus 2PM
+button.oswietlenie_kuchnia_szyna_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.oswietlenie_kuchnia_wiszace_restart | unavailable |  | Restart | Shelly Shelly 1 Mini Gen3
+button.oswietlenie_przedpokoj_lampy_restart | unavailable |  | Restart | Shelly Shelly 1 Mini Gen3
+button.oswietlenie_salon_stol_restart | unavailable |  | Restart | Shelly Shelly Plus 1
+button.oswietlenie_salon_szyna_reboot | unknown |  | oswietlenie-salon-szyna Reboot | Shelly 
+button.oswietlenie_salon_szyna_restart | unavailable |  | Restart | Shelly 
+button.oswietlenie_sypialnia_lampa_restart | unavailable |  | Restart | Shelly Shelly Plus 1
+button.oswietlenie_sypialniamala_awaryjne_wyl_reboot | unknown |  | oswietlenie-sypialniamala-awaryjne_wyl Reboot | Shelly Shelly Plus 1
+button.oswietlenie_sypialniamala_awaryjne_wyl_restart | unavailable |  | Restart | Shelly Shelly Plus 1
+button.oswietlenie_sypialniamala_biurko2_identify | unknown |  | oswietlenie-sypialniamala-biurko2 Identify | Gledopto Zigbee LED Controller WW/CW (pro)
+button.oswietlenie_sypialniamala_lampka_nocna_dol_identify | unknown |  | oswietlenie-sypialniamala-lampka_nocna_dol Identify | Gledopto Zigbee LED Controller WW/CW (pro)
+button.shellyplugsg3_e4b063fa6db4_reboot | unknown |  | shellyplugsg3-e4b063fa6db4 Reboot | Shelly Shelly Plug S Gen3
+button.smart_unifon_otw_rz_bram | unknown |  | Smart Unifon Otwórz bramę | esp8266 smart_unifon_Proel
+button.smart_unifon_otw_rz_drzwi | unknown |  | Smart Unifon Otwórz drzwi | esp8266 smart_unifon_Proel
+button.smart_unifon_reset_urz_dzenia | unknown |  | Smart Unifon Reset urządzenia | esp8266 smart_unifon_Proel
+button.sterownik_antresola_bluetooth_reboot | unknown |  | sterownik-antresola-bluetooth Reboot | Shelly Shelly BLU Gateway Gen3
+button.sterownik_antresola_bluetooth_restart | unavailable |  | Restart | Shelly Shelly BLU Gateway Gen3
+button.wled_restart | unknown |  | WLED Restart | WLED FOSS
+button.wled_restart_2 | unknown |  | WLED Restart | WLED FOSS
+button.zaluzje_bawialnia_lewa_reboot | unknown |  | zaluzje-bawialnia-lewa Reboot | Shelly Shelly Plus 2PM
+button.zaluzje_bawialnia_lewa_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.zaluzje_bawialnia_prawa_reboot | unknown |  | zaluzje-bawialnia-prawa Reboot | Shelly Shelly Plus 2PM
+button.zaluzje_bawialnia_prawa_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.zaluzje_salon_lewa_reboot | unknown |  | zaluzje-salon-lewa Reboot | Shelly Shelly Plus 2PM
+button.zaluzje_salon_lewa_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.zaluzje_salon_prawa_reboot | unknown |  | zaluzje-salon-prawa Reboot | Shelly Shelly Plus 2PM
+button.zaluzje_salon_prawa_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.zaluzje_sypialnia_lewa_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.zaluzje_sypialnia_prawa_reboot | unknown |  | zaluzje-sypialnia-prawa Reboot | Shelly Shelly Plus 2PM
+button.zaluzje_sypialnia_prawa_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.zaluzje_sypialnia_srodkowa_reboot | unknown |  | zaluzje-sypialnia-srodkowa Reboot | Shelly Shelly Plus 2PM
+button.zaluzje_sypialnia_srodkowa_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.zaluzje_sypialniamala_reboot | unknown |  | zaluzje-sypialniamala Reboot | Shelly Shelly Plus 2PM
+button.zaluzje_sypialniamala_restart | unavailable |  | Restart | Shelly Shelly Plus 2PM
+button.zigbee2mqtt_bridge_restart | unknown |  | Zigbee2MQTT Bridge Restart | Zigbee2MQTT Bridge
+button.zigbee_server_uzg_01_enable_bsl | unavailable |  | Enable BSL | XZG UZG-01
+button.zigbee_server_uzg_01_restart_esp | unavailable |  | Restart ESP | XZG UZG-01
+button.zigbee_server_uzg_01_restart_zigbee | unavailable |  | Restart Zigbee | XZG UZG-01
+camera.e_series_e540_fluent | idle |  | E Series E540 Fluent | Reolink E Series E540
+climate.antesola_grzejnik_lazienka_thermostat_lazienka_gora | heat |  | antesola-grzejnik-lazienka Thermostat Łazienka Góra | Shelly BLU TRV
+climate.antesola_grzejnik_lewy_trv_201_thermostat | heat |  | antesola-grzejnik_lewy TRV 201 Thermostat | Shelly BLU TRV
+climate.antesola_grzejnik_prawy_thermostat_grzejnik_prawy | heat |  | antesola-grzejnik_prawy Thermostat Grzejnik Prawy | Shelly BLU TRV
+climate.ems_thermostat_hc1 | unavailable |  | EMS Thermostat hc1 |  RC200/RC200, CW100, CR120, CR50
+climate.ems_thermostat_hc2 | unavailable |  | EMS Thermostat hc2 |  RC200/RC200, CW100, CR120, CR50
+climate.lazienka_grzejnik_thermostat_lazienka_dol | heat |  | lazienka-grzejnik Thermostat Łazienka Dół | Shelly BLU TRV
+conversation.home_assistant | unknown |  | Home Assistant |  
+cover.zaluzja | closed |  | zaluzja | Shelly Shelly Plus 2PM
+cover.zaluzja_2 | closed |  | zaluzja | Shelly Shelly Plus 2PM
+cover.zaluzje_bawialnia_lewa | open |  | zaluzje-bawialnia-lewa | Shelly Shelly Plus 2PM
+cover.zaluzje_bawialnia_lewa_zaluzje_bawialnia_lewa | unavailable |  | zaluzje-bawialnia-lewa | Shelly Shelly Plus 2PM
+cover.zaluzje_bawialnia_prawa | open |  | zaluzje-bawialnia-prawa | Shelly Shelly Plus 2PM
+cover.zaluzje_bawialnia_prawa_zaluzje_bawialnia_prawa | unavailable |  | zaluzje-bawialnia-prawa | Shelly Shelly Plus 2PM
+cover.zaluzje_salon_lewa_cover_0 | unavailable |  | Cover 0 | Shelly Shelly Plus 2PM
+cover.zaluzje_salon_lewa_cover_0_2 | open |  | zaluzje-salon-lewa Cover 0 | Shelly Shelly Plus 2PM
+cover.zaluzje_salon_prawa | open |  | zaluzje-salon-prawa | Shelly Shelly Plus 2PM
+cover.zaluzje_salon_prawa_zaluzje_salon_prawa | unavailable |  | zaluzje-salon-prawa | Shelly Shelly Plus 2PM
+cover.zaluzje_sypialnia_lewa_zaluzja | unavailable |  | zaluzja | Shelly Shelly Plus 2PM
+cover.zaluzje_sypialnia_prawa_zaluzja | unavailable |  | zaluzja | Shelly Shelly Plus 2PM
+cover.zaluzje_sypialnia_srodkowa_zaluzja | unavailable |  | zaluzja | Shelly Shelly Plus 2PM
+cover.zaluzje_sypialniamala_cover_0 | unavailable |  | Cover 0 | Shelly Shelly Plus 2PM
+cover.zaluzje_sypialniamala_cover_0_2 | closed |  | zaluzje-sypialniamala Cover 0 | Shelly Shelly Plus 2PM
+device_tracker.marcin_telefon | home |  | Marcin Tabakiernik  | Xiaomi 21081111RG
+device_tracker.motorola_edge_70_fusion | home |  | motorola edge 70 fusion | motorola motorola edge 70 fusion
+event.akcje_salon_stol_button_0 | unavailable |  | Button 0 | Shelly Shelly Plus i4
+event.akcje_salon_stol_button_1 | unavailable |  | Button 1 | Shelly Shelly Plus i4
+event.akcje_salon_stol_button_2 | unavailable |  | Button 2 | Shelly Shelly Plus i4
+event.akcje_salon_stol_button_3 | unavailable |  | Button 3 | Shelly Shelly Plus i4
+event.oswietlenie_antresola_button_0 | unavailable |  | Button 0 | Shelly Shelly Plus 2PM
+event.oswietlenie_antresola_button_1 | unavailable |  | Button 1 | Shelly Shelly Plus 2PM
+event.oswietlenie_antresola_input_0 | unknown |  | oswietlenie-antresola Input 0 | Shelly Shelly Plus 2PM
+event.oswietlenie_antresola_input_1 | unknown |  | oswietlenie-antresola Input 1 | Shelly Shelly Plus 2PM
+event.oswietlenie_kuchnia_szyna_button_0 | unavailable |  | Button 0 | Shelly Shelly Plus 2PM
+event.oswietlenie_kuchnia_szyna_button_1 | unavailable |  | Button 1 | Shelly Shelly Plus 2PM
+event.oswietlenie_kuchnia_szyna_input_0 | unknown |  | oswietlenie-kuchnia-szyna Input 0 | Shelly Shelly Plus 2PM
+event.oswietlenie_kuchnia_szyna_input_1 | 2026-12-09T20:53:50.055+00:00 |  | oswietlenie-kuchnia-szyna Input 1 | Shelly Shelly Plus 2PM
+event.oswietlenie_kuchnia_wiszace_button_0 | unavailable |  | Button 0 | Shelly Shelly 1 Mini Gen3
+event.oswietlenie_przedpokoj_lampy_button_0 | unavailable |  | Button 0 | Shelly Shelly 1 Mini Gen3
+event.oswietlenie_salon_stol_button_0 | unavailable |  | Button 0 | Shelly Shelly Plus 1
+event.oswietlenie_salon_szyna_button_0 | unavailable |  | Button 0 | Shelly 
+event.oswietlenie_salon_szyna_button_1 | unavailable |  | Button 1 | Shelly 
+event.oswietlenie_salon_szyna_input_0 | unknown |  | oswietlenie-salon-szyna Input 0 | Shelly 
+event.oswietlenie_salon_szyna_input_1 | unknown |  | oswietlenie-salon-szyna Input 1 | Shelly 
+event.oswietlenie_sypialnia_lampa_button_0 | unavailable |  | Button 0 | Shelly Shelly Plus 1
+event.oswietlenie_sypialniamala_awaryjne_wyl_button_0 | unavailable |  | Button 0 | Shelly Shelly Plus 1
+event.oswietlenie_sypialniamala_awaryjne_wyl_input_0 | unknown |  | oswietlenie-sypialniamala-awaryjne_wyl Input 0 | Shelly Shelly Plus 1
+group.zaluzje_energy | unknown |  | Żaluzje |  
+input_boolean.salon_auto_mode | on |  | Tryb automatyczny – Salon |  
+input_boolean.urlop | off |  | Urlop |  
+input_select.salon_scene_mode | focus |  | Tryb sceny – Salon |  
+input_text.salon_log_raw | unknown |  | Log – Salon (raw) |  
+light.e_series_e540_floodlight | off |  | E Series E540 Floodlight | Reolink E Series E540
+light.e_series_e540_status_led | on |  | E Series E540 Status LED | Reolink E Series E540
+light.oswietlenie_bawialnia_lampa | off |  | oswietlenie-bawialnia-lampa | Tuya 1 channel dimmer
+light.oswietlenie_kotlownia_lampa | off |  | oswietlenie-kotlownia-lampa | Tuya 1 channel dimmer
+light.oswietlenie_kuchnia_led | off |  | oswietlenie-kuchnia-led | Gledopto Zigbee LED Controller WW/CW (pro)
+light.oswietlenie_przedpokoj_lampa1 | unavailable |  |  | AwoX LED RGB & brightness
+light.oswietlenie_przedpokoj_lampa2 | unavailable |  |  | AwoX LED RGB & brightness
+light.oswietlenie_przedpokoj_lampa3 | unavailable |  |  | AwoX LED RGB & brightness
+light.oswietlenie_salon_szyna_light_0 | unavailable |  | Light 0 | Shelly 
+light.oswietlenie_salon_szyna_light_0_2 | off |  | oswietlenie-salon-szyna Light 0 | Shelly 
+light.oswietlenie_spizarnia_lampa | off |  | oswietlenie-spizarnia-lampa | Tuya 1 channel dimmer
+light.oswietlenie_sypialniamala_biurko2 | off |  | oswietlenie-sypialniamala-biurko2 | Gledopto Zigbee LED Controller WW/CW (pro)
+light.oswietlenie_sypialniamala_lampka_nocna_dol | on |  | oswietlenie-sypialniamala-lampka_nocna_dol | Gledopto Zigbee LED Controller WW/CW (pro)
+light.oswietlenie_sypialniamala_niebo2 | off |  | oswietlenie-sypialniamala-niebo2 | Gledopto Zigbee GU10 LED lamp
+light.wled | on |  | WLED | WLED FOSS
+light.wled_2 | on |  | WLED | WLED FOSS
+light.wled_main | on |  | WLED Main | WLED FOSS
+media_player.biuro | unavailable |  |  | TCL Smart TV Pro
+media_player.chromecast | unavailable |  |  | Google Inc. Chromecast
+media_player.googletv8807 | unavailable |  |  | TCL Smart TV Pro
+media_player.onkyo_tx_8250_4ed04c | off |  | Onkyo TX-8250 | Onkyo And Pioneer Onkyo TX-8250
+media_player.salon | paused |  | Sypialnia | Sonos SYMFONISK Picture frame
+media_player.salon_3 | unavailable |  | Chromecast | Google Inc. Chromecast
+media_player.salon_3_2 | unavailable |  |  | Google Inc. Chromecast
+media_player.unnamed_room | paused |  | Głośnik obraz Salon | Sonos SYMFONISK Picture frame
+number.airpack4_bypass_min_temp_zewnetrzna | 16.5 | °C | AirPack4 Bypass – min. temp. zewnętrzna | Thessla Green AirPack4
+number.airpack4_bypass_prog_chlodzenia_temp_wywiewu | 25 | °C | AirPack4 Bypass – próg chłodzenia (temp. wywiewu) | Thessla Green AirPack4
+number.airpack4_bypass_prog_grzania_temp_wywiewu | 21.5 | °C | AirPack4 Bypass – próg grzania (temp. wywiewu) | Thessla Green AirPack4
+number.airpack4_czas_wietrzenia | 30 | min | AirPack4 Czas wietrzenia | Thessla Green AirPack4
+number.airpack4_intensywnosc_chwilowa_wlacza_tryb_chwilowy | 100 | % | AirPack4 Intensywność chwilowa (włącza tryb chwilowy) | Thessla Green AirPack4
+number.airpack4_intensywnosc_nawiewu_przy_bypass_151_auto | 50 | % | AirPack4 Intensywność nawiewu przy bypass (151 = auto) | Thessla Green AirPack4
+number.airpack4_intensywnosc_otwarte_okna_101_jak_tryb | 101 | % | AirPack4 Intensywność – otwarte okna (101 = jak tryb) | Thessla Green AirPack4
+number.airpack4_intensywnosc_pusty_dom | 20 | % | AirPack4 Intensywność – pusty dom | Thessla Green AirPack4
+number.airpack4_intensywnosc_tryb_manualny | 49 | % | AirPack4 Intensywność – tryb manualny | Thessla Green AirPack4
+number.airpack4_intensywnosc_wietrzenia | 100 | % | AirPack4 Intensywność wietrzenia | Thessla Green AirPack4
+number.e_series_e540_ai_animal_sensitivity | 0 |  | E Series E540 AI animal sensitivity | Reolink E Series E540
+number.e_series_e540_ai_person_sensitivity | 48 |  | E Series E540 AI person sensitivity | Reolink E Series E540
+number.e_series_e540_ai_vehicle_sensitivity | 0 |  | E Series E540 AI vehicle sensitivity | Reolink E Series E540
+number.e_series_e540_auto_track_disappear_time | 10 | s | E Series E540 Auto track disappear time | Reolink E Series E540
+number.e_series_e540_auto_track_limit_left | -1 |  | E Series E540 Auto track limit left | Reolink E Series E540
+number.e_series_e540_auto_track_limit_right | -1 |  | E Series E540 Auto track limit right | Reolink E Series E540
+number.e_series_e540_auto_track_stop_time | 20 | s | E Series E540 Auto track stop time | Reolink E Series E540
+number.e_series_e540_floodlight_turn_on_brightness | 100 |  | E Series E540 Floodlight turn on brightness | Reolink E Series E540
+number.e_series_e540_focus | 63 |  | E Series E540 Focus | Reolink E Series E540
+number.e_series_e540_guard_return_time | 60 | s | E Series E540 Guard return time | Reolink E Series E540
+number.e_series_e540_motion_sensitivity | 24 |  | E Series E540 Motion sensitivity | Reolink E Series E540
+number.e_series_e540_volume | 90 |  | E Series E540 Volume | Reolink E Series E540
+number.e_series_e540_zoom | 4 |  | E Series E540 Zoom | Reolink E Series E540
+number.ems_boiler_boiler_pump_max_power | unavailable | % | EMS Boiler Boiler pump max power | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_boiler_pump_min_power | unavailable | % | EMS Boiler Boiler pump min power | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_burner_max_power | unavailable | % | EMS Boiler Burner max power | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_burner_min_period | unavailable | min | EMS Boiler Burner min period | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_burner_selected_max_power | unavailable | % | EMS Boiler Burner selected max power | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_dhw_disinfection_temperature | unavailable | °C | EMS Boiler dhw Disinfection temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_dhw_flow_temperature_offset | unavailable | °C | EMS Boiler dhw Flow temperature offset | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_dhw_hysteresis_off_temperature | unavailable | °C | EMS Boiler dhw Hysteresis off temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_dhw_hysteresis_on_temperature | unavailable | °C | EMS Boiler dhw Hysteresis on temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_dhw_maximum_temperature | unavailable | °C | EMS Boiler dhw Maximum temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_dhw_selected_lower_temperature | unavailable | °C | EMS Boiler dhw Selected lower temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_dhw_selected_temperature | unavailable | °C | EMS Boiler dhw Selected temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_dhw_single_charge_temperature | unavailable | °C | EMS Boiler dhw Single charge temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_emergency_temperature | unavailable | °C | EMS Boiler Emergency temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_heating_temperature | unavailable | °C | EMS Boiler Heating temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_heatingcurve_base | unavailable | °C | EMS Boiler Heatingcurve base | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_heatingcurve_end | unavailable | °C | EMS Boiler Heatingcurve end | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_hysteresis_off_temperature | unavailable | °C | EMS Boiler Hysteresis off temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_hysteresis_on_temperature | unavailable | °C | EMS Boiler Hysteresis on temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_nofrost_temperature | unavailable | °C | EMS Boiler Nofrost temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_nominal_power | unavailable | kW | EMS Boiler Nominal Power | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_selected_flow_temperature | unavailable | °C | EMS Boiler Selected flow temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_summer_temperature | unavailable | °C | EMS Boiler Summer temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_boiler_time_to_next_maintenance | unavailable | h | EMS Boiler Time to next maintenance | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+number.ems_mixer_hc1_flow_temperature_offset_for_mixer | unavailable | K | EMS Mixer hc1 Flow temperature offset for mixer |  MM100
+number.ems_mixer_hc1_setpoint_flow_temperature | unavailable | °C | EMS Mixer hc1 Setpoint flow temperature |  MM100
+number.ems_mixer_hc1_time_to_set_valve | unavailable | s | EMS Mixer hc1 Time to set valve |  MM100
+number.ems_mixer_hc2_flow_temperature_offset_for_mixer | unavailable | K | EMS Mixer hc2 Flow temperature offset for mixer |  MM100
+number.ems_mixer_hc2_setpoint_flow_temperature | unavailable | °C | EMS Mixer hc2 Setpoint flow temperature |  MM100
+number.ems_mixer_hc2_time_to_set_valve | unavailable | s | EMS Mixer hc2 Time to set valve |  MM100
+number.ems_thermostat_dhw_charge_duration | unavailable | min | EMS Thermostat dhw Charge duration |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_dhw_daily_heating_time | unavailable | min | EMS Thermostat dhw Daily heating time |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_dhw_disinfection_time | unavailable | min | EMS Thermostat dhw Disinfection time |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_base_flow_temperature | unavailable | °C | EMS Thermostat hc1 Base flow temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_comfort_temperature | unavailable | °C | EMS Thermostat hc1 Comfort temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_cooling_temperature | unavailable | °C | EMS Thermostat hc1 Cooling temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_design_temperature | unavailable | °C | EMS Thermostat hc1 Design temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_eco_temperature | unavailable | °C | EMS Thermostat hc1 Eco temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_fast_heatup | unavailable | % | EMS Thermostat hc1 Fast heatup |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_integral_time | unavailable | min | EMS Thermostat hc1 Integral time |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_manual_temperature | unavailable | °C | EMS Thermostat hc1 Manual temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_max_flow_temperature | unavailable | °C | EMS Thermostat hc1 Max flow temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_no_reduce_below_temperature | unavailable | °C | EMS Thermostat hc1 No reduce below temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_nofrost_temperature | unavailable | °C | EMS Thermostat hc1 Nofrost temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_off_reduce_switch_temperature | unavailable | °C | EMS Thermostat hc1 Off/reduce switch temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_offset_temperature | unavailable | °C | EMS Thermostat hc1 Offset temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_reduction_threshold | unavailable | °C | EMS Thermostat hc1 Reduction threshold |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_room_humidity_from_remote | unknown | % | EMS Thermostat hc1 Room humidity from remote |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_room_influence | unavailable | °C | EMS Thermostat hc1 Room influence |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_room_influence_factor | unavailable |  | EMS Thermostat hc1 Room influence factor |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_room_temperature_from_remote | unknown | °C | EMS Thermostat hc1 Room temperature from remote |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_selected_room_temperature | unavailable | °C | EMS Thermostat hc1 Selected room temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_solar_influence | unavailable | °C | EMS Thermostat hc1 Solar influence |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_summer_temperature | unavailable | °C | EMS Thermostat hc1 Summer temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc1_temporary_set_temperature_automode | unavailable | °C | EMS Thermostat hc1 Temporary set temperature automode |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_base_flow_temperature | unavailable | °C | EMS Thermostat hc2 Base flow temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_comfort_temperature | unavailable | °C | EMS Thermostat hc2 Comfort temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_cooling_temperature | unavailable | °C | EMS Thermostat hc2 Cooling temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_design_temperature | unavailable | °C | EMS Thermostat hc2 Design temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_eco_temperature | unavailable | °C | EMS Thermostat hc2 Eco temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_fast_heatup | unavailable | % | EMS Thermostat hc2 Fast heatup |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_integral_time_floor | unavailable | min | EMS Thermostat hc2 Integral time floor |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_manual_temperature | unavailable | °C | EMS Thermostat hc2 Manual temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_max_flow_temperature | unavailable | °C | EMS Thermostat hc2 Max flow temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_no_reduce_below_temperature | unavailable | °C | EMS Thermostat hc2 No reduce below temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_nofrost_temperature | unavailable | °C | EMS Thermostat hc2 Nofrost temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_off_reduce_switch_temperature | unavailable | °C | EMS Thermostat hc2 Off/reduce switch temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_offset_temperature | unavailable | °C | EMS Thermostat hc2 Offset temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_reduction_threshold | unavailable | °C | EMS Thermostat hc2 Reduction threshold |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_room_humidity_from_remote | unknown | % | EMS Thermostat hc2 Room humidity from remote |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_room_influence | unavailable | °C | EMS Thermostat hc2 Room influence |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_room_influence_factor | unavailable |  | EMS Thermostat hc2 Room influence factor |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_room_temperature_from_remote | unknown | °C | EMS Thermostat hc2 Room temperature from remote |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_selected_room_temperature | unavailable | °C | EMS Thermostat hc2 Selected room temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_solar_influence | unavailable | °C | EMS Thermostat hc2 Solar influence |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_summer_temperature | unavailable | °C | EMS Thermostat hc2 Summer temperature |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_hc2_temporary_set_temperature_automode | unavailable | °C | EMS Thermostat hc2 Temporary set temperature automode |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_internal_temperature_offset | unavailable | °C | EMS Thermostat Internal temperature offset |  RC200/RC200, CW100, CR120, CR50
+number.ems_thermostat_minimal_external_temperature | unavailable | °C | EMS Thermostat Minimal external temperature |  RC200/RC200, CW100, CR120, CR50
+number.gniazdko_kuchnia_wentylacja_countdown | 0 | s | gniazdko-kuchnia-wentylacja Countdown | Tuya 1 gang switch module
+number.gniazdko_przedpokoj_domofon_countdown | 0 | s | gniazdko-przedpokoj-domofon Countdown | Tuya 1 gang switch module
+number.gniazdko_sypialniamala_lozko_countdown | 0 | s | gniazdko-sypialniamala-lozko Countdown | Tuya 1 gang switch module
+number.gniazdko_sypialniamala_polki_countdown | 0 | s | gniazdko-sypialniamala-polki Countdown | Tuya 1 gang switch module
+number.gniazdko_sypialniamala_szafa_countdown | 0 | s | gniazdko-sypialniamala-szafa Countdown | Tuya 1 gang switch module
+number.i_9psl_display_brightness | 1 | % | I-9PSL Display brightness | AirGradient AirGradient ONE
+number.i_9psl_display_brightness_2 | 14 | % | I-9PSL Display brightness | AirGradient AirGradient ONE
+number.i_9psl_led_bar_brightness | 1 | % | I-9PSL LED bar brightness | AirGradient AirGradient ONE
+number.i_9psl_led_bar_brightness_2 | 15 | % | I-9PSL LED bar brightness | AirGradient AirGradient ONE
+number.oswietlenie_bawialnia_lampa_countdown | unknown | s | oswietlenie-bawialnia-lampa Countdown | Tuya 1 channel dimmer
+number.oswietlenie_kotlownia_lampa_countdown | unknown | s | oswietlenie-kotlownia-lampa Countdown | Tuya 1 channel dimmer
+number.oswietlenie_lazienka_lampa_countdown | 0 | s | oswietlenie-lazienka-lampa Countdown | Tuya 1 gang switch module
+number.oswietlenie_przedpokoj_podlogowe_countdown | 0 | s | oswietlenie-przedpokoj-podlogowe Countdown | Tuya 1 gang switch module
+number.oswietlenie_schody_lampa_countdown | 0 | s | oswietlenie-schody-lampa Countdown | Tuya 1 gang switch module
+number.oswietlenie_spizarnia_lampa_countdown | unknown | s | oswietlenie-spizarnia-lampa Countdown | Tuya 1 channel dimmer
+number.salon_balance | 0 |  | Sypialnia Balance | Sonos SYMFONISK Picture frame
+number.salon_bass | 7 |  | Sypialnia Bass | Sonos SYMFONISK Picture frame
+number.salon_treble | 0 |  | Sypialnia Treble | Sonos SYMFONISK Picture frame
+number.smart_unifon_aktywuj_o_godzinie | 8.0 |  | Smart Unifon Aktywuj o godzinie | esp8266 smart_unifon_Proel
+number.smart_unifon_wycisz_o_godzinie | 22.0 |  | Smart Unifon Wycisz o godzinie | esp8266 smart_unifon_Proel
+number.smart_unifon_zw_oka_naci_ni_cia_przycisku | 2.0 |  | Smart Unifon Zwłoka naciśnięcia przycisku | esp8266 smart_unifon_Proel
+number.smart_unifon_zw_oka_podniesienia_s_uchawki | 1.0 |  | Smart Unifon Zwłoka podniesienia słuchawki | esp8266 smart_unifon_Proel
+number.unnamed_room_balance | 0 |  | Salon Balance | Sonos SYMFONISK Picture frame
+number.unnamed_room_bass | 0 |  | Salon Bass | Sonos SYMFONISK Picture frame
+number.unnamed_room_treble | 0 |  | Salon Treble | Sonos SYMFONISK Picture frame
+number.wled_intensity | 128 |  | WLED Intensity | WLED FOSS
+number.wled_intensity_2 | 128 |  | WLED Intensity | WLED FOSS
+number.wled_speed | 128 |  | WLED Speed | WLED FOSS
+number.wled_speed_2 | 128 |  | WLED Speed | WLED FOSS
+person.domownik | home |  | paranoiq |  
+person.guest | unknown |  | guest |  
+person.monkali | unknown |  | Monkali |  
+select.0xa4c138c23228f7ac_power_outage_memory | on |  | przedpokoj-dzwonek Power outage memory | Tuya Switch with power monitoring
+select.0xa4c138c23228f7ac_switch_type | momentary |  | przedpokoj-dzwonek Switch type | Tuya Switch with power monitoring
+select.airpack4_bypass_sposob_dzialania | tylko przepustnica |  | AirPack4 Bypass – sposób działania | Thessla Green AirPack4
+select.airpack4_harmonogram_sezon | zima |  | AirPack4 Harmonogram (sezon) | Thessla Green AirPack4
+select.airpack4_tryb_pracy | automatyczny |  | AirPack4 Tryb pracy | Thessla Green AirPack4
+select.e_series_e540_day_night_mode | auto |  | E Series E540 Day night mode | Reolink E Series E540
+select.e_series_e540_floodlight_mode | off |  | E Series E540 Floodlight mode | Reolink E Series E540
+select.e_series_e540_ptz_preset | unknown |  | E Series E540 PTZ preset | Reolink E Series E540
+select.ems_boiler_boiler_pump_characteristic | unavailable |  | EMS Boiler Boiler pump characteristic | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+select.ems_boiler_chimney_sweeper | unknown |  | EMS Boiler Chimney sweeper | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+select.ems_boiler_dhw_circulation_pump_mode | unavailable |  | EMS Boiler dhw Circulation pump mode | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+select.ems_boiler_dhw_comfort_mode | unavailable |  | EMS Boiler dhw Comfort mode | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+select.ems_boiler_maintenance_scheduled | unavailable |  | EMS Boiler Maintenance scheduled | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+select.ems_boiler_reset | unknown |  | EMS Boiler Reset | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+select.ems_thermostat_building_type | unavailable |  | EMS Thermostat Building type |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_dhw_circulation_pump_mode | unavailable |  | EMS Thermostat dhw Circulation pump mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_dhw_disinfection_day | unavailable |  | EMS Thermostat dhw Disinfection day |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_dhw_operating_mode | unavailable |  | EMS Thermostat dhw Operating mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_control_device | unavailable |  | EMS Thermostat hc1 Control device |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_control_mode | unavailable |  | EMS Thermostat hc1 Control mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_heating_pid | unavailable |  | EMS Thermostat hc1 Heating PID |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_heating_type | unavailable |  | EMS Thermostat hc1 Heating type |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_hp_mode | unavailable |  | EMS Thermostat hc1 HP Mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_nofrost_mode | unavailable |  | EMS Thermostat hc1 Nofrost mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_operating_mode | unavailable |  | EMS Thermostat hc1 Operating mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_program | unavailable |  | EMS Thermostat hc1 Program |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_reduce_mode | unavailable |  | EMS Thermostat hc1 Reduce mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_set_summer_mode | unavailable |  | EMS Thermostat hc1 Set summer mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc1_switch_program_mode | unavailable |  | EMS Thermostat hc1 Switch program mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_control_device | unavailable |  | EMS Thermostat hc2 Control device |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_control_mode | unavailable |  | EMS Thermostat hc2 Control mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_heating_pid | unavailable |  | EMS Thermostat hc2 Heating PID |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_heating_type | unavailable |  | EMS Thermostat hc2 Heating type |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_hp_mode | unavailable |  | EMS Thermostat hc2 HP Mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_nofrost_mode | unavailable |  | EMS Thermostat hc2 Nofrost mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_operating_mode | unavailable |  | EMS Thermostat hc2 Operating mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_program | unavailable |  | EMS Thermostat hc2 Program |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_reduce_mode | unavailable |  | EMS Thermostat hc2 Reduce mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_set_summer_mode | unavailable |  | EMS Thermostat hc2 Set summer mode |  RC200/RC200, CW100, CR120, CR50
+select.ems_thermostat_hc2_switch_program_mode | unavailable |  | EMS Thermostat hc2 Switch program mode |  RC200/RC200, CW100, CR120, CR50
+select.gniazdko_kotlownia_odkurzacz_power_outage_memory | on |  | gniazdko-kotlownia-odkurzacz Power outage memory | Tuya Switch with power monitoring
+select.gniazdko_kotlownia_odkurzacz_switch_type | toggle |  | gniazdko-kotlownia-odkurzacz Switch type | Tuya Switch with power monitoring
+select.gniazdko_kotlownia_ogrzewanie_power_outage_memory | on |  | gniazdko-kotlownia-ogrzewanie Power outage memory | Tuya Switch with power monitoring
+select.gniazdko_kotlownia_ogrzewanie_switch_type | toggle |  | gniazdko-kotlownia-ogrzewanie Switch type | Tuya Switch with power monitoring
+select.gniazdko_kotlownia_rack_power_outage_memory | on |  | gniazdko-kotlownia-rack Power outage memory | Tuya Switch with power monitoring
+select.gniazdko_kotlownia_rack_switch_type | toggle |  | gniazdko-kotlownia-rack Switch type | Tuya Switch with power monitoring
+select.gniazdko_kuchnia_ekspres_power_outage_memory | on |  | gniazdko-kuchnia-ekspres Power outage memory | Tuya Switch with power monitoring
+select.gniazdko_kuchnia_ekspres_switch_type | toggle |  | gniazdko-kuchnia-ekspres Switch type | Tuya Switch with power monitoring
+select.gniazdko_kuchnia_lodowka_power_outage_memory | on |  | gniazdko-kuchnia-lodowka Power outage memory | Tuya Switch with power monitoring
+select.gniazdko_kuchnia_lodowka_switch_type | toggle |  | gniazdko-kuchnia-lodowka Switch type | Tuya Switch with power monitoring
+select.gniazdko_kuchnia_piekarnik_power_outage_memory | on |  | gniazdko-kuchnia-piekarnik Power outage memory | Tuya Switch with power monitoring
+select.gniazdko_kuchnia_piekarnik_switch_type | state |  | gniazdko-kuchnia-piekarnik Switch type | Tuya Switch with power monitoring
+select.gniazdko_kuchnia_wentylacja_indicator_mode | unknown |  | gniazdko-kuchnia-wentylacja Indicator mode | Tuya 1 gang switch module
+select.gniazdko_kuchnia_wentylacja_power_outage_memory | restore |  | gniazdko-kuchnia-wentylacja Power outage memory | Tuya 1 gang switch module
+select.gniazdko_kuchnia_wentylacja_switch_type | momentary |  | gniazdko-kuchnia-wentylacja Switch type | Tuya 1 gang switch module
+select.gniazdko_kuchnia_zamrazarka_power_outage_memory | on |  | gniazdko-kuchnia-zamrazarka Power outage memory | Tuya Switch with power monitoring
+select.gniazdko_kuchnia_zamrazarka_switch_type | toggle |  | gniazdko-kuchnia-zamrazarka Switch type | Tuya Switch with power monitoring
+select.gniazdko_przedpokoj_domofon_indicator_mode | unknown |  | gniazdko-przedpokoj-domofon Indicator mode | Tuya 1 gang switch module
+select.gniazdko_przedpokoj_domofon_power_on_behavior | unavailable |  | Power-on behavior | Tuya 1 gang switch module
+select.gniazdko_przedpokoj_domofon_power_outage_memory | unknown |  | gniazdko-przedpokoj-domofon Power outage memory | Tuya 1 gang switch module
+select.gniazdko_przedpokoj_domofon_switch_type | toggle |  | gniazdko-przedpokoj-domofon Switch type | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_lozko_indicator_mode | unknown |  | gniazdko-sypialniamala-lozko Indicator mode | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_lozko_power_on_behavior | unavailable |  | Power-on behavior | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_lozko_power_outage_memory | unknown |  | gniazdko-sypialniamala-lozko Power outage memory | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_lozko_switch_type | toggle |  | gniazdko-sypialniamala-lozko Switch type | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_polki_indicator_mode | unknown |  | gniazdko-sypialniamala-polki Indicator mode | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_polki_power_on_behavior | unavailable |  | Power-on behavior | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_polki_power_outage_memory | unknown |  | gniazdko-sypialniamala-polki Power outage memory | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_polki_switch_type | toggle |  | gniazdko-sypialniamala-polki Switch type | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_szafa_indicator_mode | unknown |  | gniazdko-sypialniamala-szafa Indicator mode | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_szafa_power_on_behavior | unavailable |  | Power-on behavior | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_szafa_power_outage_memory | unknown |  | gniazdko-sypialniamala-szafa Power outage memory | Tuya 1 gang switch module
+select.gniazdko_sypialniamala_szafa_switch_type | toggle |  | gniazdko-sypialniamala-szafa Switch type | Tuya 1 gang switch module
+select.i_9psl_co2_automatic_baseline_duration | 8 |  | I-9PSL CO2 automatic baseline duration | AirGradient AirGradient ONE
+select.i_9psl_co2_automatic_baseline_duration_2 | 8 |  | I-9PSL CO2 automatic baseline duration | AirGradient AirGradient ONE
+select.i_9psl_configuration_source | local |  | I-9PSL Configuration source | AirGradient AirGradient ONE
+select.i_9psl_configuration_source_2 | local |  | I-9PSL Configuration source | AirGradient AirGradient ONE
+select.i_9psl_display_pm_standard | ugm3 |  | I-9PSL Display PM standard | AirGradient AirGradient ONE
+select.i_9psl_display_pm_standard_2 | ugm3 |  | I-9PSL Display PM standard | AirGradient AirGradient ONE
+select.i_9psl_display_temperature_unit | c |  | I-9PSL Display temperature unit | AirGradient AirGradient ONE
+select.i_9psl_display_temperature_unit_2 | c |  | I-9PSL Display temperature unit | AirGradient AirGradient ONE
+select.i_9psl_led_bar_mode | co2 |  | I-9PSL LED bar mode | AirGradient AirGradient ONE
+select.i_9psl_led_bar_mode_2 | pm |  | I-9PSL LED bar mode | AirGradient AirGradient ONE
+select.i_9psl_nox_index_learning_offset | 12 |  | I-9PSL NOx index learning offset | AirGradient AirGradient ONE
+select.i_9psl_nox_index_learning_offset_2 | 12 |  | I-9PSL NOx index learning offset | AirGradient AirGradient ONE
+select.i_9psl_voc_index_learning_offset | 12 |  | I-9PSL VOC index learning offset | AirGradient AirGradient ONE
+select.i_9psl_voc_index_learning_offset_2 | 12 |  | I-9PSL VOC index learning offset | AirGradient AirGradient ONE
+select.o_1pp_configuration_source | cloud |  | O-1PP Configuration source | AirGradient AirGradient Open Air
+select.oswietlenie_bawialnia_lampa_light_type | unavailable |  | Light type | Tuya 1 channel dimmer
+select.oswietlenie_bawialnia_lampa_power_on_behavior | off |  | oswietlenie-bawialnia-lampa Power-on behavior | Tuya 1 channel dimmer
+select.oswietlenie_bawialnia_lampa_switch_type | momentary |  | oswietlenie-bawialnia-lampa Switch type | Tuya 1 channel dimmer
+select.oswietlenie_kotlownia_lampa_light_type | unavailable |  | Light type | Tuya 1 channel dimmer
+select.oswietlenie_kotlownia_lampa_power_on_behavior | previous |  | oswietlenie-kotlownia-lampa Power-on behavior | Tuya 1 channel dimmer
+select.oswietlenie_kotlownia_lampa_switch_type | unknown |  | oswietlenie-kotlownia-lampa Switch type | Tuya 1 channel dimmer
+select.oswietlenie_kuchnia_led_power_on_behavior | off |  | oswietlenie-kuchnia-led Power-on behavior | Gledopto Zigbee LED Controller WW/CW (pro)
+select.oswietlenie_lazienka_lampa_indicator_mode | unknown |  | oswietlenie-lazienka-lampa Indicator mode | Tuya 1 gang switch module
+select.oswietlenie_lazienka_lampa_power_on_behavior | unavailable |  | Power-on behavior | Tuya 1 gang switch module
+select.oswietlenie_lazienka_lampa_power_outage_memory | unknown |  | oswietlenie-lazienka-lampa Power outage memory | Tuya 1 gang switch module
+select.oswietlenie_lazienka_lampa_switch_type | momentary |  | oswietlenie-lazienka-lampa Switch type | Tuya 1 gang switch module
+select.oswietlenie_przedpokoj_lampa1_power_on_behavior | unavailable |  | Power-on behavior | AwoX LED RGB & brightness
+select.oswietlenie_przedpokoj_lampa2_power_on_behavior | unavailable |  | Power-on behavior | AwoX LED RGB & brightness
+select.oswietlenie_przedpokoj_lampa3_power_on_behavior | unavailable |  | Power-on behavior | AwoX LED RGB & brightness
+select.oswietlenie_przedpokoj_podlogowe_indicator_mode | unknown |  | oswietlenie-przedpokoj-podlogowe Indicator mode | Tuya 1 gang switch module
+select.oswietlenie_przedpokoj_podlogowe_power_on_behavior | unavailable |  | Power-on behavior | Tuya 1 gang switch module
+select.oswietlenie_przedpokoj_podlogowe_power_outage_memory | unknown |  | oswietlenie-przedpokoj-podlogowe Power outage memory | Tuya 1 gang switch module
+select.oswietlenie_przedpokoj_podlogowe_switch_type | momentary |  | oswietlenie-przedpokoj-podlogowe Switch type | Tuya 1 gang switch module
+select.oswietlenie_schody_lampa_indicator_mode | unknown |  | oswietlenie-schody-lampa Indicator mode | Tuya 1 gang switch module
+select.oswietlenie_schody_lampa_power_on_behavior | unavailable |  | Power-on behavior | Tuya 1 gang switch module
+select.oswietlenie_schody_lampa_power_outage_memory | unknown |  | oswietlenie-schody-lampa Power outage memory | Tuya 1 gang switch module
+select.oswietlenie_schody_lampa_switch_type | momentary |  | oswietlenie-schody-lampa Switch type | Tuya 1 gang switch module
+select.oswietlenie_spizarnia_lampa_light_type | unavailable |  | Light type | Tuya 1 channel dimmer
+select.oswietlenie_spizarnia_lampa_power_on_behavior | previous |  | oswietlenie-spizarnia-lampa Power-on behavior | Tuya 1 channel dimmer
+select.oswietlenie_spizarnia_lampa_switch_type | unknown |  | oswietlenie-spizarnia-lampa Switch type | Tuya 1 channel dimmer
+select.oswietlenie_sypialniamala_biurko2_power_on_behavior | off |  | oswietlenie-sypialniamala-biurko2 Power-on behavior | Gledopto Zigbee LED Controller WW/CW (pro)
+select.oswietlenie_sypialniamala_lampka_nocna_dol_power_on_behavior | off |  | oswietlenie-sypialniamala-lampka_nocna_dol Power-on behavior | Gledopto Zigbee LED Controller WW/CW (pro)
+select.oswietlenie_sypialniamala_niebo2_power_on_behavior | unknown |  | oswietlenie-sypialniamala-niebo2 Power-on behavior | Gledopto Zigbee GU10 LED lamp
+select.time_of_day | before_midnight |  | Time of Day |  
+select.wled_color_palette | Default |  | WLED Color palette | WLED FOSS
+select.wled_color_palette_2 | Default |  | WLED Color palette | WLED FOSS
+select.wled_live_override | 0 |  | WLED Live override | WLED FOSS
+select.wled_live_override_2 | 0 |  | WLED Live override | WLED FOSS
+select.wled_playlist | unavailable |  | WLED Playlist | WLED FOSS
+select.wled_playlist_2 | unavailable |  | WLED Playlist | WLED FOSS
+select.wled_preset | unknown |  | WLED Preset | WLED FOSS
+select.wled_preset_2 | unknown |  | WLED Preset | WLED FOSS
+select.zigbee2mqtt_bridge_log_level | info |  | Zigbee2MQTT Bridge Log level | Zigbee2MQTT Bridge
+sensor.0xa4c1389659e68bfb_battery | 100 | % | czujnik-kotlownia-kontaktron Battery | Tuya Door/window sensor
+sensor.0xa4c1389659e68bfb_voltage | 2900 | mV | czujnik-kotlownia-kontaktron Voltage | Tuya Door/window sensor
+sensor.0xa4c138c23228f7ac_current | 0 | A | przedpokoj-dzwonek Current | Tuya Switch with power monitoring
+sensor.0xa4c138c23228f7ac_energy | 0.18 | kWh | przedpokoj-dzwonek Energy | Tuya Switch with power monitoring
+sensor.0xa4c138c23228f7ac_power | 0 | W | przedpokoj-dzwonek Power | Tuya Switch with power monitoring
+sensor.0xa4c138c23228f7ac_voltage | 227 | V | przedpokoj-dzwonek Voltage | Tuya Switch with power monitoring
+sensor.21081111rg_battery_health | good |  | Marcin Tabakiernik  Battery health | Xiaomi 21081111RG
+sensor.21081111rg_battery_level | 1 | % | Marcin Tabakiernik  Battery level | Xiaomi 21081111RG
+sensor.21081111rg_battery_power | 0.5 | W | Marcin Tabakiernik  Battery power | Xiaomi 21081111RG
+sensor.21081111rg_battery_state | discharging |  | Marcin Tabakiernik  Battery state | Xiaomi 21081111RG
+sensor.21081111rg_battery_temperature | 24.9 | °C | Marcin Tabakiernik  Battery temperature | Xiaomi 21081111RG
+sensor.21081111rg_car_battery | unavailable | % | Marcin Tabakiernik  Car battery | Xiaomi 21081111RG
+sensor.21081111rg_car_fuel | unavailable | % | Marcin Tabakiernik  Car fuel | Xiaomi 21081111RG
+sensor.21081111rg_car_name | unavailable |  | Marcin Tabakiernik  Car name | Xiaomi 21081111RG
+sensor.21081111rg_car_odometer | unavailable | m | Marcin Tabakiernik  Car odometer | Xiaomi 21081111RG
+sensor.21081111rg_charger_type | none |  | Marcin Tabakiernik  Charger type | Xiaomi 21081111RG
+sensor.airpack4_bypass_status | nieaktywny |  | AirPack4 Bypass – status | Thessla Green AirPack4
+sensor.airpack4_funkcja_specjalna | brak |  | AirPack4 Funkcja specjalna | Thessla Green AirPack4
+sensor.airpack4_intensywnosc_nawiewu | 35 | % | AirPack4 Intensywność nawiewu | Thessla Green AirPack4
+sensor.airpack4_intensywnosc_wywiewu | 35 | % | AirPack4 Intensywność wywiewu | Thessla Green AirPack4
+sensor.airpack4_kody_alarmow | E? |  | AirPack4 Kody alarmów | Thessla Green AirPack4
+sensor.airpack4_przeplyw_nawiewu | 106 | m³/h | AirPack4 Przepływ nawiewu | Thessla Green AirPack4
+sensor.airpack4_przeplyw_wywiewu | 105 | m³/h | AirPack4 Przepływ wywiewu | Thessla Green AirPack4
+sensor.airpack4_temperatura_nawiewu | 18.3 | °C | AirPack4 Temperatura nawiewu | Thessla Green AirPack4
+sensor.airpack4_temperatura_wywiewu | 22 | °C | AirPack4 Temperatura wywiewu | Thessla Green AirPack4
+sensor.airpack4_temperatura_za_nagrzewnica_fpx | 3.3 | °C | AirPack4 Temperatura za nagrzewnicą FPX | Thessla Green AirPack4
+sensor.airpack4_temperatura_zewnetrzna | 2.6 | °C | AirPack4 Temperatura zewnętrzna | Thessla Green AirPack4
+sensor.airpack4_tryb_fpx | wyłączony |  | AirPack4 Tryb FPX | Thessla Green AirPack4
+sensor.airpack4_zadany_przeplyw_nawiewu | 105 | m³/h | AirPack4 Zadany przepływ nawiewu | Thessla Green AirPack4
+sensor.airpack4_zadany_przeplyw_wywiewu | 105 | m³/h | AirPack4 Zadany przepływ wywiewu | Thessla Green AirPack4
+sensor.akcje_salon_stol_last_restart | unavailable |  | Last restart | Shelly Shelly Plus i4
+sensor.akcje_salon_stol_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus i4
+sensor.antesola_grzejnik_lazienka_trv_202_battery | 77 | % | antesola-grzejnik-lazienka TRV 202 Battery | Shelly BLU TRV
+sensor.antesola_grzejnik_lazienka_trv_202_valve_position | 6 | % | antesola-grzejnik-lazienka TRV 202 Valve Position | Shelly BLU TRV
+sensor.average_mean_temperature | 21.12 | °C | Average mean temperature |  
+sensor.backup_state | backed_up |  | Backup State |  
+sensor.biuro_sensor_ht_temperature | 21.2 | °C | BTHome Shelly H&T Temperature |  BTHome sensor
+sensor.bthome_shelly_h_t_battery | 96 | % | BTHome Shelly H&T Battery |  BTHome sensor
+sensor.bthome_shelly_h_t_humidity | 40 | % | BTHome Shelly H&T Humidity |  BTHome sensor
+sensor.czujnik_bawialnia_battery | 33 | % | czujnik-bawialnia Battery | Xiaomi BTHome sensor
+sensor.czujnik_bawialnia_count | 0 |  | czujnik-bawialnia Count | Xiaomi BTHome sensor
+sensor.czujnik_bawialnia_humidity | 47.07 | % | czujnik-bawialnia Humidity | Xiaomi BTHome sensor
+sensor.czujnik_bawialnia_mean | 21.09 | °C | Mean (Bawialnia) | Xiaomi BTHome sensor
+sensor.czujnik_bawialnia_temperature | 21.12 | °C | czujnik-bawialnia Temperature | Xiaomi BTHome sensor
+sensor.czujnik_bawialnia_voltage | 2.464 | V | czujnik-bawialnia Voltage | Xiaomi BTHome sensor
+sensor.czujnik_lazienkadol_battery | 97 | % | czujnik-lazienkadol Battery | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_lazienkadol_count | 0 |  | czujnik-lazienkadol Count | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_lazienkadol_humidity | 49.48 | % | czujnik-lazienkadol Humidity | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_lazienkadol_temperature | 21.0 | °C | czujnik-lazienkadol Temperature | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_lazienkadol_voltage | 2.98 | V | czujnik-lazienkadol Voltage | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_salon_battery | 100 | % | czujnik_salon Battery | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_salon_count | 0 |  | czujnik_salon Count | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_salon_humidity | 46.7 | % | czujnik_salon Humidity | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_salon_lux_indoor_battery | unavailable | % | czujnik-salon-lux_indoor Battery | Xiaomi Mi light sensor
+sensor.czujnik_salon_lux_indoor_illuminance | unavailable | lx | czujnik-salon-lux_indoor Illuminance | Xiaomi Mi light sensor
+sensor.czujnik_salon_lux_indoor_illuminance_raw | unavailable |  | czujnik-salon-lux_indoor Illuminance raw | Xiaomi Mi light sensor
+sensor.czujnik_salon_lux_indoor_voltage | unavailable | mV | czujnik-salon-lux_indoor Voltage | Xiaomi Mi light sensor
+sensor.czujnik_salon_lux_outdoor_battery | unavailable | % | czujnik-salon-lux_outdoor Battery | Xiaomi Mi light sensor
+sensor.czujnik_salon_lux_outdoor_illuminance | unavailable | lx | czujnik-salon-lux_outdoor Illuminance | Xiaomi Mi light sensor
+sensor.czujnik_salon_lux_outdoor_voltage | unavailable | mV | czujnik-salon-lux_outdoor Voltage | Xiaomi Mi light sensor
+sensor.czujnik_salon_temperature | 21.68 | °C | czujnik_salon Temperature | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_salon_voltage | 3.007 | V | czujnik_salon Voltage | Xiaomi Temperature/Humidity sensor
+sensor.czujnik_spizarnia_kontaktron_battery | 100 | % | czujnik-spizarnia-kontaktron Battery | Tuya Door/window sensor
+sensor.czujnik_spizarnia_kontaktron_voltage | 2900 | mV | czujnik-spizarnia-kontaktron Voltage | Tuya Door/window sensor
+sensor.czujnik_sypialnia_battery | 95 | % | czujnik-sypialnia Battery | Xiaomi BTHome sensor
+sensor.czujnik_sypialnia_count | 0 |  | czujnik-sypialnia Count | Xiaomi BTHome sensor
+sensor.czujnik_sypialnia_humidity | 50.22 | % | czujnik-sypialnia Humidity | Xiaomi BTHome sensor
+sensor.czujnik_sypialnia_mean | 20.84 | °C | Mean (Sypialnia) | Xiaomi BTHome sensor
+sensor.czujnik_sypialnia_temperature | 20.81 | °C | czujnik-sypialnia Temperature | Xiaomi BTHome sensor
+sensor.czujnik_sypialnia_voltage | 2.966 | V | czujnik-sypialnia Voltage | Xiaomi BTHome sensor
+sensor.czujnik_sypialniamala_battery | 66 | % | czujnik-sypialniamala Battery | Xiaomi BTHome sensor
+sensor.czujnik_sypialniamala_count | 0 |  | czujnik-sypialniamala Count | Xiaomi BTHome sensor
+sensor.czujnik_sypialniamala_humidity | 44.52 | % | czujnik-sypialniamala Humidity | Xiaomi BTHome sensor
+sensor.czujnik_sypialniamala_mean | 21.43 | °C | Mean (Sypialnia mała) | Xiaomi BTHome sensor
+sensor.czujnik_sypialniamala_temperature | 21.42 | °C | czujnik-sypialniamala Temperature | Xiaomi BTHome sensor
+sensor.czujnik_sypialniamala_voltage | 2.735 | V | czujnik-sypialniamala Voltage | Xiaomi BTHome sensor
+sensor.disk_free | 94.8 | GiB | System Monitor Disk free / | System Monitor 
+sensor.disk_use | 10.0 | GiB | System Monitor Disk use / | System Monitor 
+sensor.disk_use_percent_config | 9.6 | % | System Monitor Disk usage /config | System Monitor 
+sensor.e_series_e540_ptz_pan_position | 1421 |  | E Series E540 PTZ pan position | Reolink E Series E540
+sensor.ems_analog_sensors_core_voltage | unavailable | V | EMS Analog Sensors core_voltage | EMS-ESP EMS-ESP
+sensor.ems_analog_sensors_supply_voltage | unavailable | V | EMS Analog Sensors supply_voltage | EMS-ESP EMS-ESP
+sensor.ems_boiler_burner_current_power | unavailable | % | EMS Boiler Burner current power | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_burner_current_power_absolute | unavailable | % | EMS Boiler Burner current power (absolute) | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_burner_stage_2_operating_time | unavailable | min | EMS Boiler Burner stage 2 operating time | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_burner_starts | unavailable |  | EMS Boiler Burner starts | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_burner_starts_heating | unavailable |  | EMS Boiler Burner starts heating | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_current_flow_temperature | unavailable | °C | EMS Boiler Current flow temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_active_time | unavailable | min | EMS Boiler dhw Active time | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_current_extern_temperature | unavailable | °C | EMS Boiler dhw Current extern temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_current_intern_temperature | unavailable | °C | EMS Boiler dhw Current intern temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_current_tap_water_flow | unavailable | L/min | EMS Boiler dhw Current tap water flow | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_energy | unavailable | kWh | EMS Boiler dhw Energy | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_gas_meter | unavailable | kWh | EMS Boiler dhw Gas meter | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_meter | unavailable | kWh | EMS Boiler dhw Meter | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_set_temperature | unavailable | °C | EMS Boiler dhw Set temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_dhw_starts | unavailable |  | EMS Boiler dhw Starts | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_energy_heating | unavailable | kWh | EMS Boiler Energy heating | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_exhaust_temperature | unavailable | °C | EMS Boiler Exhaust temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_flame_current | unavailable | µA | EMS Boiler Flame current | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_flow_pc0 | unavailable | L/h | EMS Boiler Flow PC0 | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_gas_meter_heating | unavailable | kWh | EMS Boiler Gas meter heating | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_heating_block | unavailable | °C | EMS Boiler Heating block | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_heating_pump_modulation | unavailable | % | EMS Boiler Heating pump modulation | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_last_error_code | unavailable |  | EMS Boiler Last error code | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_low_loss_header | unavailable | °C | EMS Boiler Low loss header | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_meter_heating | unavailable | kWh | EMS Boiler Meter heating | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_outside_temperature | unavailable | °C | EMS Boiler Outside temperature | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_service_code | unavailable |  | EMS Boiler Service code | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_service_code_number | unavailable |  | EMS Boiler Service code number | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_system_pressure | unavailable | bar | EMS Boiler System pressure | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_total_burner_operating_time | unavailable | min | EMS Boiler Total burner operating time | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_total_energy | unavailable | kWh | EMS Boiler Total energy | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_total_heat_operating_time | unavailable | min | EMS Boiler Total heat operating time | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_boiler_total_uba_operating_time | unavailable | min | EMS Boiler Total UBA operating time | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+sensor.ems_ems_bus | unavailable |  | EMS EMS Bus | EMS-ESP EMS-ESP
+sensor.ems_free_memory | unavailable | kB | EMS Free memory | EMS-ESP EMS-ESP
+sensor.ems_max_alloc | unavailable | kB | EMS Max alloc | EMS-ESP EMS-ESP
+sensor.ems_mixer_hc1_mixing_valve_actuator_vc1 | unavailable | % | EMS Mixer hc1 Mixing valve actuator (VC1) |  MM100
+sensor.ems_mixer_hc2_flow_temperature_tc1 | unavailable | °C | EMS Mixer hc2 Flow temperature (TC1) |  MM100
+sensor.ems_mixer_hc2_mixing_valve_actuator_vc1 | unavailable | % | EMS Mixer hc2 Mixing valve actuator (VC1) |  MM100
+sensor.ems_mqtt_fails | unavailable |  | EMS MQTT fails | EMS-ESP EMS-ESP
+sensor.ems_rssi | unavailable | dBm | EMS RSSI | EMS-ESP EMS-ESP
+sensor.ems_rx_fails | unavailable |  | EMS Rx fails | EMS-ESP EMS-ESP
+sensor.ems_rx_received | unavailable |  | EMS Rx received | EMS-ESP EMS-ESP
+sensor.ems_shower_sensors_shower_duration | unavailable | s | EMS Shower Sensors Shower Duration | EMS-ESP EMS-ESP
+sensor.ems_signal | unavailable | % | EMS Signal | EMS-ESP EMS-ESP
+sensor.ems_temperature_sensors_gateway_temperature | unavailable | °C | EMS Temperature Sensors gateway_temperature | EMS-ESP EMS-ESP
+sensor.ems_thermostat_damped_outdoor_temperature | unavailable | °C | EMS Thermostat Damped outdoor temperature |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_floor_drying | unavailable |  | EMS Thermostat Floor drying |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_floor_drying_temperature | unavailable | °C | EMS Thermostat Floor drying temperature |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc1_current_room_influence | unavailable | °C | EMS Thermostat hc1 Current room influence |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc1_current_room_temperature | unavailable | °C | EMS Thermostat hc1 Current room temperature |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc1_current_solar_influence | unavailable | °C | EMS Thermostat hc1 Current solar influence |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc1_mode_type | unavailable |  | EMS Thermostat hc1 Mode type |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc1_rf_room_temperature_sensor | unavailable | °C | EMS Thermostat hc1 RF room temperature sensor |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc1_summer_mode | unavailable |  | EMS Thermostat hc1 Summer mode |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc1_target_flow_temperature | unavailable | °C | EMS Thermostat hc1 Target flow temperature |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc2_current_room_influence | unavailable | °C | EMS Thermostat hc2 Current room influence |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc2_current_room_temperature | unavailable | °C | EMS Thermostat hc2 Current room temperature |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc2_current_solar_influence | unavailable | °C | EMS Thermostat hc2 Current solar influence |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc2_mode_type | unavailable |  | EMS Thermostat hc2 Mode type |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc2_rf_room_temperature_sensor | unavailable | °C | hc2 RF room temperature sensor |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc2_summer_mode | unavailable |  | EMS Thermostat hc2 Summer mode |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_hc2_target_flow_temperature | unavailable | °C | EMS Thermostat hc2 Target flow temperature |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_thermostat_last_error_code | unavailable |  | EMS Thermostat Last error code |  RC200/RC200, CW100, CR120, CR50
+sensor.ems_tx_fails | unavailable |  | EMS Tx fails | EMS-ESP EMS-ESP
+sensor.ems_tx_reads | unavailable |  | EMS Tx reads | EMS-ESP EMS-ESP
+sensor.ems_tx_writes | unavailable |  | EMS Tx writes | EMS-ESP EMS-ESP
+sensor.ems_uptime | unavailable |  | EMS Uptime | EMS-ESP EMS-ESP
+sensor.ems_uptime_sec | unavailable | s | EMS Uptime (sec) | EMS-ESP EMS-ESP
+sensor.ems_version | unavailable |  | EMS Version | EMS-ESP EMS-ESP
+sensor.ems_wifi_reconnects | unavailable |  | EMS WiFi reconnects | EMS-ESP EMS-ESP
+sensor.gniazdko_kotlownia_odkurzacz_current | 0 | A | gniazdko-kotlownia-odkurzacz Current | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_odkurzacz_energy | 337.12 | kWh | gniazdko-kotlownia-odkurzacz Energy | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_odkurzacz_power | 0 | W | gniazdko-kotlownia-odkurzacz Power | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_odkurzacz_voltage | 225 | V | gniazdko-kotlownia-odkurzacz Voltage | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_ogrzewanie_current | 0.61 | A | gniazdko-kotlownia-ogrzewanie Current | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_ogrzewanie_energy | 736.25 | kWh | gniazdko-kotlownia-ogrzewanie Energy | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_ogrzewanie_power | 80 | W | gniazdko-kotlownia-ogrzewanie Power | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_ogrzewanie_voltage | 225 | V | gniazdko-kotlownia-ogrzewanie Voltage | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_rack_current | 0.33 | A | gniazdko-kotlownia-rack Current | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_rack_energy | 1431.46 | kWh | gniazdko-kotlownia-rack Energy | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_rack_power | 50 | W | gniazdko-kotlownia-rack Power | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_rack_voltage | 225 | V | gniazdko-kotlownia-rack Voltage | Tuya Switch with power monitoring
+sensor.gniazdko_kotlownia_suszarka_gniazdko_kotlownia_suszarka_energy | unavailable | Wh | gniazdko-kotlownia-suszarka Energy | Shelly Shelly Plug S Gen3
+sensor.gniazdko_kotlownia_suszarka_gniazdko_kotlownia_suszarka_power | unavailable | W | gniazdko-kotlownia-suszarka Power | Shelly Shelly Plug S Gen3
+sensor.gniazdko_kotlownia_suszarka_last_restart | unavailable |  | Last restart | Shelly Shelly Plug S Gen3
+sensor.gniazdko_kotlownia_suszarka_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plug S Gen3
+sensor.gniazdko_kuchnia_ekspres_current | 0 | A | gniazdko-kuchnia-ekspres Current | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_ekspres_energy | 132.97 | kWh | gniazdko-kuchnia-ekspres Energy | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_ekspres_power | 0 | W | gniazdko-kuchnia-ekspres Power | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_ekspres_voltage | 226 | V | gniazdko-kuchnia-ekspres Voltage | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_lodowka_current | 0 | A | gniazdko-kuchnia-lodowka Current | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_lodowka_energy | 346.56 | kWh | gniazdko-kuchnia-lodowka Energy | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_lodowka_power | 0 | W | gniazdko-kuchnia-lodowka Power | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_lodowka_voltage | 226 | V | gniazdko-kuchnia-lodowka Voltage | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_piekarnik_current | 0.02 | A | gniazdko-kuchnia-piekarnik Current | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_piekarnik_energy | 325.28 | kWh | gniazdko-kuchnia-piekarnik Energy | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_piekarnik_power | 0 | W | gniazdko-kuchnia-piekarnik Power | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_piekarnik_voltage | 226 | V | gniazdko-kuchnia-piekarnik Voltage | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_zamrazarka_current | 0 | A | gniazdko-kuchnia-zamrazarka Current | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_zamrazarka_energy | 690.33 | kWh | gniazdko-kuchnia-zamrazarka Energy | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_zamrazarka_power | 0 | W | gniazdko-kuchnia-zamrazarka Power | Tuya Switch with power monitoring
+sensor.gniazdko_kuchnia_zamrazarka_voltage | 226 | V | gniazdko-kuchnia-zamrazarka Voltage | Tuya Switch with power monitoring
+sensor.grzejniki_pozycja | 74.0 | % | Grzejniki pozycja |  
+sensor.hacs | 8 | pending update(s) | hacs | hacs.xyz 
+sensor.hl_1210w_black_toner_remaining | 93 | % | HL-1210W Black toner remaining | Brother HL-1210W
+sensor.hl_1210w_drum_page_counter | 1065 | pages | HL-1210W Drum page counter | Brother HL-1210W
+sensor.hl_1210w_drum_remaining_lifetime | 90 | % | HL-1210W Drum remaining lifetime | Brother HL-1210W
+sensor.hl_1210w_drum_remaining_pages | 8935 | pages | HL-1210W Drum remaining pages | Brother HL-1210W
+sensor.hl_1210w_page_counter | 1065 | pages | HL-1210W Page counter | Brother HL-1210W
+sensor.hl_1210w_status | no paper |  | HL-1210W Status | Brother HL-1210W
+sensor.i_9psl_carbon_dioxide | 987 | ppm | I-9PSL Carbon dioxide | AirGradient AirGradient ONE
+sensor.i_9psl_carbon_dioxide_2 | 699 | ppm | I-9PSL Carbon dioxide | AirGradient AirGradient ONE
+sensor.i_9psl_humidity | 50.89 | % | I-9PSL Humidity | AirGradient AirGradient ONE
+sensor.i_9psl_humidity_2 | 44.18 | % | I-9PSL Humidity | AirGradient AirGradient ONE
+sensor.i_9psl_nox_index | 1 |  | I-9PSL NOx index | AirGradient AirGradient ONE
+sensor.i_9psl_nox_index_2 | 1 |  | I-9PSL NOx index | AirGradient AirGradient ONE
+sensor.i_9psl_pm0_3 | 2088 | particles/dL | I-9PSL PM0.3 | AirGradient AirGradient ONE
+sensor.i_9psl_pm0_3_2 | 2958 | particles/dL | I-9PSL PM0.3 | AirGradient AirGradient ONE
+sensor.i_9psl_pm1 | 10 | µg/m³ | I-9PSL PM1 | AirGradient AirGradient ONE
+sensor.i_9psl_pm10 | 18 | µg/m³ | I-9PSL PM10 | AirGradient AirGradient ONE
+sensor.i_9psl_pm10_2 | 28 | µg/m³ | I-9PSL PM10 | AirGradient AirGradient ONE
+sensor.i_9psl_pm1_2 | 16 | µg/m³ | I-9PSL PM1 | AirGradient AirGradient ONE
+sensor.i_9psl_pm2_5 | 10 | µg/m³ | I-9PSL PM2.5 | AirGradient AirGradient ONE
+sensor.i_9psl_pm2_5_2 | 15 | µg/m³ | I-9PSL PM2.5 | AirGradient AirGradient ONE
+sensor.i_9psl_temperature | 20.88 | °C | I-9PSL Temperature | AirGradient AirGradient ONE
+sensor.i_9psl_temperature_2 | 22.76 | °C | I-9PSL Temperature | AirGradient AirGradient ONE
+sensor.i_9psl_voc_index | 167 |  | I-9PSL VOC index | AirGradient AirGradient ONE
+sensor.i_9psl_voc_index_2 | 79 |  | I-9PSL VOC index | AirGradient AirGradient ONE
+sensor.ipv4_address_eth0 | unavailable |  | IPv4 address eth0 |  
+sensor.ipv6_address_eth0 | unavailable |  | IPv6 address eth0 |  
+sensor.kinkiet_energy | 0.062 | kWh | kinkiet energy | Shelly Shelly Plus 2PM
+sensor.kinkiet_power | 0.0 | W | kinkiet power | Shelly Shelly Plus 2PM
+sensor.lampa_energy | 9.653622 | kWh | lampa energy | Shelly Shelly Plus 2PM
+sensor.lampa_power | 0.0 | W | lampa power | Shelly Shelly Plus 2PM
+sensor.last_boot | 2026-12-09T20:16:47+00:00 |  | System Monitor Last boot | System Monitor 
+sensor.lazienka_grzejnik_trv_lazienka_battery | 63 | % | lazienka-grzejnik TRV Lazienka Battery | Shelly BLU TRV
+sensor.lazienka_grzejnik_trv_lazienka_valve_position | 68 | % | lazienka-grzejnik TRV Lazienka Valve Position | Shelly BLU TRV
+sensor.licznik_rozdzielnia_prad_1_em0_active_power | unavailable | W | EM0 active power | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_em0_apparent_power | unavailable | VA | EM0 apparent power | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_em0_total_active_energy | unavailable | Wh | EM0 total active energy | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_em0_total_active_returned_energy | unavailable | Wh | EM0 total active returned energy | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_em1_active_power | unavailable | W | EM1 active power | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_em1_apparent_power | unavailable | VA | EM1 apparent power | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_em1_total_active_energy | unavailable | Wh | EM1 total active energy | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_em1_total_active_returned_energy | unavailable | Wh | EM1 total active returned energy | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_last_restart | unavailable |  | Last restart | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_1_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_em0_active_power | unavailable | W | EM0 active power | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_em0_apparent_power | unavailable | VA | EM0 apparent power | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_em0_total_active_energy | unavailable | Wh | EM0 total active energy | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_em0_total_active_returned_energy | unavailable | Wh | EM0 total active returned energy | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_em1_active_power | unavailable | W | EM1 active power | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_em1_apparent_power | unavailable | VA | EM1 apparent power | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_em1_total_active_energy | unavailable | Wh | EM1 total active energy | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_em1_total_active_returned_energy | unavailable | Wh | EM1 total active returned energy | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_last_restart | unavailable |  | Last restart | Shelly Shelly Pro EM
+sensor.licznik_rozdzielnia_prad_2_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Pro EM
+sensor.load_15m | 0.03 |  | System Monitor Load (15m) | System Monitor 
+sensor.load_1m | 0.09 |  | System Monitor Load (1m) | System Monitor 
+sensor.load_5m | 0.08 |  | System Monitor Load (5m) | System Monitor 
+sensor.memory_free | 2610.2 | MiB | System Monitor Memory free | System Monitor 
+sensor.memory_use | 910.8 | MiB | System Monitor Memory use | System Monitor 
+sensor.memory_use_percent | 25.9 | % | System Monitor Memory usage | System Monitor 
+sensor.motorola_edge_70_fusion_battery_level | 4 | % | motorola edge 70 fusion Battery level | motorola motorola edge 70 fusion
+sensor.motorola_edge_70_fusion_battery_state | discharging |  | motorola edge 70 fusion Battery state | motorola motorola edge 70 fusion
+sensor.motorola_edge_70_fusion_charger_type | none |  | motorola edge 70 fusion Charger type | motorola motorola edge 70 fusion
+sensor.network_in_eth0 | unavailable | MiB | Network in eth0 |  
+sensor.network_out_eth0 | unavailable | MiB | Network out eth0 |  
+sensor.network_throughput_in_eth0 | unavailable | MB/s | Network throughput in eth0 |  
+sensor.network_throughput_out_eth0 | unavailable | MB/s | Network throughput out eth0 |  
+sensor.none_brightness | unavailable | % | Brightness | MiBoxer RGB+CCT Remote
+sensor.none_color | unavailable | rgb | Color | MiBoxer RGB+CCT Remote
+sensor.none_color_temperature | unavailable | mireds | Color Temperature | MiBoxer RGB+CCT Remote
+sensor.none_trv_200_battery | 25 | % | antesola-grzejnik_prawy TRV 200 Battery | Shelly BLU TRV
+sensor.none_trv_200_valve_position | 0 | % | antesola-grzejnik_prawy TRV 200 Valve Position | Shelly BLU TRV
+sensor.none_trv_201_battery | 100 | % | antesola-grzejnik_lewy TRV 201 Battery | Shelly BLU TRV
+sensor.none_trv_201_valve_position | 0 | % | antesola-grzejnik_lewy TRV 201 Valve Position | Shelly BLU TRV
+sensor.o_1pp_carbon_dioxide_automatic_baseline_calibration | 8 | d | O-1PP Carbon dioxide automatic baseline calibration | AirGradient AirGradient Open Air
+sensor.o_1pp_humidity | 64.37 | % | O-1PP Humidity | AirGradient AirGradient Open Air
+sensor.o_1pp_nox_index | 1 |  | O-1PP NOx index | AirGradient AirGradient Open Air
+sensor.o_1pp_nox_index_learning_offset | 12 | d | O-1PP NOx index learning offset | AirGradient AirGradient Open Air
+sensor.o_1pp_pm0_3 | 2791 | particles/dL | O-1PP PM0.3 | AirGradient AirGradient Open Air
+sensor.o_1pp_pm1 | 21 | µg/m³ | O-1PP PM1 | AirGradient AirGradient Open Air
+sensor.o_1pp_pm10 | 49 | µg/m³ | O-1PP PM10 | AirGradient AirGradient Open Air
+sensor.o_1pp_pm2_5 | 28 | µg/m³ | O-1PP PM2.5 | AirGradient AirGradient Open Air
+sensor.o_1pp_temperature | 1.52 | °C | O-1PP Temperature | AirGradient AirGradient Open Air
+sensor.o_1pp_voc_index | 265 |  | O-1PP VOC index | AirGradient AirGradient Open Air
+sensor.o_1pp_voc_index_learning_offset | 12 | d | O-1PP VOC index learning offset | AirGradient AirGradient Open Air
+sensor.oswietlenie_antresola_kinkiet_energy | unavailable | Wh | kinkiet Energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_antresola_kinkiet_power | unavailable | W | kinkiet Power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_antresola_lampa_energy | unavailable | Wh | lampa Energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_antresola_lampa_power | unavailable | W | lampa Power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_antresola_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.oswietlenie_antresola_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.oswietlenie_bawialnia_wlacznik_remote_battery | 94 | % | oswietlenie-bawialnia-wlacznik_remote Battery | Marmitek Smart switch
+sensor.oswietlenie_kuchnia_led_prawy_energy | 0.0 | kWh | oswietlenie-kuchnia-led_prawy energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_led_prawy_power | 0.0 | W | oswietlenie-kuchnia-led_prawy power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_relay_0_energy | unavailable | Wh | Relay 0 Energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_relay_0_power | unavailable | W | Relay 0 Power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_relay_1_energy | unavailable | Wh | Relay 1 Energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_relay_1_power | unavailable | W | Relay 1 Power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_switch_0_energy | 0.0 | kWh | oswietlenie-kuchnia-puste Switch 0 energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_switch_0_power | 0.0 | W | oswietlenie-kuchnia-puste Switch 0 power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_switch_1_energy | 0.0 | kWh | oswietlenie-kuchnia-puste Switch 1 energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_puste_switch_1_power | 0.0 | W | oswietlenie-kuchnia-puste Switch 1 power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_szyna_energy | 134.324981 | kWh | oswietlenie-kuchnia-szyna energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_szyna_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_szyna_oswietlenie_kuchnia_led_prawy_energy | unavailable | Wh | oswietlenie-kuchnia-led_prawy Energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_szyna_oswietlenie_kuchnia_led_prawy_power | unavailable | W | oswietlenie-kuchnia-led_prawy Power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_szyna_oswietlenie_kuchnia_szyna_energy | unavailable | Wh | oswietlenie-kuchnia-szyna Energy | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_szyna_oswietlenie_kuchnia_szyna_power | unavailable | W | oswietlenie-kuchnia-szyna Power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_szyna_power | 0 | W | oswietlenie-kuchnia-szyna power | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_szyna_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.oswietlenie_kuchnia_wiszace_last_restart | unavailable |  | Last restart | Shelly Shelly 1 Mini Gen3
+sensor.oswietlenie_kuchnia_wiszace_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly 1 Mini Gen3
+sensor.oswietlenie_lazienka_wlacznik_remote_battery | 97 | % | oswietlenie-lazienka-wlacznik_remote Battery | Marmitek Smart switch
+sensor.oswietlenie_przedpokoj_lampy_last_restart | unavailable |  | Last restart | Shelly Shelly 1 Mini Gen3
+sensor.oswietlenie_przedpokoj_lampy_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly 1 Mini Gen3
+sensor.oswietlenie_salon_stol_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 1
+sensor.oswietlenie_salon_stol_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 1
+sensor.oswietlenie_salon_szyna_last_restart | unavailable |  | Last restart | Shelly 
+sensor.oswietlenie_salon_szyna_light_0_energy | 39.746989 | kWh | oswietlenie-salon-szyna Light 0 energy | Shelly 
+sensor.oswietlenie_salon_szyna_light_0_power | 0.0 | W | oswietlenie-salon-szyna Light 0 power | Shelly 
+sensor.oswietlenie_salon_szyna_signal_strength | unavailable | dBm | Signal strength | Shelly 
+sensor.oswietlenie_sypialnia_lampa_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 1
+sensor.oswietlenie_sypialnia_lampa_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 1
+sensor.oswietlenie_sypialniamala_awaryjne_wyl_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 1
+sensor.oswietlenie_sypialniamala_awaryjne_wyl_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 1
+sensor.oswietlenie_sypialniamala_wlacznik_dol_battery | 1 | % | oswietlenie-sypialniamala-wlacznik_dol Battery | LoraTap 4 button portable remote control
+sensor.oswietlenie_sypialniamala_wlacznik_dol_voltage | 2500 | mV | oswietlenie-sypialniamala-wlacznik_dol Voltage | LoraTap 4 button portable remote control
+sensor.oswietlenie_sypialniamala_wlacznik_remote1_battery | 99 | % | oswietlenie-sypialniamala-wlacznik_remote1 Battery | Marmitek Smart switch
+sensor.oswietlenie_sypialniamala_wlacznik_remote2_battery | 93 | % | oswietlenie-sypialniamala-wlacznik_remote2 Battery | Marmitek Smart switch
+sensor.oswietlenie_sypialniamala_wlacznik_remote3_battery | 100 | % | oswietlenie-sypialniamala-wlacznik_remote3 Battery | Marmitek Smart switch
+sensor.packets_in_eth0 | unavailable |  | Packets in eth0 |  
+sensor.packets_out_eth0 | unavailable |  | Packets out eth0 |  
+sensor.pilot_kotlownia_zaluzje_battery | 100 | % | pilot-kotlownia-zaluzje Battery | Tuya Wireless switch with 4 buttons
+sensor.pilot_kotlownia_zaluzje_voltage | 3000 | mV | pilot-kotlownia-zaluzje Voltage | Tuya Wireless switch with 4 buttons
+sensor.processor_temperature | 50.4 | °C | System Monitor Processor temperature | System Monitor 
+sensor.processor_use | 2 | % | System Monitor Processor use | System Monitor 
+sensor.shellyplugsg3_e4b063fa6db4_switch_0_energy | 442.863641 | kWh | shellyplugsg3-e4b063fa6db4 Switch 0 energy | Shelly Shelly Plug S Gen3
+sensor.shellyplugsg3_e4b063fa6db4_switch_0_power | 23.0 | W | shellyplugsg3-e4b063fa6db4 Switch 0 power | Shelly Shelly Plug S Gen3
+sensor.smart_unifon_godzina | 00:15 |  | Smart Unifon Godzina | esp8266 smart_unifon_Proel
+sensor.smart_unifon_ip | 192.168.1.7 |  | Smart Unifon IP | esp8266 smart_unifon_Proel
+sensor.smart_unifon_uptime | 340923 | s | Smart Unifon Uptime | esp8266 smart_unifon_Proel
+sensor.smart_unifon_wifi | -49dBm |  | Smart Unifon WiFi | esp8266 smart_unifon_Proel
+sensor.speedtest_download | 18.06 | Mbit/s | SpeedTest Download |  
+sensor.speedtest_ping | 257 | ms | SpeedTest Ping |  
+sensor.speedtest_upload | 13.17 | Mbit/s | SpeedTest Upload |  
+sensor.sterownik_antresola_bluetooth_last_restart | unavailable |  | Last restart | Shelly Shelly BLU Gateway Gen3
+sensor.sterownik_antresola_bluetooth_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly BLU Gateway Gen3
+sensor.sterownik_router_zigbee_light_indicator_level | unavailable |  | sterownik-router-zigbee Light indicator level | SONOFF Sonoff Zigbee 3.0 USB Dongle Plus (EFR32MG21) with router firmware
+sensor.sun_next_dawn | 2026-12-10T05:52:02+00:00 |  | Sun Next dawn |  
+sensor.sun_next_dusk | 2026-12-10T15:04:05+00:00 |  | Sun Next dusk |  
+sensor.sun_next_midnight | 2026-12-10T22:28:38+00:00 |  | Sun Next midnight |  
+sensor.sun_next_noon | 2026-12-10T10:27:58+00:00 |  | Sun Next noon |  
+sensor.sun_next_rising | 2026-12-10T06:33:37+00:00 |  | Sun Next rising |  
+sensor.sun_next_setting | 2026-12-10T14:22:31+00:00 |  | Sun Next setting |  
+sensor.swap_free | 1162.7 | MiB | System Monitor Swap free | System Monitor 
+sensor.swap_use | 0.0 | MiB | System Monitor Swap use | System Monitor 
+sensor.swap_use_percent | 0.0 | % | System Monitor Swap usage | System Monitor 
+sensor.temperature_average | 21.1 | °C | Temperatura średnia |  
+sensor.temperature_difference | unavailable | K | Temperature difference (without correction) |  
+sensor.temperature_difference_with_correction | unavailable | K | Temperature difference is Living Room (with correction) |  
+sensor.wled_estimated_current | 100 | mA | WLED Estimated current | WLED FOSS
+sensor.wled_estimated_current_2 | 100 | mA | WLED Estimated current | WLED FOSS
+sensor.wled_ip | 192.168.1.144 |  | WLED IP | WLED FOSS
+sensor.wled_ip_2 | 192.168.1.182 |  | WLED IP | WLED FOSS
+sensor.wled_led_count | 1 |  | WLED LED count | WLED FOSS
+sensor.wled_led_count_2 | 1 |  | WLED LED count | WLED FOSS
+sensor.wled_max_current | 850 | mA | WLED Max current | WLED FOSS
+sensor.wled_max_current_2 | 850 | mA | WLED Max current | WLED FOSS
+sensor.zaluzja_energy | 0.852833 | kWh | zaluzja energy | Shelly Shelly Plus 2PM
+sensor.zaluzja_energy_2 | 0.798049 | kWh | zaluzja energy | Shelly Shelly Plus 2PM
+sensor.zaluzja_power | 0.0 | W | zaluzja power | Shelly Shelly Plus 2PM
+sensor.zaluzja_power_2 | 0.0 | W | zaluzja power | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_lewa_energy | 0.108656 | kWh | zaluzje-bawialnia-lewa energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_lewa_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_lewa_power | 0.0 | W | zaluzje-bawialnia-lewa power | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_lewa_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_lewa_zaluzje_bawialnia_lewa_energy | unavailable | Wh | zaluzje-bawialnia-lewa Energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_lewa_zaluzje_bawialnia_lewa_power | unavailable | W | zaluzje-bawialnia-lewa Power | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_prawa_energy | 0.116284 | kWh | zaluzje-bawialnia-prawa energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_prawa_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_prawa_power | 0.0 | W | zaluzje-bawialnia-prawa power | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_prawa_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_prawa_zaluzje_bawialnia_prawa_energy | unavailable | Wh | zaluzje-bawialnia-prawa Energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_bawialnia_prawa_zaluzje_bawialnia_prawa_power | unavailable | W | zaluzje-bawialnia-prawa Power | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_lewa_cover_0_energy | unavailable | Wh | Cover 0 Energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_lewa_cover_0_energy_2 | 0.102 | kWh | zaluzje-salon-lewa Cover 0 energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_lewa_cover_0_power | unavailable | W | Cover 0 Power | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_lewa_cover_0_power_2 | 0.0 | W | zaluzje-salon-lewa Cover 0 power | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_lewa_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_lewa_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_energy | 0.162 | kWh | zaluzje-salon-prawa energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_humidity | unknown | % | zaluzje-salon-prawa humidity | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_humidity_100 | unavailable | % | Humidity 100 | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_power | 0.0 | W | zaluzje-salon-prawa power | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_temperature | unknown | °C | zaluzje-salon-prawa temperature | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_temperature_100 | unavailable | °C | Temperature 100 | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_zaluzje_salon_prawa_energy | unavailable | Wh | zaluzje-salon-prawa Energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_salon_prawa_zaluzje_salon_prawa_power | unavailable | W | zaluzje-salon-prawa Power | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_lewa_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_lewa_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_lewa_zaluzja_energy | unavailable | Wh | zaluzja Energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_lewa_zaluzja_power | unavailable | W | zaluzja Power | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_prawa_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_prawa_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_prawa_zaluzja_energy | unavailable | Wh | zaluzja Energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_prawa_zaluzja_power | unavailable | W | zaluzja Power | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_srodkowa_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_srodkowa_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_srodkowa_zaluzja_energy | unavailable | Wh | zaluzja Energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialnia_srodkowa_zaluzja_power | unavailable | W | zaluzja Power | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialniamala_cover_0_energy | unavailable | Wh | Cover 0 Energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialniamala_cover_0_energy_2 | 0.609345 | kWh | zaluzje-sypialniamala Cover 0 energy | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialniamala_cover_0_power | unavailable | W | Cover 0 Power | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialniamala_cover_0_power_2 | 0.0 | W | zaluzje-sypialniamala Cover 0 power | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialniamala_last_restart | unavailable |  | Last restart | Shelly Shelly Plus 2PM
+sensor.zaluzje_sypialniamala_signal_strength | unavailable | dBm | Signal strength | Shelly Shelly Plus 2PM
+sensor.zigbee2mqtt_bridge_version | 2.14.4 |  | Zigbee2MQTT Bridge Version | Zigbee2MQTT Bridge
+sensor.zigbee_server_uzg_01_esp_temperature | unavailable | °C | ESP Temperature | XZG UZG-01
+sensor.zigbee_server_uzg_01_hostname | unavailable |  | Hostname | XZG UZG-01
+sensor.zigbee_server_uzg_01_lan_ip | unavailable |  | LAN IP | XZG UZG-01
+sensor.zigbee_server_uzg_01_mode | unavailable |  | Mode | XZG UZG-01
+sensor.zigbee_server_uzg_01_socket_connections | unavailable |  | Socket Connections | XZG UZG-01
+sensor.zigbee_server_uzg_01_uptime | unavailable |  | Uptime | XZG UZG-01
+sensor.zigbee_server_uzg_01_wlan_ip | unavailable |  | WLAN IP | XZG UZG-01
+sensor.zigbee_server_uzg_01_wlan_rssi | unavailable | dBm | WLAN RSSI | XZG UZG-01
+sensor.zigbee_server_uzg_01_wlan_ssid | unavailable |  | WLAN SSID | XZG UZG-01
+sensor.zigbee_server_uzg_01_zigbee_fw_version | unavailable |  | Zigbee FW version | XZG UZG-01
+sensor.zigbee_server_uzg_01_zigbee_hw_revision | unavailable |  | Zigbee HW revision | XZG UZG-01
+sensor.zigbee_server_uzg_01_zigbee_role | unavailable |  | Zigbee Role | XZG UZG-01
+siren.e_series_e540_siren | unknown |  | E Series E540 Siren | Reolink E Series E540
+sun.sun | below_horizon |  | Sun |  
+switch.0xa4c138c23228f7ac | off |  | przedpokoj-dzwonek | Tuya Switch with power monitoring
+switch.airpack4_bypass_dozwolony | on |  | AirPack4 Bypass dozwolony | Thessla Green AirPack4
+switch.airpack4_kominek | off |  | AirPack4 Kominek | Thessla Green AirPack4
+switch.airpack4_otwarte_okna | off |  | AirPack4 Otwarte okna | Thessla Green AirPack4
+switch.airpack4_pusty_dom | off |  | AirPack4 Pusty dom | Thessla Green AirPack4
+switch.airpack4_wietrzenie | off |  | AirPack4 Wietrzenie | Thessla Green AirPack4
+switch.airpack4_zasilanie | on |  | AirPack4 Zasilanie | Thessla Green AirPack4
+switch.e_series_e540_auto_focus | on |  | E Series E540 Auto focus | Reolink E Series E540
+switch.e_series_e540_auto_tracking | off |  | E Series E540 Auto tracking | Reolink E Series E540
+switch.e_series_e540_email_on_event | on |  | E Series E540 Email on event | Reolink E Series E540
+switch.e_series_e540_ftp_upload | on |  | E Series E540 FTP upload | Reolink E Series E540
+switch.e_series_e540_guard_return | off |  | E Series E540 Guard return | Reolink E Series E540
+switch.e_series_e540_infra_red_lights_in_night_mode | on |  | E Series E540 Infra red lights in night mode | Reolink E Series E540
+switch.e_series_e540_push_notifications | on |  | E Series E540 Push notifications | Reolink E Series E540
+switch.e_series_e540_record | on |  | E Series E540 Record | Reolink E Series E540
+switch.e_series_e540_record_audio | on |  | E Series E540 Record audio | Reolink E Series E540
+switch.e_series_e540_siren_on_event | off |  | E Series E540 Siren on event | Reolink E Series E540
+switch.ems_analog_sensors_led | unavailable |  | EMS Analog Sensors led | EMS-ESP EMS-ESP
+switch.ems_boiler_dhw_activated | unavailable |  | EMS Boiler dhw Activated | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_dhw_charge_optimization | unavailable |  | EMS Boiler dhw Charge optimization | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_dhw_circulation_active | unavailable |  | EMS Boiler dhw Circulation active | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_dhw_circulation_pump_available | unavailable |  | EMS Boiler dhw Circulation pump available | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_dhw_disinfecting | unavailable |  | EMS Boiler dhw Disinfecting | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_dhw_one_time_charging | unavailable |  | EMS Boiler dhw One time charging | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_emergency_operation | unavailable |  | EMS Boiler Emergency operation | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_force_heating_off | unavailable |  | EMS Boiler Force heating off | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_heating_activated | unavailable |  | EMS Boiler Heating activated | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_heatingcurve_on | unavailable |  | EMS Boiler Heatingcurve on | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_boiler_nofrost_mode | unavailable |  | EMS Boiler Nofrost mode | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+switch.ems_mixer_hc1_activated | unavailable |  | EMS Mixer hc1 Activated |  MM100
+switch.ems_mixer_hc1_dhw_priority | unavailable |  | EMS Mixer hc1 Dhw priority |  MM100
+switch.ems_mixer_hc1_pump_status_pc1 | unavailable |  | EMS Mixer hc1 Pump status (PC1) |  MM100
+switch.ems_mixer_hc2_activated | unavailable |  | EMS Mixer hc2 Activated |  MM100
+switch.ems_mixer_hc2_dhw_priority | unavailable |  | EMS Mixer hc2 Dhw priority |  MM100
+switch.ems_mixer_hc2_pump_status_pc1 | unavailable |  | EMS Mixer hc2 Pump status (PC1) |  MM100
+switch.ems_thermostat_damping_outdoor_temperature | unavailable |  | EMS Thermostat Damping outdoor temperature |  RC200/RC200, CW100, CR120, CR50
+switch.ems_thermostat_dhw_charge | unavailable |  | EMS Thermostat dhw Charge |  RC200/RC200, CW100, CR120, CR50
+switch.ems_thermostat_dhw_daily_heating | unavailable |  | EMS Thermostat dhw Daily heating |  RC200/RC200, CW100, CR120, CR50
+switch.ems_thermostat_dhw_disinfecting | unavailable |  | EMS Thermostat dhw Disinfecting |  RC200/RC200, CW100, CR120, CR50
+switch.ems_thermostat_hc1_pump_optimization | unavailable |  | EMS Thermostat hc1 Pump optimization |  RC200/RC200, CW100, CR120, CR50
+switch.ems_thermostat_hc1_switch_on_optimization | unavailable |  | EMS Thermostat hc1 Switch-on optimization |  RC200/RC200, CW100, CR120, CR50
+switch.ems_thermostat_hc2_pump_optimization | unavailable |  | EMS Thermostat hc2 Pump optimization |  RC200/RC200, CW100, CR120, CR50
+switch.ems_thermostat_hc2_switch_on_optimization | unavailable |  | EMS Thermostat hc2 Switch-on optimization |  RC200/RC200, CW100, CR120, CR50
+switch.ems_thermostat_solar | unavailable |  | EMS Thermostat Solar |  RC200/RC200, CW100, CR120, CR50
+switch.gniazdko_kotlownia_odkurzacz | on |  | gniazdko-kotlownia-odkurzacz | Tuya Switch with power monitoring
+switch.gniazdko_kotlownia_ogrzewanie | on |  | gniazdko-kotlownia-ogrzewanie | Tuya Switch with power monitoring
+switch.gniazdko_kotlownia_rack | on |  | gniazdko-kotlownia-rack | Tuya Switch with power monitoring
+switch.gniazdko_kotlownia_suszarka_gniazdko_kotlownia_suszarka | unavailable |  | gniazdko-kotlownia-suszarka | Shelly Shelly Plug S Gen3
+switch.gniazdko_kuchnia_ekspres | on |  | gniazdko-kuchnia-ekspres | Tuya Switch with power monitoring
+switch.gniazdko_kuchnia_lodowka | on |  | gniazdko-kuchnia-lodowka | Tuya Switch with power monitoring
+switch.gniazdko_kuchnia_piekarnik | on |  | gniazdko-kuchnia-piekarnik | Tuya Switch with power monitoring
+switch.gniazdko_kuchnia_wentylacja | off |  | gniazdko-kuchnia-wentylacja | Tuya 1 gang switch module
+switch.gniazdko_kuchnia_zamrazarka | on |  | gniazdko-kuchnia-zamrazarka | Tuya Switch with power monitoring
+switch.gniazdko_przedpokoj_domofon | on |  | gniazdko-przedpokoj-domofon | Tuya 1 gang switch module
+switch.gniazdko_sypialniamala_lozko | on |  | gniazdko-sypialniamala-lozko | Tuya 1 gang switch module
+switch.gniazdko_sypialniamala_polki | on |  | gniazdko-sypialniamala-polki | Tuya 1 gang switch module
+switch.gniazdko_sypialniamala_szafa | on |  | gniazdko-sypialniamala-szafa | Tuya 1 gang switch module
+switch.i_9psl_post_data_to_airgradient | on |  | I-9PSL Post data to Airgradient | AirGradient AirGradient ONE
+switch.i_9psl_post_data_to_airgradient_2 | on |  | I-9PSL Post data to Airgradient | AirGradient AirGradient ONE
+switch.kinkiet | off |  | kinkiet | Shelly Shelly Plus 2PM
+switch.lampa | off |  | lampa | Shelly Shelly Plus 2PM
+switch.licznik_rozdzielnia_prad_1_relay_0 | unavailable |  | Relay 0 | Shelly Shelly Pro EM
+switch.licznik_rozdzielnia_prad_2_relay_0 | unavailable |  | Relay 0 | Shelly Shelly Pro EM
+switch.oswietlenie_antresola_kinkiet | unavailable |  | kinkiet | Shelly Shelly Plus 2PM
+switch.oswietlenie_antresola_lampa | unavailable |  | lampa | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_led_prawy | off |  | oswietlenie-kuchnia-led_prawy | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_puste_relay_0 | unavailable |  | Relay 0 | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_puste_relay_1 | unavailable |  | Relay 1 | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_puste_switch_0 | off |  | oswietlenie-kuchnia-puste Switch 0 | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_puste_switch_1 | off |  | oswietlenie-kuchnia-puste Switch 1 | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_szyna | off |  | oswietlenie-kuchnia-szyna | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_szyna_oswietlenie_kuchnia_led_prawy | unavailable |  | oswietlenie-kuchnia-led_prawy | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_szyna_oswietlenie_kuchnia_szyna | unavailable |  | oswietlenie-kuchnia-szyna | Shelly Shelly Plus 2PM
+switch.oswietlenie_kuchnia_wiszace_relay_0 | unavailable |  | Relay 0 | Shelly Shelly 1 Mini Gen3
+switch.oswietlenie_lazienka_lampa | off |  | oswietlenie-lazienka-lampa | Tuya 1 gang switch module
+switch.oswietlenie_przedpokoj_lampy_relay_0 | unavailable |  | Relay 0 | Shelly Shelly 1 Mini Gen3
+switch.oswietlenie_przedpokoj_podlogowe | off |  | oswietlenie-przedpokoj-podlogowe | Tuya 1 gang switch module
+switch.oswietlenie_salon_stol_oswietlenie_salon_stol | unavailable |  | oswietlenie-salon-stol | Shelly Shelly Plus 1
+switch.oswietlenie_schody_lampa | on |  | oswietlenie-schody-lampa | Tuya 1 gang switch module
+switch.oswietlenie_sypialnia_lampa_relay_0 | unavailable |  | Relay 0 | Shelly Shelly Plus 1
+switch.oswietlenie_sypialniamala_awaryjne_wyl_relay_0 | unavailable |  | Relay 0 | Shelly Shelly Plus 1
+switch.oswietlenie_sypialniamala_awaryjne_wyl_switch_0 | on |  | oswietlenie-sypialniamala-awaryjne_wyl Switch 0 | Shelly Shelly Plus 1
+switch.salon_crossfade | off |  | Sypialnia Crossfade | Sonos SYMFONISK Picture frame
+switch.salon_loudness | on |  | Sypialnia Loudness | Sonos SYMFONISK Picture frame
+switch.shellyplugsg3_e4b063fa6db4_switch_0 | on |  | shellyplugsg3-e4b063fa6db4 Switch 0 | Shelly Shelly Plug S Gen3
+switch.smart_unifon_auto_otwieranie_klatki | off |  | Smart Unifon Auto otwieranie klatki | esp8266 smart_unifon_Proel
+switch.smart_unifon_harmonogram_aktywny | off |  | Smart Unifon Harmonogram aktywny | esp8266 smart_unifon_Proel
+switch.smart_unifon_klatka_brama | off |  | Smart Unifon Klatka + brama | esp8266 smart_unifon_Proel
+switch.smart_unifon_wycisz | off |  | Smart Unifon Wycisz | esp8266 smart_unifon_Proel
+switch.sterownik_antresola_bluetooth_blegw | off |  | sterownik-antresola-bluetooth blegw | Shelly Shelly BLU Gateway Gen3
+switch.sterownik_antresola_bluetooth_blu | off |  | sterownik-antresola-bluetooth Blu | Shelly Shelly BLU Gateway Gen3
+switch.unnamed_room_crossfade | off |  | Salon Crossfade | Sonos SYMFONISK Picture frame
+switch.unnamed_room_loudness | on |  | Salon Loudness | Sonos SYMFONISK Picture frame
+switch.wled_nightlight | off |  | WLED Nightlight | WLED FOSS
+switch.wled_nightlight_2 | off |  | WLED Nightlight | WLED FOSS
+switch.wled_reverse | off |  | WLED Reverse | WLED FOSS
+switch.wled_reverse_2 | off |  | WLED Reverse | WLED FOSS
+switch.wled_sync_receive | on |  | WLED Sync receive | WLED FOSS
+switch.wled_sync_receive_2 | on |  | WLED Sync receive | WLED FOSS
+switch.wled_sync_send | off |  | WLED Sync send | WLED FOSS
+switch.wled_sync_send_2 | off |  | WLED Sync send | WLED FOSS
+switch.zigbee2mqtt_bridge_permit_join | off |  | Zigbee2MQTT Bridge Permit join | Zigbee2MQTT Bridge
+text.ems_boiler_next_maintenance_date | unavailable |  | EMS Boiler Next maintenance date | Buderus Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W
+text.ems_thermostat_date_time | unavailable |  | EMS Thermostat Date/time |  RC200/RC200, CW100, CR120, CR50
+text.ems_thermostat_vacation_dates | unavailable |  | EMS Thermostat Vacation dates |  RC200/RC200, CW100, CR120, CR50
+update.advanced_ssh_web_terminal_update | on |  | Advanced SSH & Web Terminal Update | Home Assistant Community Apps Home Assistant Add-on
+update.airsonos_update | on |  | AirSonos Update | Home Assistant Community Apps Home Assistant Add-on
+update.akcje_salon_stol_firmware | unavailable |  | Firmware | Shelly Shelly Plus i4
+update.cloudflared_update | on |  | Cloudflared Update | Cloudflared Home Assistant Add-on
+update.e_series_e540_firmware | off |  | E Series E540 Firmware | Reolink E Series E540
+update.file_editor_update | on |  | File editor Update | Official apps Home Assistant Add-on
+update.gniazdko_kotlownia_odkurzacz | off |  | gniazdko-kotlownia-odkurzacz | Tuya Switch with power monitoring
+update.gniazdko_kotlownia_ogrzewanie | off |  | gniazdko-kotlownia-ogrzewanie | Tuya Switch with power monitoring
+update.gniazdko_kotlownia_rack | off |  | gniazdko-kotlownia-rack | Tuya Switch with power monitoring
+update.gniazdko_kotlownia_suszarka_firmware | unavailable |  | Firmware | Shelly Shelly Plug S Gen3
+update.gniazdko_kuchnia_ekspres | off |  | gniazdko-kuchnia-ekspres | Tuya Switch with power monitoring
+update.gniazdko_kuchnia_lodowka | off |  | gniazdko-kuchnia-lodowka | Tuya Switch with power monitoring
+update.gniazdko_kuchnia_piekarnik | off |  | gniazdko-kuchnia-piekarnik | Tuya Switch with power monitoring
+update.gniazdko_kuchnia_zamrazarka | off |  | gniazdko-kuchnia-zamrazarka | Tuya Switch with power monitoring
+update.home_assistant_core_update | on |  | Home Assistant Core Update | Home Assistant Home Assistant Core
+update.home_assistant_google_drive_backup_update | off |  | Home Assistant Google Drive Backup Update | Home Assistant Google Drive Backup Repository Home Assistant Add-on
+update.home_assistant_operating_system_update | on |  | Home Assistant Operating System Update | Home Assistant Home Assistant Operating System
+update.home_assistant_supervisor_update | off |  | Home Assistant Supervisor Update | Home Assistant Home Assistant Supervisor
+update.i_9psl_firmware | off |  | I-9PSL Firmware | AirGradient AirGradient ONE
+update.i_9psl_firmware_2 | off |  | I-9PSL Firmware | AirGradient AirGradient ONE
+update.licznik_rozdzielnia_prad_1_firmware | unavailable |  | Firmware | Shelly Shelly Pro EM
+update.licznik_rozdzielnia_prad_2_firmware | unavailable |  | Firmware | Shelly Shelly Pro EM
+update.o_1pp_firmware | off |  | O-1PP Firmware | AirGradient AirGradient Open Air
+update.oswietlenie_antresola_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.oswietlenie_antresola_firmware_2 | on |  | oswietlenie-antresola firmware | Shelly Shelly Plus 2PM
+update.oswietlenie_bawialnia_lampa | off |  | oswietlenie-bawialnia-lampa | Tuya 1 channel dimmer
+update.oswietlenie_kotlownia_lampa | off |  | oswietlenie-kotlownia-lampa | Tuya 1 channel dimmer
+update.oswietlenie_kuchnia_led | off |  | oswietlenie-kuchnia-led | Gledopto Zigbee LED Controller WW/CW (pro)
+update.oswietlenie_kuchnia_puste_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.oswietlenie_kuchnia_puste_firmware_2 | on |  | oswietlenie-kuchnia-puste firmware | Shelly Shelly Plus 2PM
+update.oswietlenie_kuchnia_szyna_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.oswietlenie_kuchnia_szyna_firmware_2 | on |  | oswietlenie-kuchnia-szyna firmware | Shelly Shelly Plus 2PM
+update.oswietlenie_kuchnia_wiszace_firmware | unavailable |  | Firmware | Shelly Shelly 1 Mini Gen3
+update.oswietlenie_przedpokoj_lampy_firmware | unavailable |  | Firmware | Shelly Shelly 1 Mini Gen3
+update.oswietlenie_salon_stol_firmware | unavailable |  | Firmware | Shelly Shelly Plus 1
+update.oswietlenie_salon_szyna_firmware | unavailable |  | Firmware | Shelly 
+update.oswietlenie_salon_szyna_firmware_2 | on |  | oswietlenie-salon-szyna firmware | Shelly 
+update.oswietlenie_spizarnia_lampa | off |  | oswietlenie-spizarnia-lampa | Tuya 1 channel dimmer
+update.oswietlenie_sypialnia_lampa_firmware | unavailable |  | Firmware | Shelly Shelly Plus 1
+update.oswietlenie_sypialniamala_awaryjne_wyl_firmware | unavailable |  | Firmware | Shelly Shelly Plus 1
+update.oswietlenie_sypialniamala_awaryjne_wyl_firmware_2 | on |  | oswietlenie-sypialniamala-awaryjne_wyl firmware | Shelly Shelly Plus 1
+update.oswietlenie_sypialniamala_biurko2 | off |  | oswietlenie-sypialniamala-biurko2 | Gledopto Zigbee LED Controller WW/CW (pro)
+update.oswietlenie_sypialniamala_lampka_nocna_dol | off |  | oswietlenie-sypialniamala-lampka_nocna_dol | Gledopto Zigbee LED Controller WW/CW (pro)
+update.oswietlenie_sypialniamala_niebo2 | off |  | oswietlenie-sypialniamala-niebo2 | Gledopto Zigbee GU10 LED lamp
+update.przedpokoj_dzwonek | off |  | przedpokoj-dzwonek | Tuya Switch with power monitoring
+update.shellyplugsg3_e4b063fa6db4_firmware | off |  | shellyplugsg3-e4b063fa6db4 firmware | Shelly Shelly Plug S Gen3
+update.sterownik_antresola_bluetooth_firmware | unavailable |  | Firmware | Shelly Shelly BLU Gateway Gen3
+update.sterownik_antresola_bluetooth_firmware_2 | on |  | sterownik-antresola-bluetooth firmware | Shelly Shelly BLU Gateway Gen3
+update.terminal_ssh_update | on |  | Terminal & SSH Update | Official apps Home Assistant Add-on
+update.wled_firmware | on |  | WLED Firmware | WLED FOSS
+update.wled_firmware_2 | on |  | WLED Firmware | WLED FOSS
+update.zaluzje_bawialnia_lewa_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.zaluzje_bawialnia_lewa_firmware_2 | on |  | zaluzje-bawialnia-lewa firmware | Shelly Shelly Plus 2PM
+update.zaluzje_bawialnia_prawa_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.zaluzje_bawialnia_prawa_firmware_2 | on |  | zaluzje-bawialnia-prawa firmware | Shelly Shelly Plus 2PM
+update.zaluzje_salon_lewa_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.zaluzje_salon_lewa_firmware_2 | on |  | zaluzje-salon-lewa firmware | Shelly Shelly Plus 2PM
+update.zaluzje_salon_prawa_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.zaluzje_salon_prawa_firmware_2 | on |  | zaluzje-salon-prawa firmware | Shelly Shelly Plus 2PM
+update.zaluzje_sypialnia_lewa_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.zaluzje_sypialnia_prawa_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.zaluzje_sypialnia_prawa_firmware_2 | on |  | zaluzje-sypialnia-prawa firmware | Shelly Shelly Plus 2PM
+update.zaluzje_sypialnia_srodkowa_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.zaluzje_sypialnia_srodkowa_firmware_2 | on |  | zaluzje-sypialnia-srodkowa firmware | Shelly Shelly Plus 2PM
+update.zaluzje_sypialniamala_firmware | unavailable |  | Firmware | Shelly Shelly Plus 2PM
+update.zaluzje_sypialniamala_firmware_2 | on |  | zaluzje-sypialniamala firmware | Shelly Shelly Plus 2PM
+update.zigstar_ti_cc2652p7_fw_flasher_update | off |  | ZigStar TI CC2652P7 FW Flasher Update | ZigStar Home Assistant add-on repository Home Assistant Add-on
+zone.home | 1 |  | domeczek1215 |
+
