@@ -1,6 +1,6 @@
 # Plan: automatyka domu
 
-Wersja 3, 10.12.2026 (decyzje D1–D4, eksport Shelly, korekta: położenie zaworów jest w MQTT; szczegóły: [`ustalenia-2026-12-10.md`](ustalenia-2026-12-10.md), [`siec-i-bluetooth.md`](siec-i-bluetooth.md)). Priorytety ustalone z Tobą: **1. ogrzewanie → 2. porządki (Zigbee, Node-RED) → 3. dane i niezawodność → 4. nowe HA z profesjonalnymi panelami → 5. AI → wiosna: ogród.**
+Wersja 4, 10.12.2026 (decyzje D1–D4, eksport Shelly, wiedza z Twoich wcześniejszych rozmów o salonie i AirPack4: [`wiedza-salon-airpack4.md`](wiedza-salon-airpack4.md); szczegóły: [`ustalenia-2026-12-10.md`](ustalenia-2026-12-10.md), [`siec-i-bluetooth.md`](siec-i-bluetooth.md)). Priorytety ustalone z Tobą: **1. ogrzewanie → 2. porządki (Zigbee, Node-RED) → 3. dane i niezawodność → 4. nowe HA z profesjonalnymi panelami → 5. AI → wiosna: ogród.**
 
 ## Zasady (obowiązują w każdym etapie)
 
@@ -16,16 +16,22 @@ Wersja 3, 10.12.2026 (decyzje D1–D4, eksport Shelly, korekta: położenie zawo
 4. **Jedna zmiana naraz, najpierw tryb cienia.** Nowa automatyka najpierw tylko liczy i pokazuje wynik, a dopiero potem steruje.
 5. **Wszystko w repo, bez sekretów.** Eksporty trafiają do `exports/<data>/`, opisy do `docs/`, flowy i konfiguracje do `nodered/`, `zigbee2mqtt/` itd. Hasła, tokeny i klucze Zigbee są poza repo.
 6. **Kopia przed każdą zmianą.**
+7. **Konwencje Node-RED** (Twoje, z AirPack4 i salonu; obowiązują też ogrzewanie):
+   - tematy modułu: `<moduł>/state/<nazwa>` (retain), `<moduł>/set/<nazwa>` (polecenia), `<moduł>/status` (dostępność modułu); wspólny will `nodered/status`; encje w HA z `availability_mode: all` (oba tematy muszą mówić `online`);
+   - MQTT discovery z jednej tabeli w kodzie, publikowane ponownie po `online` na `homeassistant/status`;
+   - nie definiować na nowo węzłów konfiguracyjnych `mqtt_broker` ani `Elfin EW11`, tylko się do nich odwoływać; każdy węzeł ma pozycję x/y; łatanie istniejących flowów zamiast generowania od nowa;
+   - stan trwały w nazwanym magazynie kontekstu `persist` (localfilesystem), magazyn domyślny bez zmian;
+   - każde polecenie jest od razu potwierdzane w stanie.
 
 ## Architektura docelowa (propozycja)
 
 | Warstwa | Gdzie | Co |
 |---|---|---|
-| Rdzeń czasu rzeczywistego | Raspberry Pi 4 (Docker) | Mosquitto, Zigbee2MQTT, Node-RED. Pi-hole: skonfigurować albo usunąć. |
+| Rdzeń czasu rzeczywistego | Raspberry Pi 4 (Docker, `~/home-stack`); planowana migracja na Synology | Mosquitto, Zigbee2MQTT, Node-RED. Pi-hole: skonfigurować albo usunąć. |
 | Urządzenia z własnym „rozumem” | – | RC310 + EMS-ESP (192.168.1.45), UZG-01 (192.168.1.41), Shelly + bramka BLU, Gledopto z pilotem 2,4 GHz |
 | Dane i kopie | Synology DS220 (Docker), do potwierdzenia model i RAM | baza szeregów czasowych, Grafana, cel kopii zapasowych |
-| Interfejs | nowe HA w Dockerze (sprzęt do ustalenia) | panele, ustawienia, powiadomienia na telefon |
-| AI | własny serwer (do ustalenia) | agent: odczyt danych, analizy, alerty, propozycje zmian |
+| Interfejs | dziś HAOS na osobnym mini PC (.43); docelowo HA w Dockerze (sprzęt do ustalenia) | panele, ustawienia, powiadomienia na telefon |
+| AI | własny serwer (do ustalenia) | agent („centralny copilot”): odczyt danych, analizy, alerty, propozycje zmian; logi w tabeli `logs` (Supabase), proste komendy głosowe lokalnie (Ollama), złożone zadania przez API Claude |
 
 ---
 
@@ -36,7 +42,7 @@ Wersja 3, 10.12.2026 (decyzje D1–D4, eksport Shelly, korekta: położenie zawo
 | 0.1 | Repo: struktura, baza wiedzy, inwentaryzacja, ten plan | Claude | **zrobione** |
 | 0.2 | **Ręczna kopia Pi4 teraz:** `docker compose` + wolumeny Z2M (`configuration.yaml`, `database.db`, `coordinator_backup.json`, `state.json`), Node-RED `/data` (`flows.json`, `flows_cred.json`, `settings.js`, `package.json`, `context/`), konfiguracja Mosquitto. Na Synology albo laptop. | Ty | do zrobienia |
 | 0.3 | Pełne eksporty (lista w sekcji „Potrzebne eksporty”) | Ty | prawie (brakuje: ponowny eksport bramek BLU, grafika karty rekuperatora, palety Node-RED, aktualny `configuration.yaml` Z2M) |
-| 0.4 | Node-RED: zakładka `system` z heartbeatem `dom/nodered/heartbeat` i statusem (LWT) `dom/nodered/status`; przegląd LWT `rekuperator/status` (patrz ustalenia, N5) | Claude → import | po eksportach |
+| 0.4 | Node-RED: wspólny will `nodered/status` (birth `online`, will `offline`, retain, QoS 1) **w Twojej kolejności**: najpierw discovery AirPack4 z dwoma tematami dostępności, dopiero potem zmiana willa brokera z `rekuperator/status` (`wiedza-salon-airpack4.md` §1). Do tego zakładka `system` z heartbeatem `nodered/heartbeat` dla watchdoga (D4). | Claude → import | po plikach flowów (E8) |
 | 0.5 | **PILNE: `gniazdko-rack-gora` (.84) zasila DS220, HA i RPi4, a po zaniku prądu startuje WYŁĄCZONE.** Ustawić w Shelly: Settings → Power on default → **ON**. | Ty | **do zrobienia od razu** |
 | 0.6 | Ochrona gniazdka szafy przed przypadkowym wyłączeniem: w HA bez przełącznika na panelach (tylko odczyt mocy), w Node-RED i dla AI na liście „nigdy nie wyłączać” (poziom T3). Do rozważenia: mały UPS dla szafy (Pi, NAS, HA, przełącznik), żeby krótkie zaniki nie restartowały wszystkiego. | Claude + Ty | etap 2/3 |
 
@@ -48,13 +54,13 @@ Pełny projekt: **[`ogrzewanie-projekt.md`](ogrzewanie-projekt.md)**. W skrócie
 |---|---|---|
 | 1.1 | Decyzje D1–D4 | podjęte 10.12 (D4: watchdog w EMS-ESP, do sprawdzenia, czy 3.8.6 to umożliwia) |
 | 1.2 | Flow HC1: zapotrzebowanie z głowic w trybie cienia. Położenie zaworów jest już w MQTT: `shelly/<bramka>/status/blutrv:<id>` (`pos`, `target_C`, `current_C`), co 40–60 s | nic, można zaczynać |
-| 1.3 | Czujniki do średniej HC2 (**potwierdzone: sypialnia, sypialnia mała, bawialnia**): sparować ich termometry ATC z bramką BLU jako BTHome i sprawdzić zasięg. Plan B: skrypt BLE na najbliższym Shelly, który publikuje tylko te czujniki. Potem flow HC2: temperatura wirtualna w trybie cienia. | test parowania (Ty, 15 min) |
+| 1.3 | Czujniki do średniej HC2 (**potwierdzone: sypialnia, sypialnia mała, bawialnia**): dodać termometry ATC jako urządzenia BTHome do urządzeń Shelly Gen3, które je dobrze słyszą (propozycja: sypialnia → .61, bawialnia → .81, sypialnia mała → do testu; instrukcja i tabela w `siec-i-bluetooth.md` §3.4). Plan B: skrypt BLE na Shelly Gen2, który publikuje tylko te czujniki. Potem flow HC2: temperatura wirtualna w trybie cienia. | test dodania (Ty, 15 min) |
 | 1.3a | Czujnik ATC w salonie: rzeczywista temperatura salonu do porównania z RC310 na ścianie kotłowni, razem z mocą suszarki (`gniazdko-kotlownia-suszarka`). Pokaże, ile ściana zawyża odczyt. Na start bez wpływu na sterowanie. | 1.3 |
 | 1.4 | Encje w HA (MQTT discovery): automatyka on/off, parametry, wyniki | 1.2, 1.3 |
 | 1.5 | Testy na żywo: HC1 28/17, emulacja pilota HC2 | 1.4, Twoja obecność |
 | 1.6 | Włączenie sterowania HC1, potem HC2 | 1.5 |
 | 1.7 | Watchdog (D4) i test awarii Node-RED | 1.6 |
-| 1.8 | Harmonogramy głowic (D3): odczyt z Shelly do HA, edycja z HA przez Node-RED | 1.6 i ponowny eksport bramek (E4b) |
+| 1.8 | Harmonogramy głowic (D3): odczyt z Shelly do HA, edycja z HA przez Node-RED. Format znany z dokumentacji: do 10 reguł w głowicy (cron + temperatura), metody `Trv.ListScheduleRules` / `AddScheduleRule` / `UpdateScheduleRule` / `RemoveScheduleRule` przez `BluTrv.Call` | 1.6 i ponowny eksport bramek (E4b) |
 | 1.9 | Alerty ogrzewania | D8 (kanał powiadomień) |
 | 1.10 | Później: okna, urlop, obecność, CWU | etap 2 (czujniki, obecność) |
 
@@ -70,9 +76,9 @@ Do tego sprawy po Twojej stronie: ciśnienie 0,9 bar, przegląd kotła (H08), po
 | 2.4 | `configuration.yaml`: usunięcie `permit_join`, śmieci `discovery_*`, starych wpisów, `retain` pilota łazienkowego; sprawa konwertera FUT089Z (ustalenia Z1–Z5) |
 | 2.5 | Audyt wszystkich flowów Node-RED według wzorca z bazy wiedzy (bez retry, jawne ON/OFF, stan z raportów urządzenia, debounce, filtr zmian). Poprawki kotłowni (N1–N4). |
 | 2.6 | **Dzwonek:** naciśnięcie → po 19:00 (godzina z HA) tylko powiadomienie, w dzień melodia na głośniku albo powiadomienie albo dzwonienie na telefon. Przemyśleć fallback: co, gdy Node-RED nie działa, a głośny dzwonek jest odłączony? |
-| 2.7 | **Dokończenie automatyki oświetlenia salonu** (to jest nieukończony „Flow 3”): sceny i auto-jasność według czujnika lux. Potrzebny Twój opis założeń i sparowany czujnik jasności (2.3). Szczegóły w 2.13. |
+| 2.7 | **Oświetlenie salonu v1**: gotowe i przetestowane w symulacji (40/40), opis w `wiedza-salon-airpack4.md` §2. **Nie jest wdrożone**: w eksporcie flowów z 10.12 nie ma zakładki „Salon – oświetlenie”, jest tylko stary „Flow 3”. Wdrożenie według §2.13 tamtego dokumentu: magazyn `persist`, import, wyłączenie Flow 3, will `nodered/status` (0.4), usunięcie helperów w HA. Potrzebny plik `flows_salon_swiatlo_v1.json` (E8). Czujnik `czujnik-salon-lux_indoor` musi być w sieci (2.3). |
 | 2.8 | **Rejestr fallbacków** (`docs/fallbacki.md`): dla każdej funkcji, co się dzieje, gdy nie działa Node-RED, Pi, HA albo Wi-Fi. Także fallbacki, o których nie wiem (np. pilot 2,4 GHz Gledopto w sypialni małej). |
-| 2.10 | **Shelly:** MQTT i stałe adresy są już wszędzie (10.12). Zostało: S2–S4 i S6 z `siec-i-bluetooth.md` §2.2 (firmware, `status_ntf`, nazwa pralki, zbędne skrypty na bramce), ujednolicenie nazw (§2.3), stały adres EMS-ESP (.45) |
+| 2.10 | **Shelly:** MQTT i stałe adresy są już wszędzie (10.12). Zostało: S2–S7 z `siec-i-bluetooth.md` §2.2 (najpilniejsze S4: bez „Generic status” na .75 zakładka `SM - wlacznik lampa` nie widzi zmian stanu lampy), ujednolicenie nazw (§2.3), stały adres EMS-ESP (.45) |
 | 2.11 | **Zalew skanów BT**: plan krok po kroku niżej |
 | 2.12 | Usunięcie zatrzymanych konfiguracji discovery `homeassistant/+/EMS/#` (232 tematy) |
 | 2.13 | **Przebudowa Node-RED**: plan zakładka po zakładce niżej |
@@ -94,7 +100,7 @@ Stan (zrzut 300 s, 10.12): ruch na żywo to około **17,8 wiadomości/s**, z cze
 
 Kroki (w tej kolejności, bo HA dziś z tego korzysta):
 
-1. **Odciąć Node-RED od zalewu od razu:** w `Global state` zamiast `shelly/#` subskrybować tylko potrzebne tematy (`shelly/+/online`, `shelly/+/status/#`, ewentualnie `shelly/+/events/rpc` z filtrem na zdarzenia przycisków). Wcześniej sprawdzić, czy jakiś flow czyta z kontekstu globalnego coś spoza tych tematów. W urządzeniach nic się nie zmienia.
+1. **Odciąć Node-RED od zalewu od razu:** subskrypcję `shelly/#` w `Global state` dodano dla `deviceStates` starej wersji lampy w sypialni małej. Obecna zakładka `SM - wlacznik lampa` czyta `status/switch:0` bezpośrednio, więc najpewniej nikt już z tego nie korzysta. Sprawdzić, kto czyta `deviceStates`, i usunąć tę subskrypcję albo zawęzić ją do `shelly/+/status/+`. W urządzeniach nic się nie zmienia.
 2. **Czujniki do bramek** (zadanie 1.3): 5 termometrów ATC sparowanych z bramkami jako BTHome. Wtedy gotowe temperatury idą do MQTT (`status/bthomesensor:<id>`), a Node-RED publikuje je do HA przez discovery.
 3. **Skanery w HA:** w integracji Shelly (opcje każdego urządzenia) ustawić skaner Bluetooth na **wyłączony** na wszystkich 5 urządzeniach. HA sam usunie skrypt. Jeśli coś w HA nadal potrzebuje BT (np. przyszły beacon psa), zostawić **jeden** skaner, w trybie pasywnym, na urządzeniu bez przycisków (np. .56, żaluzje).
 4. Sprawdzenie zrzutem `tools/zrzut-mqtt.sh`: `ble.scan_result` = 0, a temperatury z czujników dalej przychodzą.
@@ -104,22 +110,22 @@ Cel: około **5 wiadomości/s**, same użyteczne dane (EMS-ESP, liczniki Pro EM,
 
 ### 2.13. Przebudowa Node-RED: plan zakładka po zakładce
 
-Wzorzec docelowy (jak w zakładkach Łazienka, SM biurko, SM lampa): wejście z MQTT → filtr zmian → decyzja na podstawie **stanu raportowanego przez urządzenie** → jawne ON/OFF → bez pętli retry i bez kontekstu globalnego jako magistrali. Jeden broker (`mqtt_broker`), status Node-RED na `dom/nodered/status`.
+Wzorzec docelowy (jak w zakładkach Łazienka, SM biurko, SM lampa): wejście z MQTT → filtr zmian → decyzja na podstawie **stanu raportowanego przez urządzenie** → jawne ON/OFF → bez pętli retry i bez kontekstu globalnego jako magistrali. Jeden broker (`mqtt_broker`), wspólny will `nodered/status`, konwencje z zasady 7.
 
 | Kolejność | Zakładka | Co zrobić |
 |---|---|---|
-| 1 | Global state | subskrypcje bez `shelly/#` (2.11, krok 1); sprawdzić, kto czyta zmienne globalne; tabelę z wycofanego `node-red-dashboard` zastąpić panelem HA albo Dashboard 2; usunąć drugi broker `mqtt_monitor` |
+| 1 | Global state | subskrypcje bez `shelly/#` (2.11, krok 1); sprawdzić, kto czyta `deviceStates`; tabelę z wycofanego `node-red-dashboard` zastąpić panelem HA albo Dashboard 2; usunąć drugi broker `mqtt_monitor` (zakładka używa go zamiast `mqtt_broker`) |
 | 2 | Oswietlenie-kotlownia + Oswietlenie-Spizarnia | jeden podprzepływ dla obu (czujnik drzwi/ruchu → lampa) z poprawkami N1–N4; parametry: czas, zachowanie przy zamknięciu drzwi (pytanie 11) |
 | 3 | Kuchnia-Led-prawy | TOGGLE → jawne ON/OFF ze stanu urządzenia; wyłączyć debugi |
 | 4 | Bawialnia - wlacznik dzieciecy, SM - wlacznik dzieciecy lampka dol | przepisać na wzorzec (dziś TOGGLE + retry + global) |
-| 5 | Zaluzje | zostawić RPC po MQTT (to dobry pomysł), callbacki z kontekstu globalnego zamienić na dopasowanie odpowiedzi po `id` wewnątrz flow; uzgodnić z skryptem „Żaluzje bawialnia” na i4 (.71), żeby nie sterowały tym samym na dwa sposoby |
-| 6 | **Flow 3 (nieukończona automatyka oświetlenia salonu)** | przeprojektować od zera po MQTT: tryb (auto/ręczny) i scena jako encje discovery publikowane przez Node-RED (zamiast `input_boolean.salon_auto_mode` i `select.salon_scene_mode` w HA), jasność przez RPC `Light.Set` na `shelly/oswietlenie-salon-szyna/rpc` (dziś wysyła na nieistniejący temat `.../set`), usunąć błędny węzeł `open_valve`. Logika według Twojego opisu (2.7). |
-| 7 | Airpack4 | działa, więc ruszamy na końcu: wydzielić status Node-RED z LWT `rekuperator/status`, dodać automatykę z AirGradientów (2.15) zamiast automatyzacji PM2.5 w HA |
+| 5 | Zaluzje | zostawić RPC po MQTT (to dobry pomysł), callbacki z kontekstu globalnego zamienić na dopasowanie odpowiedzi po `id` wewnątrz flow |
+| 6 | **Flow 3** (stara wersja oświetlenia salonu) | zastępuje go gotowa wersja v1 (2.7); po jej imporcie Flow 3 wyłączyć i usunąć, bo reaguje na te same przyciski |
+| 7 | Airpack4 (v8, wdrożona i działa) | ruszamy na końcu, łatając istniejący flow: discovery z dwoma tematami dostępności (0.4), natychmiastowe potwierdzanie funkcji specjalnych (opóźnienie 5 s), trzy kontrole na centrali z `wiedza-salon-airpack4.md` §3.10, potem automatyka z AirGradientów (2.15) zamiast automatyzacji PM2.5 w HA |
 | 8 | Flow 4 | usunąć (pusta) |
 | – | Łazienka, SM biurko, SM lampa | zostają; tylko wyłączyć aktywne debugi |
 | nowe | system, ogrzewanie | heartbeat i status (0.4), HC1 i HC2 (etap 1) |
 
-Każda zakładka po zmianie trafia do repo (`nodered/`) jako osobny plik, z wpisem w rejestrze fallbacków (2.8).
+Każda zakładka po zmianie trafia do repo (`nodered/`) jako osobny plik, z wpisem w rejestrze fallbacków (2.8). Zmiany przygotowuję jako łatki do istniejących flowów (zasada 7).
 
 ## Etap 3: Dane, retencja, kopie, niezawodność
 
@@ -137,7 +143,7 @@ Każda zakładka po zmianie trafia do repo (`nodered/`) jako osobny plik, z wpis
 | # | Zadanie |
 |---|---|
 | 4.1 | **Nowa instancja HA w Dockerze obok starej** (bez aktualizacji 2025.1 → 2026.12; skok jest duży, a i tak „zaorujemy”). Encje Z2M, EMS-ESP i Node-RED przyjdą same przez MQTT discovery. **Shelly tylko przez MQTT:** bez natywnej integracji Shelly i bez skryptu `shellies_discovery` (dziś encje Shelly są w HA dwiema drogami naraz). |
-| 4.2 | System wizualny: jedna stylistyka dla wszystkich kart. Punkt odniesienia to karta rekuperatora: YAML jest w `exports/2026-12-10/homeassistant/airpack4_dashboard.yaml` (widok sekcji: schemat urządzenia `picture-elements`, alarmy warunkowe, sprawność odzysku, wskaźniki, kafelki z ustawieniami, wykresy). Brakuje grafiki `airpack4.svg` z `/config/www/`. |
+| 4.2 | System wizualny: jedna stylistyka dla wszystkich kart. Punkt odniesienia to panel rekuperatora: `exports/2026-12-10/homeassistant/airpack4_dashboard.yaml` + `airpack4.svg` (widok sekcji, ciemny schemat urządzenia `picture-elements`, tylko standardowe karty, bez HACS). Szybka wygrana jeszcze w obecnym HA: SVG do `/config/www/`, sprawdzić `http://192.168.1.43:8123/local/airpack4.svg`, nowy pulpit, edytor raw, wkleić YAML. |
 | 4.3 | Widoki (propozycja): Dom (przegląd), Pomieszczenia, Ogrzewanie (obiegi, głowice, harmonogramy, kocioł, CWU), Energia i gaz, Bezpieczeństwo (drzwi, okna, kamery Reolink), Zigbee i sieć, System (Pi, kontenery, kopie, alerty). Wykresy historyczne z Grafany albo bazy z etapu 3. |
 | 4.4 | Własna karta edycji harmonogramów głowic (zamiast pola tekstowego) |
 | 4.5 | Przełączenie (aplikacja na telefonie, obecność), wyłączenie starego HAOS |
@@ -151,8 +157,10 @@ Model bezpieczeństwa: AI nigdy nie steruje urządzeniami bezpośrednio.
 |---|---|---|
 | T0: odczyt | czytać MQTT i bazę danych, analizować, pisać raporty | konto MQTT tylko do odczytu, zapytania do bazy |
 | T1: propozycje | proponować zmiany flowów i konfiguracji | zmiana jako commit/PR w repo; wdrożenie po Twojej akceptacji (API Node-RED `/flows`) |
-| T2: parametry | zmieniać wybrane parametry w zadanych granicach (np. wagi HC2 ±0,1) | tylko przez tematy `dom/ai/cmd/...`; Node-RED sprawdza granice i zapisuje dziennik |
+| T2: parametry | zmieniać wybrane parametry w zadanych granicach (np. wagi HC2 ±0,1) | tylko przez tematy `ai/set/...`; Node-RED sprawdza granice i zapisuje dziennik |
 | T3: nigdy | firmware, usuwanie urządzeń, klucze, sieć | – |
+
+Już ustalone w Twoich wcześniejszych rozmowach (`wiedza-salon-airpack4.md` §5): centralna tabela `logs` w Supabase (`timestamp`, `source`, `level`, `message`) jako dziennik wszystkich modułów, z dostępem dla agenta; proste komendy głosowe w HA przez Ollamę lokalnie, złożone zadania przez API Claude.
 
 Do ustalenia (D7): sprzęt (Synology, mini PC czy osobny serwer z GPU) i model (API Claude: najlepsza jakość, na zewnątrz wychodzą tylko dane telemetryczne; lokalny LLM: wymaga GPU i daje słabsze wyniki przy zmianach kodu; albo hybryda). Nowe HA (2025.2+) ma serwer MCP, czyli standardowe gniazdo dla agentów AI. Agent może też działać jako Claude Code na maszynie w sieci domowej, z dostępem przez Twoje UniFi lub Tailscale.
 
@@ -173,7 +181,7 @@ Sterownik 230 V, elektrozawory, czujniki wilgotności na ESPHome, wybór źród�
 | D5 | Baza szeregów czasowych | zależnie od Synology | etap 3 |
 | D6 | Sprzęt dla nowego HA | zależnie od odpowiedzi | etap 4 |
 | D7 | Sprzęt i model dla AI | zależnie od budżetu i prywatności | etap 5 |
-| D8 | Kanał powiadomień (aplikacja HA, ntfy na własnym serwerze, Telegram) | ntfy lub Telegram dla alertów systemowych, bo działają bez HA; aplikacja HA dla domowników | etap 1/2 |
+| D8 | Kanał powiadomień | **Telegram** dla alertów (ten kierunek jest już we flowie salonu v1), bo działa bez HA; aplikacja HA dla domowników | etap 1/2 |
 
 ## Pytania otwarte
 
@@ -200,8 +208,10 @@ Sterownik 230 V, elektrozawory, czujniki wilgotności na ESPHome, wybór źród�
 15. ~~Lampa w sypialni małej~~: .75 (`oswietlenie-sypialniamala-lampa`), .82 usunięte.
 16. 192.168.1.9 „Piec gazowy (EMS ESP Gateway)”: stara bramka? Można usunąć rezerwację?
 13. Czujniki okien, które kupiłeś: model i protokół?
-17. Automatyka oświetlenia salonu (Flow 3): jak ma działać? Jakie sceny, kiedy auto-jasność, co robią włączniki, gdy tryb auto jest włączony?
+17. ~~Oświetlenie salonu~~: opisane w `wiedza-salon-airpack4.md` (v1).
 18. Biuro: dwie głowice, a zewnętrzny czujnik ma tylko „prawa”. Przypisać „lewej” ten sam czujnik (Shelly BLU H&T w biurze)?
+19. Supabase (tabela `logs`): w chmurze czy na własnym serwerze? Zasada „własne serwery” sugeruje własny (Supabase da się postawić w Dockerze, ewentualnie zwykły PostgreSQL, który i tak może być bazą z etapu 3).
+20. i4 `akcje-salon-stol` (.71) jest nieużywane: zostawić na przyszłość (np. przyciski scen przy stole) czy zdemontować?
 
 **AI:**
 
@@ -215,7 +225,8 @@ Sterownik 230 V, elektrozawory, czujniki wilgotności na ESPHome, wybór źród�
 | E2 | Lista palet Node-RED | `/data/package.json` albo zrzut z Manage palette |
 | E3 | ~~Zrzut MQTT~~ | **jest** (10.12) |
 | E4 | ~~Shelly: konfiguracja, stan, skrypty~~ | **jest** (10.12, 28 urządzeń) |
-| E4b | **Ponowny eksport tylko bramek BLU** (poprawiony skrypt: wszystkie komponenty i harmonogramy głowic) | `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.225` |
+| E4b | **Ponowny eksport tylko bramek BLU** (skrypt v2: wszystkie komponenty i harmonogramy głowic). Przesłany 10.12 eksport zrobiła jeszcze stara wersja skryptu: jest identyczny z pierwszym. | najpierw `git pull`, skrypt na starcie wypisuje „zbierz-shelly v2”; potem `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.225` |
 | E5 | ~~HA: lista encji~~ | **jest** (10.12) |
-| E6 | HA: ~~YAML karty rekuperatora~~ **jest**; brakuje grafiki `airpack4.svg` (+ zrzut ekranu panelu) | plik z `/config/www/airpack4.svg` (np. przez Samba albo File editor) |
+| E6 | ~~HA: YAML i grafika panelu rekuperatora~~ | **jest** (10.12) |
 | E7 | Aktualny `configuration.yaml` Z2M (przesłany nie ma wentylacji i routera) | jak poprzednio, bez hasła |
+| E8 | Pliki z Twoich wcześniejszych rozmów: `flows_salon_swiatlo_v1.json`, `flows_airpack4_v8.json`, `global_state_shelly.json`, `airpack4_dashboard_podglad.png`, ewentualnie `copilot_architecture.md` | wrzucić tutaj, trafią do `nodered/` i `docs/` |

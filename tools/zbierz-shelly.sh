@@ -49,6 +49,7 @@ get_components() {
   rm -rf "$tmp"
 }
 
+echo "zbierz-shelly v2 (wszystkie strony komponentów, harmonogramy głowic BLU TRV)"
 for ip in "${IPS[@]}"; do
   d="$OUT/$ip"; mkdir -p "$d"
   if get "http://$ip/rpc/Shelly.GetDeviceInfo" "$d/Shelly.GetDeviceInfo.json"; then
@@ -64,10 +65,12 @@ for ip in "${IPS[@]}"; do
         echo "   głowica blutrv:$id"
         get "http://$ip/rpc/BluTrv.GetRemoteStatus?id=$id" "$d/BluTrv.GetRemoteStatus-$id.json" || echo "   - GetRemoteStatus $id: brak"
         get "http://$ip/rpc/BluTrv.GetRemoteConfig?id=$id" "$d/BluTrv.GetRemoteConfig-$id.json" || echo "   - GetRemoteConfig $id: brak"
-        post "http://$ip/rpc" "{\"id\":1,\"method\":\"BluTrv.Call\",\"params\":{\"id\":$id,\"method\":\"TRV.ListScheduleRules\",\"params\":{\"id\":0}}}" \
-          "$d/TRV.ListScheduleRules-$id.json" || echo "   - ListScheduleRules $id: brak"
-        post "http://$ip/rpc" "{\"id\":1,\"method\":\"BluTrv.Call\",\"params\":{\"id\":$id,\"method\":\"Schedule.List\",\"params\":{}}}" \
-          "$d/TRV.Schedule.List-$id.json" || echo "   - Schedule.List (głowica) $id: brak"
+        get "http://$ip/rpc/BluTrv.GetConfig?id=$id" "$d/BluTrv.GetConfig-$id.json" || echo "   - GetConfig $id: brak"
+        # Harmonogram jest w głowicy (do 10 reguł). Dokumentacja Shelly pisze nazwę raz jako Trv., raz jako TRV., więc próbujemy obu.
+        for m in Trv.ListScheduleRules TRV.ListScheduleRules; do
+          post "http://$ip/rpc" "{\"id\":1,\"method\":\"BluTrv.Call\",\"params\":{\"id\":$id,\"method\":\"$m\",\"params\":{\"id\":0}}}" \
+            "$d/$m-$id.json" || echo "   - $m $id: brak"
+        done
       done
     fi
     if [ -s "$d/Script.List.json" ]; then

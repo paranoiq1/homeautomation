@@ -73,3 +73,16 @@ Konfiguracje: 2 brokery (`mqtt_broker` z LWT rekuperatora, `mqtt_monitor`), serw
   - Bramki: `Schedule.List` pusty, więc harmonogramy głowic nie są zadaniami bramki. `Shelly.GetComponents` zwraca komponenty stronami (na .81: 8 z 37), a `Shelly.GetStatus` nie zawiera głowic. Skrypt eksportu poprawiony (pobiera wszystkie strony, bierze głowice z listy komponentów).
   - Lista zmian do zrobienia w urządzeniach: `siec-i-bluetooth.md` §2.2 (S1–S7).
 - **Panel rekuperatora:** `exports/2026-12-10/homeassistant/airpack4_dashboard.yaml`. Wzorzec stylu dla etapu 4; brakuje grafiki `airpack4.svg`.
+
+## 6. Wiedza z Twoich wcześniejszych rozmów i druga część eksportów (10.12)
+
+- **Dokument [`wiedza-salon-airpack4.md`](wiedza-salon-airpack4.md)** (oświetlenie salonu v1, AirPack4 v8) dodany do repo bez zmian. Wnioski dla planu:
+  - **Oświetlenie salonu v1** jest gotowe i przetestowane w symulacji, ale **nie jest wdrożone**: w eksporcie flowów z 10.12 nie ma jego zakładki, jest stary Flow 3. Mój wcześniejszy wpis „przeprojektować Flow 3 od zera” jest nieaktualny. Wdrażamy v1 (plan 2.7).
+  - **AirPack4 v8** jest wdrożony (w eksporcie zakładka `Airpack4`, 191 węzłów). Otwarte punkty z §3.10–3.11 tamtego dokumentu trafiły do planu 2.13.
+  - Przejmuję Twoje konwencje (plan, zasada 7): tematy `<moduł>/state|set|status`, wspólny will `nodered/status`, magazyn `persist`, łatki zamiast generowania flowów od nowa. Ogrzewanie dostaje tematy `ogrzewanie/...` zamiast proponowanych przeze mnie `dom/...`.
+  - Kierunki już ustalone: alerty przez Telegram (D8), logi w tabeli `logs` w Supabase, komendy głosowe przez Ollamę, złożone zadania przez API Claude (etap 5).
+  - Rozbieżność: §4 tamtego dokumentu opisuje lampę w sypialni małej z „Toggle + Retry” i stanem z `deviceStates`. Wdrożona zakładka `SM - wlacznik lampa` działa inaczej: czyta `shelly/oswietlenie-sypialniamala-lampa/status/switch:0` bezpośrednio. Ten Shelly (.75) ma jednak wyłączone „Generic status update over MQTT”, więc zakładka zna stan lampy tylko po starcie (`siec-i-bluetooth.md`, S4).
+- **i4 `akcje-salon-stol` (.71):** nieużywane, skrypt „Żaluzje bawialnia” do usunięcia (S7).
+- **Drugi eksport bramek BLU** zrobiła jeszcze stara wersja skryptu (bez stronicowania i bez harmonogramów). Treść jest taka sama jak w pierwszym, więc nie trafił do repo. Skrypt wypisuje teraz na starcie „zbierz-shelly v2”, żeby było widać, która wersja działa.
+- **Harmonogramy głowic** (z dokumentacji Shelly): do 10 reguł w głowicy, `Trv.ListScheduleRules` i pokrewne przez `BluTrv.Call`. Szczegóły w `ogrzewanie-projekt.md` §3.
+- **BTHome:** czujnik można dodać tylko do urządzenia Shelly Gen3 albo Pro. Lista urządzeń, zasięg i instrukcja: `siec-i-bluetooth.md` §3.4.

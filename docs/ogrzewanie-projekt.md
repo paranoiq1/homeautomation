@@ -51,7 +51,7 @@ Node-RED tylko subskrybuje te 4 tematy. RPC po MQTT jest potrzebne wyłącznie d
                                                └─ heartbeat ──> watchdog w EMS-ESP (D4)
 ```
 
-Przestrzeń tematów dla własnej automatyki: **`dom/...`**, na przykład `dom/ogrzewanie/...` i `dom/nodered/...`. Urządzenia zostają przy swoich prefiksach (`zigbee2mqtt/`, `ems/`, `shelly/`).
+Tematy według wzorca modułów, który już stosujesz w AirPack4 i oświetleniu salonu (`plan.md`, zasada 7): `ogrzewanie/state/<nazwa>` (stan, retain), `ogrzewanie/set/<nazwa>` (polecenia i ustawienia z HA), `ogrzewanie/status` (dostępność modułu) oraz wspólny will `nodered/status`. Urządzenia zostają przy swoich prefiksach (`zigbee2mqtt/`, `ems/`, `shelly/`).
 
 ## 2. HC1: przełączanie obiegu według głowic
 
@@ -100,7 +100,8 @@ Shelly (odczyt harmonogramu) → Node-RED → encje w HA (podgląd)
 - Źródłem prawdy jest **harmonogram w Shelly**. Node-RED odczytuje go przy starcie, co godzinę i po każdej zmianie, więc zmiana zrobiona w aplikacji Shelly też będzie widoczna w HA.
 - Przy awarii Node-RED albo HA głowice dalej działają według harmonogramu. To jest fallback na poziomie urządzenia.
 - Gdzie dokładnie Shelly trzyma harmonogram głowicy? **W bramkach nie** (`Schedule.List` na obu bramkach jest pusty), więc najpewniej w samej głowicy. Od tego zależy, jakie wywołania RPC użyje Node-RED. Pierwszy eksport tego nie pokazał (stronicowanie listy komponentów), poprawiony skrypt pobiera reguły harmonogramu każdej głowicy: `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.225`.
-- Edytor w HA: na start encje z MQTT discovery (np. godziny i temperatury jako `text`/`number` dla każdej głowicy i typu dnia). W nowym HA (etap 4) własna karta z widokiem tygodnia.
+- **Format harmonogramu** (dokumentacja Shelly BLU TRV): w głowicy jest do **10 reguł**. Każda ma `rule_id`, `enable`, `timespec` (cron z 6 polami: sekunda minuta godzina dzień miesiąc dzień_tygodnia, bez zer wiodących) i `target_C` (albo `pos`). Metody: `Trv.ListScheduleRules`, `Trv.AddScheduleRule`, `Trv.UpdateScheduleRule`, `Trv.RemoveScheduleRule`, wywoływane przez bramkę: `BluTrv.Call` z `{"id":<blutrv>,"method":"Trv.ListScheduleRules","params":{"id":0}}`. Odpowiedź idzie przez Bluetooth i może trwać do około minuty, więc Node-RED wysyła do bramki jedno wywołanie naraz i po każdym zapisie czyta reguły ponownie (potwierdzenie).
+- Edytor w HA: na start 10 „slotów” na głowicę z MQTT discovery (włączony, dni tygodnia, godzina, temperatura). Node-RED zamienia je na cron i z powrotem. W nowym HA (etap 4) własna karta z widokiem tygodnia.
 - Ręczna zmiana „do następnego punktu harmonogramu”: `TRV.SetTarget` przez bramkę, bez ruszania harmonogramu.
 
 ## 4. HC2: wirtualna temperatura pokojowa
@@ -123,7 +124,7 @@ Profile pory dnia z przykładowymi wagami. Pokoje są potwierdzone, wagi i godzi
 | rano | 06:00–09:00 | 0,3 | 0,3 | 0,4 |
 | dzień | 09:00–22:00 | 0,1 | 0,2 | 0,7 |
 
-Wagi i godziny zmieniasz w HA. Node-RED publikuje wynik razem ze składnikami, żeby było widać, skąd wzięła się liczba: `dom/ogrzewanie/hc2/temp_wirtualna` → `{"value":20.6,"profil":"noc","skladniki":{...}}`.
+Wagi i godziny zmieniasz w HA. Node-RED publikuje wynik razem ze składnikami, żeby było widać, skąd wzięła się liczba: `ogrzewanie/state/hc2_temp_wirtualna` → `{"value":20.6,"profil":"noc","skladniki":{...}}`.
 
 Wirtualna temperatura działa w RC310 tylko przez `roominfluence` (dziś **3 K**). Przy regulacji „outside basepoint” błąd temperatury pokoju przesuwa zasilanie najwyżej o ±3 K. To naturalny bezpiecznik. Jeśli wpływ okaże się za słaby, podnosimy `roominfluence`.
 
@@ -167,24 +168,24 @@ Zasada: **przy awarii HC1 ma grzać**, bo ON kosztuje tylko trochę sprawności,
 
 Node-RED publikuje encje przez **MQTT discovery** (retain). Dzięki temu pojawią się w obecnym HA i same w nowym po migracji, bez ręcznego przenoszenia.
 
-| Encja (przykład) | Typ | Temat stanu / polecenia |
+| Encja (przykład) | Typ | Stan / polecenie |
 |---|---|---|
-| Ogrzewanie: automatyka | switch | `dom/ogrzewanie/automatyka` (OFF = Node-RED nic nie zapisuje do RC310) |
-| HC1: zapotrzebowanie | binary_sensor + atrybuty (która głowica) | `dom/ogrzewanie/hc1/zapotrzebowanie` |
-| HC1: temp. ON / OFF | number | `dom/ogrzewanie/config/hc1/temp_on`, `.../temp_off` |
-| HC1: próg otwarcia, opóźnienia | number | `dom/ogrzewanie/config/hc1/...` |
-| HC2: temperatura wirtualna | sensor + składniki | `dom/ogrzewanie/hc2/temp_wirtualna` |
-| HC2: temperatura zadana | number | `dom/ogrzewanie/config/hc2/temp_zadana` |
-| HC2: wagi i godziny profili | number / text | `dom/ogrzewanie/config/hc2/profil/<nazwa>/...` |
-| Głowica X: harmonogram | text (do czasu własnej karty) | `dom/ogrzewanie/harmonogram/<glowica>` |
-| Node-RED: status | binary_sensor (LWT) | `dom/nodered/status` online/offline |
+| Ogrzewanie: automatyka | switch | `ogrzewanie/state/automatyka` / `ogrzewanie/set/automatyka` (OFF = Node-RED nic nie zapisuje do RC310) |
+| HC1: zapotrzebowanie | binary_sensor + atrybuty (która głowica) | `ogrzewanie/state/hc1_zapotrzebowanie` |
+| HC1: temp. ON / OFF | number | `ogrzewanie/state/hc1_temp_on` / `ogrzewanie/set/hc1_temp_on` (i `hc1_temp_off`) |
+| HC1: próg otwarcia, opóźnienia | number | `ogrzewanie/state/hc1_...` / `ogrzewanie/set/hc1_...` |
+| HC2: temperatura wirtualna | sensor + składniki | `ogrzewanie/state/hc2_temp_wirtualna` |
+| HC2: temperatura zadana | number | `ogrzewanie/state/hc2_temp_zadana` / `ogrzewanie/set/hc2_temp_zadana` |
+| HC2: wagi i godziny profili | number / time | `ogrzewanie/state/hc2_profil_<nazwa>_<pole>` / `ogrzewanie/set/...` |
+| Głowica X: reguły harmonogramu (do 10) | switch / time / select dni / number | `ogrzewanie/state/harmonogram_<glowica>` (JSON) / `ogrzewanie/set/harmonogram_<glowica>` |
+| Dostępność | – | encje mają `availability_mode: all` na `nodered/status` i `ogrzewanie/status` |
 
-Konfiguracja jest w MQTT z retain, więc po restarcie Node-RED wraca do tych samych ustawień. Kopia trafia do backupu.
+Ustawienia są w stanie `ogrzewanie/state/...` (retain) i w magazynie kontekstu `persist` Node-RED, więc po restarcie Node-RED wraca do tych samych wartości. Kopia trafia do backupu.
 
 ## 7. Wdrożenie krok po kroku
 
 1. **Etap 0:** kopia Pi4 i pełne eksporty (patrz `plan.md`).
-2. **Tryb cienia (3–7 dni):** Node-RED liczy zapotrzebowanie HC1 i temperaturę wirtualną HC2 i publikuje je pod `dom/...`, ale **nic nie zapisuje do EMS-ESP**. W HA widać, co by zrobił. Na tym etapie dobieramy wagi i progi.
+2. **Tryb cienia (3–7 dni):** Node-RED liczy zapotrzebowanie HC1 i temperaturę wirtualną HC2 i publikuje je pod `ogrzewanie/state/...`, ale **nic nie zapisuje do EMS-ESP**. W HA widać, co by zrobił. Na tym etapie dobieramy wagi i progi.
 3. **Test HC1 ręcznie:** z MQTT `manualtemp` 28, potem 17. Obserwacja: temperatura zasilania, czas nagrzania łazienek, pompa. Ustalenie `maxflowtemp`.
 4. **Test 2a (emulacja pilota HC2)** w dzień, przy Tobie:
    - `control` = RC100H, `remotetemp` w ciągu 1 min, potem co minutę. Obserwacja: kody błędów, `currtemp`, `curroominfl`, `targetflowtemp`.

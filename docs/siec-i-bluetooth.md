@@ -8,8 +8,8 @@ Stan na 10.12.2026. Źródła: eksport DHCP z UniFi, zrzut MQTT (retained + 300 
 |---|---|---|
 | 192.168.1.40 | Raspberry Pi 4 (`rpi4-primary`) | Docker: Mosquitto, Z2M 2.14.4, Node-RED 4.0.9, Pi-hole |
 | 192.168.1.41 | ZigStar UZG-01 (koordynator Zigbee) | `tcp://192.168.1.41:6638` |
-| 192.168.1.42 | Elfin EW11 (RS485 → Wi-Fi) | **rekuperator Thessla Green AirPack4**, Modbus TCP, port 5001; obsługuje go zakładka Node-RED `Airpack4` |
-| 192.168.1.43 | Home Assistant (HAOS) | MAC z puli Wyse, czyli prawdopodobnie terminal Dell Wyse |
+| 192.168.1.42 | Elfin EW11 (RS485 → Wi-Fi) | **rekuperator ThesslaGreen AirPack4 300**, Modbus RTU przez TCP, port 5001, unit id 10; obsługuje go zakładka Node-RED `Airpack4` (v8, `wiedza-salon-airpack4.md` §3) |
+| 192.168.1.43 | Home Assistant (HAOS) | osobny mini PC (MAC z puli Wyse, czyli prawdopodobnie terminal Dell Wyse) |
 | 192.168.1.45 | EMS-ESP (`ems-esp`) | **dzierżawa dynamiczna**, zalecana stała |
 | 192.168.1.9 | „Piec gazowy (EMS ESP Gateway)” | stała rezerwacja, inny MAC niż obecny EMS-ESP; stara bramka? do wyjaśnienia lub usunięcia |
 | 192.168.1.22 | Synology DS220 | dynamiczna; model (+/j) nadal do potwierdzenia |
@@ -41,10 +41,10 @@ Pełna lista dla skryptu: `tools/shelly-ip.txt`. Stan z eksportu konfiguracji (`
 | S1 | .84 | `gniazdko-rack-gora` (DS220, HA, RPi4) | **Po zaniku prądu startuje WYŁĄCZONE** (`initial_state: off`). Po każdym zaniku prądu NAS, HA i Pi zostają bez zasilania, dopóki ktoś ręcznie nie włączy gniazdka. | **Natychmiast:** Settings → Power on default → **ON**. Do rozważenia: zablokować wyłączanie z HA i Node-RED, UPS dla szafy (plan 0.5–0.6). |
 | S2 | .173 | `gniazdko-kotlownia-pralka` | Brak nazwy urządzenia, stary firmware 1.2.3-matter22, po zaniku prądu OFF | nadać nazwę, zaktualizować firmware; stan po zaniku prądu zostawić OFF albo dać „przywróć ostatni” |
 | S3 | .68, .75 | schowek-lampy, sypialniamala-lampa | Stary firmware (1.1.99, 1.3.3); .75 ma też stary `client_id` | zaktualizować; sprawdzić, czy Client ID = prefiks |
-| S4 | .61, .75, .84 | | Wyłączone „Generic status update over MQTT” (`status_ntf`), więc brak tematów `status/<komponent>` | włączyć |
+| S4 | **.75**, .61, .84 | sypialniamala-lampa, sypialnia-lampa, rack-gora | Wyłączone „Generic status update over MQTT” (`status_ntf`), więc brak tematów `status/<komponent>`. **Na .75 to psuje działanie:** zakładka `SM - wlacznik lampa` bierze stan lampy z `shelly/oswietlenie-sypialniamala-lampa/status/switch:0`, więc zna go tylko po starcie Node-RED i potem przełącza według nieaktualnego stanu. | włączyć, na .75 od razu |
 | S5 | .37, .56, .73, .77, .81 | skanery BT dla HA | **Zalew wiadomości** `ble.scan_result`: około 13 wiadomości/s, 62% ruchu MQTT | plan 2.11 |
 | S6 | .81 | bramka antresola | Firmware 1.7.4-beta1 (obie bramki), wyłączone skrypty „Blu” i „blegw” | skrypty usunąć, jeśli nieużywane; firmware: przejść na stabilny, gdy wyjdzie |
-| S7 | .71 | i4 `akcje-salon-stol` | Skrypt „Żaluzje bawialnia” steruje .57 i .58 **po HTTP, na sztywno wpisanymi adresami IP** | dlatego te dwa adresy muszą zostać stałe (są); docelowo ta logika w Node-RED albo zostaje jako fallback |
+| S7 | .71 | i4 `akcje-salon-stol` | Skrypt „Żaluzje bawialnia” sterował .57 i .58 po HTTP. **i4 nie jest dziś do niczego używane** (Twoja informacja z 10.12). | **usunąć skrypt** (Scripts → „Żaluzje bawialnia” → Delete); wyłączyć też skrypt discovery; o dalszym losie i4 decyzja w planie (pytanie 20) |
 
 ### 2.3. Niespójności nazw (kosmetyka, bez wpływu na działanie)
 
@@ -61,7 +61,7 @@ Settings → MQTT:
 ### 2.5. Po co stałe adresy, skoro wszystko idzie po MQTT
 
 Node-RED rozmawia z Shelly **wyłącznie po MQTT**: stan z `shelly/<prefiks>/status/...` i `events/rpc`, polecenia przez RPC po MQTT (`shelly/<prefiks>/rpc`, odpowiedź na własny temat Node-RED). Adres IP nie jest do tego potrzebny. Stały adres przydaje się w innych miejscach:
-- skrypty na urządzeniach, które wołają inne urządzenia po HTTP (S7: .71 → .57 i .58);
+- skrypty na urządzeniach, które wołają inne urządzenia po HTTP (dziś po usunięciu skryptu z .71 nie zostaje żaden);
 - skrypt eksportu `tools/zbierz-shelly.sh` i diagnostyka (strona WWW urządzenia);
 - reguły zapory i VLAN (gdy IoT dostanie osobną sieć);
 - fallbacki, które nie mogą zależeć od brokera na Pi (np. watchdog D4 rozmawiający z EMS-ESP po HTTP).
@@ -100,5 +100,35 @@ Czujniki ATC to termometry Xiaomi z firmware pvvx, nadające w BTHome. Pola `ope
 
 - **Głowice: są w MQTT.** Bramka publikuje pełny stan każdej głowicy na `shelly/<bramka>/status/blutrv:<id>`, przy każdym nowym odczycie, w praktyce co 40–60 s. Przykład (łazienka dół): `{"id":200,"target_C":20.9,"current_C":20.9,"pos":100,"connected":true,"rssi":-50,"battery":63,"last_updated_ts":...,"fw_ver":"v1.2.10"}`. `pos` to położenie zaworu w %. Node-RED po prostu subskrybuje te tematy; odpytywanie przez RPC nie jest potrzebne.
 - **Czujniki sparowane z bramką** (H&T przy głowicach): wartości na `shelly/<bramka>/status/bthomesensor:<id>` (publikowane przy zmianie), bateria i RSSI na `status/bthomedevice:<id>`.
-- **Czujniki ATC (sypialnia, sypialnia mała, bawialnia, salon, łazienka dół):** dziś widzi je tylko HA, przez skanery BT w Shelly. Do MQTT trafiają jedynie surowe pakiety w zalewie `ble.scan_result`. Żeby Node-RED miał gotowe temperatury, trzeba je **sparować z bramką BLU jako urządzenia BTHome** (plan 1.3). Do sprawdzenia: zasięg bramek (.81 antresola, .225 rekuperator) w tych pokojach i to, czy bramka przyjmuje czujnik BTHome innej firmy niż Shelly. Plan B: skrypt BLE na jednym urządzeniu Shelly Gen2+ w pobliżu, który dekoduje tylko te 5 adresów MAC i publikuje gotowe wartości.
+- **Czujniki ATC (sypialnia, sypialnia mała, bawialnia, salon, łazienka dół):** dziś widzi je tylko HA, przez skanery BT w Shelly. Do MQTT trafiają jedynie surowe pakiety w zalewie `ble.scan_result`. Żeby Node-RED miał gotowe temperatury, trzeba je **dodać jako urządzenia BTHome** do urządzeń Shelly Gen3, które je słyszą (§3.4, plan 1.3). Plan B: skrypt BLE na urządzeniu Shelly Gen2 w pobliżu, który dekoduje tylko te adresy MAC i publikuje gotowe wartości.
 - **Zalew `ble.scan_result`:** patrz plan 2.11.
+
+### 3.4. Dodawanie czujników BTHome (plan 1.3)
+
+Czujnik BTHome można dodać tylko do urządzenia Shelly **Gen3 albo Pro**. Starsze Plus (Gen2) nie mają komponentu BTHome. Wartości dodanego czujnika urządzenie publikuje na `shelly/<prefiks>/status/bthomesensor:<id>`, więc dla Node-RED nie ma znaczenia, które urządzenie go „trzyma”. Liczy się tylko zasięg.
+
+Urządzenia, które mogą przyjąć czujnik: bramki BLU .81 (antresola) i .225 (przy rekuperatorze), Dimmer Gen3 .61 (sypialnia) i .77 (salon), 1 Mini Gen3 .66 (kuchnia) i .239 (przedpokój), Plug S Gen3 .84, .103, .165, .173, Pro EM .74 i .78 (w rozdzielni, słaby kandydat).
+
+Siła sygnału (mediana z 5 min zrzutu, z urządzeń, które skanują dla HA; .61, .225 i gniazdka nie skanują, więc dla nich brak pomiaru):
+
+| Czujnik | Najlepszy odbiór na urządzeniu Gen3 | Najlepszy odbiór w ogóle | Propozycja |
+|---|---|---|---|
+| sypialnia `ATC_44229E` | .77 salon-szyna −68 dBm | to samo | **.61** (dimmer w tym samym pokoju), w razie problemów .77 |
+| bawialnia `ATC_bawialnia` | .81 bramka antresola −73 dBm | to samo | **.81** |
+| sypialnia mała `ATC_sypialniamala` | .77 −82 dBm | .37 (Plus 1, Gen2) −73 dBm | do testu: najpierw .61, potem .77. −82 dBm wystarczy, jeśli dochodzi choć część pakietów |
+| salon `ATC_salon` (diagnostyka) | .77 −82 dBm | .56 (Gen2) −79 dBm | .77 |
+| łazienka dół `ATC_AC8D2C` (podgląd) | .77 −78 dBm | to samo | .77 albo .225 |
+
+**W panelu WWW urządzenia** (np. `http://192.168.1.61`):
+1. Components → przy „Bluetooth (BTHome) devices” kliknąć **„+”**. Urządzenie przez około 30 s szuka urządzeń BTHome.
+2. Na liście czujnik pojawi się pod nazwą BLE (np. `ATC_44229E`), z siłą sygnału. Wybrać go i nazwać według konwencji, np. `czujnik-sypialnia`.
+3. Potem „Configure”: zaznaczyć temperaturę (i ewentualnie wilgotność).
+4. Sprawdzenie: po kilku minutach w Components jest aktualna temperatura, a w MQTT pojawia się `shelly/<prefiks>/status/bthomesensor:<id>`.
+
+Jeśli czujnik nie pojawi się na liście, to albo urządzenie go nie słyszy (spróbować innego z tabeli), albo nie przyjmuje czujnika BTHome innej firmy. Dokumentacja Shelly pokazuje tylko urządzenia Shelly, ale zgłasza też dane nieszyfrowane, więc powinno działać. Termometry nadają w BTHome v2 bez szyfrowania (sprawdzone na zrzucie).
+
+**To samo przez RPC** (gdyby panel nie pozwalał), na `http://<ip>/rpc`:
+1. `BTHome.StartDeviceDiscovery` `{"duration":30}`: zdarzenia `device_discovered` z `addr`, `local_name`, `rssi`.
+2. `BTHome.AddDevice` `{"config":{"addr":"a4:c1:38:44:22:9e","name":"czujnik-sypialnia"}}` → `{"added":"bthomedevice:2xx"}`.
+3. `BTHomeDevice.GetKnownObjects` `{"id":2xx}`: jakie obiekty urządzenie widzi w pakietach.
+4. `BTHome.AddSensor` `{"config":{"addr":"a4:c1:38:44:22:9e","obj_id":2,"idx":0,"name":"temperatura"}}`. W pvvx: `obj_id` 2 = temperatura, 3 = wilgotność, 1 = bateria. Dokumentacja raz pisze `idx`, raz `obj_idx`; sprawdzić na urządzeniu.
