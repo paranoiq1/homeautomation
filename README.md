@@ -11,8 +11,8 @@ Dokumentacja, plan i konfiguracje automatyki domu: Zigbee2MQTT, Node-RED, Home A
 | [`docs/wiedza.md`](docs/wiedza.md) | Baza wiedzy: architektura, Zigbee, Node-RED, Buderus/EMS-ESP, HA |
 | [`docs/ustalenia-2026-12-09.md`](docs/ustalenia-2026-12-09.md) | Co wynika z eksportów (EMS-ESP, Z2M, Node-RED) |
 | [`docs/zigbee-urzadzenia.md`](docs/zigbee-urzadzenia.md) | Inwentaryzacja urządzeń Zigbee i rozbieżności |
-| [`docs/siec-i-bluetooth.md`](docs/siec-i-bluetooth.md) | Adresy IP, Shelly (z MQTT i bez), głowice i czujniki Bluetooth |
-| [`docs/ustalenia-2026-12-10.md`](docs/ustalenia-2026-12-10.md) | Audyt wszystkich flowów Node-RED, MQTT, automatyzacje w HA, decyzje D1–D3 |
+| [`docs/siec-i-bluetooth.md`](docs/siec-i-bluetooth.md) | Adresy IP, Shelly (stan i lista poprawek), głowice i czujniki Bluetooth, droga danych BT do MQTT |
+| [`docs/ustalenia-2026-12-10.md`](docs/ustalenia-2026-12-10.md) | Audyt wszystkich flowów Node-RED, MQTT, automatyzacje w HA, eksport Shelly, decyzje D1–D4 |
 
 ## Struktura
 

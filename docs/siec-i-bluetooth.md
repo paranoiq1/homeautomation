@@ -1,6 +1,6 @@
 # Sieć, Shelly i Bluetooth: inwentaryzacja
 
-Stan na 10.12.2026, około 00:10. Źródła: eksport DHCP z UniFi, zrzut MQTT (retained + 300 s ruchu), lista encji HA. Surowe pliki: `exports/2026-12-10/`.
+Stan na 10.12.2026. Źródła: eksport DHCP z UniFi, zrzut MQTT (retained + 300 s ruchu), lista encji HA, eksport konfiguracji Shelly (28 urządzeń) i Twoje poprawki z 10.12. Surowe pliki: `exports/2026-12-10/`.
 
 ## 1. Infrastruktura (adresy stałe, chyba że zaznaczono)
 
@@ -15,7 +15,7 @@ Stan na 10.12.2026, około 00:10. Źródła: eksport DHCP z UniFi, zrzut MQTT (r
 | 192.168.1.22 | Synology DS220 | dynamiczna; model (+/j) nadal do potwierdzenia |
 | 192.168.1.30 / .31 | Sonos (IKEA Symfonisk): salon, sypialnia | kandydaci na głośnik dzwonka |
 | 192.168.1.7 | Smart Unifon (ESP8266) | domofon |
-| 192.168.1.26–.29 | AirGradient ×4 (ONE, Open Air) | temperatura, wilgotność, CO₂, PM. W HA: I-9PSL (ONE), O-1PP (Open Air, zewnętrzny) |
+| 192.168.1.26–.29 | AirGradient ×4 (ONE, Open Air) | **głównie CO₂ i pyły (PM)**: gabinet, sypialnia, salon, balkon (Open Air, na zewnątrz). W HA: I-9PSL (ONE), O-1PP (Open Air) |
 | 192.168.1.72, .80 | ZAMEL MEW-01 ×2 | liczniki energii |
 | 192.168.1.11–.13 | Kamery Reolink: balkon, salon, schody | |
 | 192.168.1.144, .182 | WLED ×2 | dynamiczne |
@@ -23,38 +23,34 @@ Stan na 10.12.2026, około 00:10. Źródła: eksport DHCP z UniFi, zrzut MQTT (r
 | 192.168.1.6, .76, .83 | UniFi U6+ (Reku p13), U6+ (schowek), U6 IW | |
 | 192.168.1.134 | UniFi USW Ultra | |
 
-## 2. Shelly (33 adresy w DHCP)
+## 2. Shelly (28 urządzeń)
 
-Pełna lista dla skryptu: `tools/shelly-ip.txt`. Stan MQTT ustalony z ruchu i z tematów `shelly/<prefiks>/online`.
+Pełna lista dla skryptu: `tools/shelly-ip.txt`. Stan z eksportu konfiguracji (`exports/2026-12-10/shelly/`) i Twoich poprawek z 10.12.
 
-### 2.1. Publikują po MQTT (25)
+### 2.1. Stan po poprawkach z 10.12
 
-Bramki BLU: `sterownik-antresola-bluetooth` (.81), `sterownik-rekuperator-bluetooth` (.225, dynamiczna).
-Żaluzje (8): `zaluzje-sypialniamala` (.51), `-sypialnia-lewa` (.52), `-sypialnia-srodkowa` (.53), `-sypialnia-prawa` (.54), `-salon-lewa` (.55), `-salon-prawa` (.56), `-bawialnia-lewa` (.57), `-bawialnia-prawa` (.58).
-Oświetlenie: `oswietlenie-sypialniamala-awaryjne` (.37), `oswietlenie-kuchnia-led` (.59), `oswietlenie-kuchnia` (.67), `oswietlenie-antresola` (.73), `oswietlenie-sypialniamala-lampa` (**.75**, patrz 2.3), `oswietlenie-salon-szyna` (.77), oraz bez dopasowanego IP: `oswietlenie-salon-stol` (prawdopodobnie .70), `akcje-salon-stol` (prawdopodobnie .71, i4), `oswietlenie-przedpokoj-lampa` (prawdopodobnie .239), `oswietlenie-kuchnia-wiszace` (jeden z 1 Mini Gen3: .66, .68 albo .69).
-Gniazdka: `gniazdko-antresola-rekuperator` (.103), `gniazdko-kotlownia-suszarka` (.165), `gniazdko-kotlownia-pralka` (.173).
-Liczniki: `licznik-rozdzielnia-prad_1` (.74), `licznik-rozdzielnia-prad_2` (.78).
+- **Wszystkie 28 urządzeń publikują po MQTT** (broker 192.168.1.40:1883, polecenia przez MQTT włączone, `enable_control: true`) i mają **stałe adresy**.
+- Usunięte albo już nieistniejące: .63 (Dimmer 2, Gen1), .69, .79, .82. Adres .170 nie odpowiedział na eksport (to nie Shelly albo urządzenie jest wyłączone).
+- MQTT włączone 10.12: .61 (`oswietlenie-sypialnia-lampa`), .68 (`oswietlenie-schowek-lampy`), .84 (`gniazdko-rack-gora`). .66 to `oswietlenie-kuchnia-wiszace` (miało MQTT).
+- .75 to `oswietlenie-sypialniamala-lampa`; nazwa w DHCP poprawiona. Kolizja nazw z .82 zniknęła razem z .82.
 
-### 2.2. Nie publikują po MQTT (do włączenia)
+### 2.2. Do poprawienia w urządzeniach
 
-| IP | Model | Nazwa w DHCP | Uwagi |
-|---|---|---|---|
-| 192.168.1.61 | Dimmer Gen3 | oświetlenie-sypialnia-lampa | dynamiczna; nazwa jak .79 |
-| 192.168.1.63 | Dimmer 2 (**Gen1**) | Shelly dimmer - Salon | w Gen1 włączenie MQTT wyłącza Shelly Cloud; inne tematy (`shellies/...`) |
-| 192.168.1.79 | Plus 1 | oswietlenie-sypialnia-lampa | nazwa jak .61 |
-| 192.168.1.82 | Plus 1 | oswietlenie-sypialniamala-lampa | **kolizja nazw z .75**, patrz 2.3 |
-| 192.168.1.84 | Plug S Gen3 | (bez nazwy) | dynamiczna |
-| 2 z 3: .66 / .68 / .69 | 1 Mini Gen3 | (bez nazwy) / schowek-lampy / kuchnia-lampki | jeden z nich to `oswietlenie-kuchnia-wiszace` (ma MQTT). Sprawdź w Settings → MQTT, który. |
-| 192.168.1.170 | ? | brak nazwy hosta | MAC z puli Shelly; może to Shelly |
+| # | IP | Urządzenie | Problem | Co zrobić |
+|---|---|---|---|---|
+| S1 | .84 | `gniazdko-rack-gora` (DS220, HA, RPi4) | **Po zaniku prądu startuje WYŁĄCZONE** (`initial_state: off`). Po każdym zaniku prądu NAS, HA i Pi zostają bez zasilania, dopóki ktoś ręcznie nie włączy gniazdka. | **Natychmiast:** Settings → Power on default → **ON**. Do rozważenia: zablokować wyłączanie z HA i Node-RED, UPS dla szafy (plan 0.5–0.6). |
+| S2 | .173 | `gniazdko-kotlownia-pralka` | Brak nazwy urządzenia, stary firmware 1.2.3-matter22, po zaniku prądu OFF | nadać nazwę, zaktualizować firmware; stan po zaniku prądu zostawić OFF albo dać „przywróć ostatni” |
+| S3 | .68, .75 | schowek-lampy, sypialniamala-lampa | Stary firmware (1.1.99, 1.3.3); .75 ma też stary `client_id` | zaktualizować; sprawdzić, czy Client ID = prefiks |
+| S4 | .61, .75, .84 | | Wyłączone „Generic status update over MQTT” (`status_ntf`), więc brak tematów `status/<komponent>` | włączyć |
+| S5 | .37, .56, .73, .77, .81 | skanery BT dla HA | **Zalew wiadomości** `ble.scan_result`: około 13 wiadomości/s, 62% ruchu MQTT | plan 2.11 |
+| S6 | .81 | bramka antresola | Firmware 1.7.4-beta1 (obie bramki), wyłączone skrypty „Blu” i „blegw” | skrypty usunąć, jeśli nieużywane; firmware: przejść na stabilny, gdy wyjdzie |
+| S7 | .71 | i4 `akcje-salon-stol` | Skrypt „Żaluzje bawialnia” steruje .57 i .58 **po HTTP, na sztywno wpisanymi adresami IP** | dlatego te dwa adresy muszą zostać stałe (są); docelowo ta logika w Node-RED albo zostaje jako fallback |
 
-### 2.3. Niespójności nazw
+### 2.3. Niespójności nazw (kosmetyka, bez wpływu na działanie)
 
-- **.75** (Plus 2PM, w DHCP „oswietlenie-salon-ledy”) publikuje jako `oswietlenie-sypialniamala-lampa`, a **.82** (Plus 1, w DHCP „oswietlenie-sypialniamala-lampa”) nie publikuje wcale. Z tego prefiksu korzysta flow `SM - wlacznik lampa` (pilot remote1). Przed włączeniem MQTT na .82 trzeba ustalić, które urządzenie fizycznie steruje lampą w sypialni małej. Inaczej dwa urządzenia będą publikować pod tym samym prefiksem.
-- .59: w DHCP „kuchnia-pusty”, w MQTT `oswietlenie-kuchnia-led`, w HA `oswietlenie_kuchnia_puste`.
-- .61 i .79: ta sama nazwa „oswietlenie-sypialnia-lampa” (dimmer i Plus 1).
-- 8 urządzeń Shelly ma dzierżawę dynamiczną (.37, .61, .66, .84, .103, .165, .173 i **bramka BLU .225**). Dla MQTT to bez znaczenia, ale bramki BLU i EMS-ESP powinny mieć stałe adresy.
+Nazwa urządzenia inna niż prefiks MQTT: .59 (`oswietlenie-kuchnia-puste` / `oswietlenie-kuchnia-led`), .67 (`oswietlenie-kuchnia-szyna` / `oswietlenie-kuchnia`), .239 (`oswietlenie-przedpokoj-lampy` / `...-lampa`), .37 (nazwa z dopiskiem `_wyl`). Przy porządkowaniu (etap 2) ujednolicić według konwencji `<kategoria>-<pomieszczenie>-<urządzenie>`. Zmiana prefiksu wymaga poprawki flowów, które go używają.
 
-### 2.4. Ustawienia MQTT do włączenia (Gen2+)
+### 2.4. Ustawienia MQTT (wzorzec dla nowych urządzeń Gen2+)
 
 Settings → MQTT:
 - serwer `192.168.1.40:1883`, użytkownik `mqtt_user`;
@@ -62,41 +58,47 @@ Settings → MQTT:
 - prefiks według konwencji `<kategoria>-<pomieszczenie>-<urządzenie>`;
 - włączone: „RPC status notifications over MQTT” (zdarzenia przycisków w `events/rpc`) i „Generic status update over MQTT” (`status/<komponent>`).
 
+### 2.5. Po co stałe adresy, skoro wszystko idzie po MQTT
+
+Node-RED rozmawia z Shelly **wyłącznie po MQTT**: stan z `shelly/<prefiks>/status/...` i `events/rpc`, polecenia przez RPC po MQTT (`shelly/<prefiks>/rpc`, odpowiedź na własny temat Node-RED). Adres IP nie jest do tego potrzebny. Stały adres przydaje się w innych miejscach:
+- skrypty na urządzeniach, które wołają inne urządzenia po HTTP (S7: .71 → .57 i .58);
+- skrypt eksportu `tools/zbierz-shelly.sh` i diagnostyka (strona WWW urządzenia);
+- reguły zapory i VLAN (gdy IoT dostanie osobną sieć);
+- fallbacki, które nie mogą zależeć od brokera na Pi (np. watchdog D4 rozmawiający z EMS-ESP po HTTP).
+
 ## 3. Bluetooth
 
-Odczyt z reklam BTHome (pakiety rozgłoszeniowe czujników) w wynikach skanowania Shelly. Przypisanie do encji HA po zgodnych wartościach temperatury.
+Źródła: konfiguracja bramek BLU z eksportu Shelly, tematy `status/...` bramek w MQTT oraz dekodowanie reklam BTHome (pakietów rozgłoszeniowych czujników) w wynikach skanowania.
 
 ### 3.1. Głowice Shelly BLU TRV (4)
 
-| MAC | Nazwa BLE | Grzejnik | Bramka | Komponent | Bateria | Zawór (HA) |
+| Grzejnik | Bramka | Komponent | MAC | Nazwa w bramce | Zewnętrzny czujnik temperatury | Bateria |
 |---|---|---|---|---|---|---|
-| 28:68:47:fc:d4:00 | SBTR-EUD400 | antresola (biuro) lewy | antresola (.81) | blutrv:201 | 100% | 0% |
-| f8:44:77:25:5f:89 | SBTR-EU5F89 | antresola (biuro) prawy | antresola (.81) | blutrv:200 | **25%** | 0% |
-| f8:44:77:20:8d:29 | SBTR-EU8D29 | łazienka góra | antresola (.81) | blutrv:202 | 77% | 6% |
-| f8:44:77:2d:02:fa | SBTR-EU02FA | łazienka dół | rekuperator (.225) | blutrv:200 | 63% | 68% |
+| biuro (antresola) prawy | antresola (.81) | blutrv:200 | f8:44:77:25:5f:89 | grzejnik_prawy | bthomesensor:210 | **25%** |
+| biuro (antresola) lewy | antresola (.81) | blutrv:201 | 28:68:47:fc:d4:00 | grzejnik_lewy | **brak**: reguluje według własnego czujnika przy grzejniku (zadana 15,5, odczyt 24,2) | 100% |
+| łazienka góra | antresola (.81) | blutrv:202 | f8:44:77:20:8d:29 | (bez nazwy) | bthomesensor:216 | 76% |
+| łazienka dół | rekuperator (.225) | blutrv:200 | f8:44:77:2d:02:fa | Shelly TRV łazienka dół | bthomesensor:206 (Shelly BLU H&T f8:44:77:2c:cc:3f, `bthomedevice:201`) | 62% |
 
-Przypisanie MAC do grzejnika wynika z poziomów baterii. Potwierdzi je eksport z bramek.
+Propozycja: głowicy „biuro lewy” przypisać ten sam zewnętrzny czujnik co „biuro prawy” (Shelly BLU H&T w biurze). Wtedy obie głowice w jednym pokoju regulują według jednej temperatury i nie walczą ze sobą. Pełne przypisanie czujników do pokoi da paginowany eksport bramek (patrz plan, E4).
 
 ### 3.2. Czujniki temperatury (BTHome)
 
-| MAC | Nazwa BLE | Pomieszczenie (encja HA) | Bateria | Najlepszy odbiór |
-|---|---|---|---|---|
-| a4:c1:38:44:22:9e | ATC_44229E | sypialnia (`czujnik-sypialnia`) | 95% | salon-szyna −66 dBm |
-| a4:c1:38:74:20:0f | ATC_sypialniamala | sypialnia mała (`czujnik-sypialniamala`) | 66% | antresola −76 dBm |
-| a4:c1:38:a7:39:9b | ATC_bawialnia | bawialnia (`czujnik-bawialnia`) | **32%** | salon-szyna −73 dBm |
-| a4:c1:38:ca:c9:0f | ATC_salon | salon (`czujnik_salon`) | 100% | salon-szyna −79 dBm |
-| a4:c1:38:ac:8d:2c | ATC_AC8D2C | łazienka dół (`czujnik-lazienkadol`) | 97% | antresola −77 dBm |
-| 7c:c6:b6:96:ee:04 | SBHT-003C (Shelly BLU H&T) | biuro (`biuro_sensor_ht`) | 96% | bramka antresola −61 dBm |
-| f8:44:77:1d:c5:cf | SBHT-203C (Shelly BLU H&T) | ? | 76% | antresola −51 dBm |
-| f8:44:77:2c:cc:3f | SBHT-203C (Shelly BLU H&T) | ? | 92% | antresola −69 dBm |
+| MAC | Nazwa BLE | Pomieszczenie (encja HA) | Bateria | Najlepszy odbiór | Rola |
+|---|---|---|---|---|---|
+| a4:c1:38:44:22:9e | ATC_44229E | sypialnia (`czujnik-sypialnia`) | 95% | salon-szyna −66 dBm | **średnia HC2** |
+| a4:c1:38:74:20:0f | ATC_sypialniamala | sypialnia mała (`czujnik-sypialniamala`) | 66% | antresola −76 dBm | **średnia HC2** |
+| a4:c1:38:a7:39:9b | ATC_bawialnia | bawialnia (`czujnik-bawialnia`) | **32%** | salon-szyna −73 dBm | **średnia HC2** |
+| a4:c1:38:ca:c9:0f | ATC_salon | salon (`czujnik_salon`) | 100% | salon-szyna −79 dBm | diagnostyka: porównanie z RC310 na ścianie kotłowni |
+| a4:c1:38:ac:8d:2c | ATC_AC8D2C | łazienka dół (`czujnik-lazienkadol`) | 97% | antresola −77 dBm | podgląd; porównanie z czujnikiem głowicy |
+| 7c:c6:b6:96:ee:04 | SBHT-003C (Shelly BLU H&T) | biuro (`biuro_sensor_ht`) | 96% | bramka antresola −61 dBm | czujnik głowic w biurze |
+| f8:44:77:1d:c5:cf | SBHT-203C (Shelly BLU H&T) | ? (prawdopodobnie łazienka góra) | 76% | antresola −51 dBm | czujnik głowicy |
+| f8:44:77:2c:cc:3f | SBHT-203C (Shelly BLU H&T) | łazienka dół | 92% | antresola −69 dBm | czujnik głowicy łazienka dół (bramka .225) |
 
 Czujniki ATC to termometry Xiaomi z firmware pvvx, nadające w BTHome. Pola `opening` i `power` w ich pakietach to nieużywane wejście firmware, a nie czujnik okna.
 
-### 3.3. Jak dane BT trafiają do HA dziś, a jak powinny do Node-RED
+### 3.3. Jak dane BT trafiają do MQTT
 
-- **Dziś:** HA używa 5 urządzeń Shelly jako skanerów Bluetooth (skrypt emituje `ble.scan_result`). Te zdarzenia przy okazji lecą do MQTT: **około 11 wiadomości na sekundę**, ponad połowa całego ruchu. HA dekoduje czujniki u siebie, więc w MQTT nie ma gotowych temperatur, tylko surowe pakiety.
-- **Głowice:** bramki publikują w MQTT tylko `last_updated_ts`, `packet_id`, `rssi`. Położenie zaworu i temperatury HA pobiera przez natywną integrację Shelly (RPC).
-- **Propozycja:**
-  1. czujniki pokojowe dla HC2 sparować z bramką BLU jako urządzenia BTHome; bramka sama opublikuje dekodowane wartości (`bthomesensor:<id>`) w MQTT;
-  2. położenie zaworów i stan głowic Node-RED odczytuje przez **RPC po MQTT** (`BluTrv.GetRemoteStatus` na temat `<prefiks bramki>/rpc`), co 1–2 min;
-  3. po przeniesieniu czujników na bramki ograniczyć liczbę skanerów BT w HA albo wyłączyć je, co usunie zalew wiadomości.
+- **Głowice: są w MQTT.** Bramka publikuje pełny stan każdej głowicy na `shelly/<bramka>/status/blutrv:<id>`, przy każdym nowym odczycie, w praktyce co 40–60 s. Przykład (łazienka dół): `{"id":200,"target_C":20.9,"current_C":20.9,"pos":100,"connected":true,"rssi":-50,"battery":63,"last_updated_ts":...,"fw_ver":"v1.2.10"}`. `pos` to położenie zaworu w %. Node-RED po prostu subskrybuje te tematy; odpytywanie przez RPC nie jest potrzebne.
+- **Czujniki sparowane z bramką** (H&T przy głowicach): wartości na `shelly/<bramka>/status/bthomesensor:<id>` (publikowane przy zmianie), bateria i RSSI na `status/bthomedevice:<id>`.
+- **Czujniki ATC (sypialnia, sypialnia mała, bawialnia, salon, łazienka dół):** dziś widzi je tylko HA, przez skanery BT w Shelly. Do MQTT trafiają jedynie surowe pakiety w zalewie `ble.scan_result`. Żeby Node-RED miał gotowe temperatury, trzeba je **sparować z bramką BLU jako urządzenia BTHome** (plan 1.3). Do sprawdzenia: zasięg bramek (.81 antresola, .225 rekuperator) w tych pokojach i to, czy bramka przyjmuje czujnik BTHome innej firmy niż Shelly. Plan B: skrypt BLE na jednym urządzeniu Shelly Gen2+ w pobliżu, który dekoduje tylko te 5 adresów MAC i publikuje gotowe wartości.
+- **Zalew `ble.scan_result`:** patrz plan 2.11.

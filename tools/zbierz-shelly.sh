@@ -22,11 +22,32 @@ fi
 AUTH=()
 [ -n "${SHELLY_PASS:-}" ] && AUTH=(--digest -u "admin:${SHELLY_PASS}")
 OUT="exports/$(date +%F)/shelly"
-RPC=(Shelly.GetDeviceInfo Shelly.GetConfig Shelly.GetStatus Shelly.GetComponents Schedule.List Webhook.List Script.List KVS.GetMany)
+RPC=(Shelly.GetDeviceInfo Shelly.GetConfig Shelly.GetStatus Schedule.List Webhook.List Script.List KVS.GetMany)
 
 get() { curl -fsS --max-time 8 "${AUTH[@]}" "$1" -o "$2"; }
 # POST JSON-RPC; bez -f, żeby zapisać też odpowiedź z błędem (np. nieznana metoda)
 post() { curl -sS --max-time 20 "${AUTH[@]}" -H 'Content-Type: application/json' -d "$2" "$1" -o "$3"; }
+
+# Shelly.GetComponents zwraca komponenty stronami (np. 8 z 37), więc pobieramy wszystkie strony i łączymy.
+# Tylko tu są komponenty dynamiczne bramek BLU (blutrv, bthomedevice, bthomesensor). Shelly.GetStatus ich nie zawiera.
+get_components() {
+  local ip=$1 out=$2 off=0 total=1 n tmp
+  tmp=$(mktemp -d)
+  while [ "$off" -lt "$total" ]; do
+    get "http://$ip/rpc/Shelly.GetComponents?offset=$off" "$tmp/$off.json" || break
+    total=$(jq -r '.total // 0' "$tmp/$off.json")
+    n=$(jq -r '.components | length' "$tmp/$off.json")
+    [ "$n" -gt 0 ] || break
+    off=$((off + n))
+  done
+  if ls "$tmp"/*.json >/dev/null 2>&1; then
+    jq -s '{total: (.[0].total), cfg_rev: (.[0].cfg_rev), components: (map(.components) | add)}' $(ls "$tmp"/*.json | sort -V) > "$out"
+    echo "   komponenty: $(jq '.components | length' "$out") z $(jq '.total' "$out")"
+  else
+    echo "   - Shelly.GetComponents: brak"
+  fi
+  rm -rf "$tmp"
+}
 
 for ip in "${IPS[@]}"; do
   d="$OUT/$ip"; mkdir -p "$d"
@@ -36,14 +57,17 @@ for ip in "${IPS[@]}"; do
     for m in "${RPC[@]:1}"; do
       get "http://$ip/rpc/$m" "$d/$m.json" || { echo "   - $m: brak"; rm -f "$d/$m.json"; }
     done
+    get_components "$ip" "$d/Shelly.GetComponents.json"
     # Bramki BLU: pełny stan, konfiguracja i harmonogram każdej głowicy (zapytanie idzie przez Bluetooth, bywa wolne)
-    if [ -s "$d/Shelly.GetStatus.json" ]; then
-      for id in $(jq -r 'keys[] | select(startswith("blutrv:")) | ltrimstr("blutrv:")' "$d/Shelly.GetStatus.json" 2>/dev/null); do
+    if [ -s "$d/Shelly.GetComponents.json" ]; then
+      for id in $(jq -r '.components[].key | select(startswith("blutrv:")) | ltrimstr("blutrv:")' "$d/Shelly.GetComponents.json" 2>/dev/null); do
         echo "   głowica blutrv:$id"
         get "http://$ip/rpc/BluTrv.GetRemoteStatus?id=$id" "$d/BluTrv.GetRemoteStatus-$id.json" || echo "   - GetRemoteStatus $id: brak"
         get "http://$ip/rpc/BluTrv.GetRemoteConfig?id=$id" "$d/BluTrv.GetRemoteConfig-$id.json" || echo "   - GetRemoteConfig $id: brak"
         post "http://$ip/rpc" "{\"id\":1,\"method\":\"BluTrv.Call\",\"params\":{\"id\":$id,\"method\":\"TRV.ListScheduleRules\",\"params\":{\"id\":0}}}" \
           "$d/TRV.ListScheduleRules-$id.json" || echo "   - ListScheduleRules $id: brak"
+        post "http://$ip/rpc" "{\"id\":1,\"method\":\"BluTrv.Call\",\"params\":{\"id\":$id,\"method\":\"Schedule.List\",\"params\":{}}}" \
+          "$d/TRV.Schedule.List-$id.json" || echo "   - Schedule.List (głowica) $id: brak"
       done
     fi
     if [ -s "$d/Script.List.json" ]; then

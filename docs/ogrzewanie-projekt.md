@@ -1,6 +1,6 @@
 # Ogrzewanie: projekt automatyzacji
 
-Status: **projekt**. Nic jeszcze nie jest wdrożone. Decyzje D1–D3 podjęte 10.12 (oznaczone niżej), D4 czeka na odpowiedź.
+Status: **projekt**. Nic jeszcze nie jest wdrożone. Decyzje D1–D4 podjęte 10.12 (oznaczone niżej). Pokoje do średniej HC2 potwierdzone.
 
 ## 0. Wymagania (z Twoich odpowiedzi)
 
@@ -17,24 +17,34 @@ Status: **projekt**. Nic jeszcze nie jest wdrożone. Decyzje D1–D3 podjęte 10
 
 **Głowice HC1 (4 szt.):**
 
-| Grzejnik | Bramka BLU | Komponent | Bateria |
-|---|---|---|---|
-| łazienka dół | `sterownik-rekuperator-bluetooth` (.225) | blutrv:200 | 63% |
-| łazienka góra | `sterownik-antresola-bluetooth` (.81) | blutrv:202 | 77% |
-| biuro (antresola) lewy | `sterownik-antresola-bluetooth` (.81) | blutrv:201 | 100% |
-| biuro (antresola) prawy | `sterownik-antresola-bluetooth` (.81) | blutrv:200 | **25%** |
+| Grzejnik | Bramka BLU | Komponent | Zewnętrzny czujnik | Bateria |
+|---|---|---|---|---|
+| łazienka dół | `sterownik-rekuperator-bluetooth` (.225) | blutrv:200 | Shelly BLU H&T (bthomesensor:206) | 62% |
+| łazienka góra | `sterownik-antresola-bluetooth` (.81) | blutrv:202 | bthomesensor:216 | 76% |
+| biuro (antresola) lewy | `sterownik-antresola-bluetooth` (.81) | blutrv:201 | **brak** (reguluje według czujnika przy grzejniku) | 100% |
+| biuro (antresola) prawy | `sterownik-antresola-bluetooth` (.81) | blutrv:200 | bthomesensor:210 | **25%** |
 
-Położenie zaworu: bramki **nie wysyłają go w MQTT** (zdarzenia `blutrv` mają tylko znacznik czasu, numer pakietu i RSSI). HA pobiera je przez natywną integrację Shelly. Node-RED będzie je czytał przez **RPC po MQTT**: `BluTrv.GetRemoteStatus` wysłane na `shelly/<bramka>/rpc`, odpowiedź na własny temat Node-RED, co 1–2 min.
+**Stan głowic jest w MQTT** (korekta 10.12, wcześniej błędnie napisałem, że go nie ma). Bramka publikuje go na `shelly/<bramka>/status/blutrv:<id>` przy każdym odczycie, w praktyce co 40–60 s:
 
-**Czujniki pokojowe (Bluetooth, BTHome):** sypialnia, sypialnia mała, bawialnia, salon, łazienka dół (termometry Xiaomi z pvvx) oraz biuro i dwa dodatkowe (Shelly BLU H&T). Dziś widzi je tylko HA (dekoduje u siebie). Żeby trafiły do Node-RED, trzeba je **sparować z bramką BLU jako urządzenia BTHome**; bramka opublikuje wartości (`bthomesensor`) w MQTT. **Propozycja pokoi dla średniej HC2: sypialnia, sypialnia mała, bawialnia** (zewnętrzne, z oknami). Do potwierdzenia. Czujnik w bawialni ma 32% baterii.
+```json
+{"id":200,"target_C":20.9,"current_C":20.9,"pos":100,"connected":true,"rssi":-50,"battery":63,
+ "packet_id":196,"last_updated_ts":1796860510,"paired":true,"rpc":true,"fw_ver":"v1.2.10"}
+```
 
-Alternatywa bez baterii: 4 urządzenia AirGradient w sieci (Wi-Fi, zasilane z sieci, obsługują MQTT). Gdzie stoją?
+Node-RED tylko subskrybuje te 4 tematy. RPC po MQTT jest potrzebne wyłącznie do zapisu (harmonogramy, `TRV.SetTarget`).
+
+**Czujniki pokojowe (Bluetooth, BTHome):** sypialnia, sypialnia mała, bawialnia, salon, łazienka dół (termometry Xiaomi z pvvx) oraz trzy Shelly BLU H&T przy głowicach (biuro, łazienki). Termometry Xiaomi widzi dziś tylko HA (dekoduje je u siebie ze skanerów BT). Żeby trafiły do Node-RED, trzeba je **sparować z bramką BLU jako urządzenia BTHome**; bramka opublikuje gotowe wartości na `status/bthomesensor:<id>`. Plan B, gdyby bramka ich nie przyjęła albo nie miała zasięgu: skrypt BLE na najbliższym urządzeniu Shelly, który publikuje tylko te czujniki.
+
+- **Średnia HC2 (potwierdzone 10.12): sypialnia, sypialnia mała, bawialnia.** Czujnik w bawialni ma 32% baterii.
+- **Salon** (osobny termometr, nie RC310): diagnostyka. Porównanie z RC310 na ścianie kotłowni i z mocą suszarki pokaże, ile ściana zawyża odczyt. Ewentualnie później czwarty składnik średniej z małą wagą.
+- **Łazienka dół** (termometr Xiaomi obok Shelly H&T): podgląd i kontrola czujnika głowicy.
+- **AirGradient** (gabinet, sypialnia, salon, balkon): służą do CO₂ i pyłów (plan 2.15). Do ogrzewania tylko temperatura zewnętrzna z balkonu jako porównanie z czujnikiem kotła; temperatury wewnętrzne AirGradientów nie wchodzą do średniej (urządzenie samo się grzeje).
 
 ## 1. Schemat
 
 ```
- Shelly BLU TRV ×3 ──BLE──> bramka BLU (Shelly) ──MQTT──┐
- czujniki 3 pokoi ─────────────────────────────MQTT─────┤
+ Shelly BLU TRV ×4 ──BLE──> bramki BLU (Shelly) ─MQTT────┐
+ czujniki 3 pokoi ──BLE──> bramka BLU ──────────MQTT────┤
                                                         v
  HA (UI: encje z MQTT discovery) <──MQTT──> Node-RED (Pi4) ──MQTT──> EMS-ESP ──EMS──> RC310 / MM100 / kocioł
                                                │
@@ -47,7 +57,7 @@ Przestrzeń tematów dla własnej automatyki: **`dom/...`**, na przykład `dom/o
 
 ### Logika
 
-Dane z każdej głowicy, z bramki BLU: położenie zaworu `pos` (%), `target_C`, `current_C`, czas ostatniego odczytu. Nazwy pól trzeba potwierdzić na zrzucie MQTT z Twojej bramki.
+Dane z każdej głowicy, z tematu `shelly/<bramka>/status/blutrv:<id>`: położenie zaworu `pos` (%), `target_C`, `current_C`, `connected`, `battery`, czas ostatniego odczytu `last_updated_ts` (pola potwierdzone 10.12).
 
 ```
 zapotrzebowanie_i = pos_i >= PROG_ON (15%) przez >= 3 min
@@ -89,7 +99,7 @@ Shelly (odczyt harmonogramu) → Node-RED → encje w HA (podgląd)
 
 - Źródłem prawdy jest **harmonogram w Shelly**. Node-RED odczytuje go przy starcie, co godzinę i po każdej zmianie, więc zmiana zrobiona w aplikacji Shelly też będzie widoczna w HA.
 - Przy awarii Node-RED albo HA głowice dalej działają według harmonogramu. To jest fallback na poziomie urządzenia.
-- Gdzie dokładnie Shelly trzyma harmonogram głowicy: w samej głowicy (reguły harmonogramu TRV) czy w bramce (zadania `Schedule.*`)? Od tego zależy, jakie wywołania RPC użyje Node-RED. Pokaże to eksport `tools/zbierz-shelly.sh`, który dla każdej głowicy pobiera konfigurację, stan i reguły harmonogramu.
+- Gdzie dokładnie Shelly trzyma harmonogram głowicy? **W bramkach nie** (`Schedule.List` na obu bramkach jest pusty), więc najpewniej w samej głowicy. Od tego zależy, jakie wywołania RPC użyje Node-RED. Pierwszy eksport tego nie pokazał (stronicowanie listy komponentów), poprawiony skrypt pobiera reguły harmonogramu każdej głowicy: `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.225`.
 - Edytor w HA: na start encje z MQTT discovery (np. godziny i temperatury jako `text`/`number` dla każdej głowicy i typu dnia). W nowym HA (etap 4) własna karta z widokiem tygodnia.
 - Ręczna zmiana „do następnego punktu harmonogramu”: `TRV.SetTarget` przez bramkę, bez ruszania harmonogramu.
 
@@ -105,9 +115,9 @@ wygładzenie: średnia z 10 min, zaokrąglenie 0,1°C
 żaden czujnik ważny → tryb awaryjny (RC310 wraca do własnego czujnika)
 ```
 
-Profile pory dnia z przykładowymi wagami. Pokoje i wagi do ustalenia z Tobą, to tylko szkic:
+Profile pory dnia z przykładowymi wagami. Pokoje są potwierdzone, wagi i godziny to szkic do dopracowania w trybie cienia:
 
-| Profil | Godziny | Pokój A | Pokój B | Pokój C |
+| Profil | Godziny | Sypialnia | Sypialnia mała | Bawialnia |
 |---|---|---|---|---|
 | noc | 22:00–06:00 | 0,5 | 0,4 | 0,1 |
 | rano | 06:00–09:00 | 0,3 | 0,3 | 0,4 |
@@ -143,7 +153,7 @@ Zasada: **przy awarii HC1 ma grzać**, bo ON kosztuje tylko trochę sprawności,
 | Bramka BLU nie działa | brak danych z głowic = zapotrzebowanie, więc HC1 ON | – | głowice trzymają ostatnią temperaturę | – |
 | Padł czujnik w pokoju | – | wypada ze średniej; gdy padną wszystkie, RC310 wraca do własnego czujnika | – | – |
 
-### D4. Gdzie działa watchdog?
+### D4. Gdzie działa watchdog? (**decyzja 10.12: 4a, do sprawdzenia w EMS-ESP 3.8.6**)
 
 | Opcja | Opis |
 |---|---|
@@ -214,8 +224,8 @@ Kanał powiadomień do wyboru (`plan.md`, decyzja D8).
 | # | Co | Stan |
 |---|---|---|
 | 1 | Lista głowic i bramek | **jest** (punkt 0a) |
-| 2 | Eksport z bramek BLU: komponenty, harmonogramy głowic | `./tools/zbierz-shelly.sh -f tools/shelly-ip.txt` |
-| 3 | Potwierdzenie pokoi dla średniej HC2 (propozycja: sypialnia, sypialnia mała, bawialnia) i zgoda na sparowanie ich czujników z bramką BLU | pytanie |
+| 2 | Eksport z bramek BLU: komponenty, harmonogramy głowic | pierwszy jest; ponowny poprawionym skryptem: `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.225` |
+| 3 | Pokoje dla średniej HC2: sypialnia, sypialnia mała, bawialnia | **potwierdzone**; następny krok: test parowania czujników z bramką BLU |
 | 4 | Szkic wag i godzin profili | luźno, dopracujemy w trybie cienia |
 | 5 | Pompa HC1: model, bypass | pytanie |
 | 6 | Wymiana baterii: głowica biuro prawy (25%), czujnik bawialnia (32%) | do zrobienia |

@@ -1,0 +1,385 @@
+# AirPack4 – dashboard Home Assistant
+# Wklej w: Dashboard -> ⋮ -> Edytuj -> ⋮ -> Edytor konfiguracji (raw). Wymaga /config/www/airpack4.svg
+# Encje wg nazw z MQTT Discovery. Jeśli coś pokazuje 'Encja niedostępna', sprawdź ID w Narzędzia deweloperskie -> Stany (filtr: airpack4).
+title: Rekuperator
+views:
+- title: Rekuperator
+  path: rekuperator
+  icon: mdi:hvac
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Przepływ powietrza
+      icon: mdi:air-filter
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: binary_sensor.airpack4_alarm
+        state: 'on'
+      card:
+        type: markdown
+        content: |-
+          {% set a = state_attr('sensor.airpack4_kody_alarmow', 'alarms') or [] %}
+          ### ⚠️ Rekuperator zgłasza problem
+          {% for x in a %}- **{{ x.code }}** – {{ x.description }}
+          {% endfor %}
+      grid_options:
+        columns: full
+    - type: picture-elements
+      image: /local/airpack4.svg?v=1
+      elements:
+      - type: state-label
+        entity: sensor.airpack4_temperatura_zewnetrzna
+        style:
+          left: 21.5%
+          top: 25.9%
+          color: '#ffffff'
+          font-size: clamp(12px, 1.7vw, 26px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_temperatura_za_nagrzewnica_fpx
+        style:
+          left: 37.6%
+          top: 42.9%
+          color: '#ffffff'
+          font-size: clamp(9px, 1vw, 15px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_temperatura_nawiewu
+        style:
+          left: 79.0%
+          top: 25.9%
+          color: '#ffffff'
+          font-size: clamp(12px, 1.7vw, 26px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_przeplyw_nawiewu
+        style:
+          left: 79.0%
+          top: 42.1%
+          color: '#ffffff'
+          font-size: clamp(10px, 1.25vw, 19px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_temperatura_wywiewu
+        style:
+          left: 79.0%
+          top: 58.0%
+          color: '#ffffff'
+          font-size: clamp(12px, 1.7vw, 26px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_przeplyw_wywiewu
+        style:
+          left: 79.0%
+          top: 74.3%
+          color: '#ffffff'
+          font-size: clamp(10px, 1.25vw, 19px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_intensywnosc_nawiewu
+        style:
+          left: 62.5%
+          top: 42.9%
+          color: '#ffffff'
+          font-size: clamp(9px, 1vw, 15px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_intensywnosc_wywiewu
+        style:
+          left: 37.5%
+          top: 57.1%
+          color: '#ffffff'
+          font-size: clamp(9px, 1vw, 15px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_bypass_status
+        style:
+          left: 50.0%
+          top: 27.1%
+          color: '#ffffff'
+          font-size: clamp(8px, 0.85vw, 13px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-icon
+        entity: binary_sensor.airpack4_przepustnica_bypass_otwarta
+        style:
+          left: 50.0%
+          top: 21.1%
+          --mdc-icon-size: clamp(14px, 1.8vw, 26px)
+      - type: state-label
+        entity: select.airpack4_tryb_pracy
+        style:
+          left: 25.0%
+          top: 93.2%
+          color: '#ffffff'
+          font-size: clamp(10px, 1.25vw, 19px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      - type: state-label
+        entity: sensor.airpack4_funkcja_specjalna
+        style:
+          left: 75.0%
+          top: 93.2%
+          color: '#ffffff'
+          font-size: clamp(10px, 1.25vw, 19px)
+          font-weight: '600'
+          white-space: nowrap
+          text-shadow: 0 1px 3px rgba(0,0,0,.6)
+      grid_options:
+        columns: full
+    - type: markdown
+      title: Odzysk ciepła
+      content: "{% set tz2 = states('sensor.airpack4_temperatura_za_nagrzewnica_fpx') | float(none) %}\n{% set tn = states('sensor.airpack4_temperatura_nawiewu') | float(none) %}\n{% set tp = states('sensor.airpack4_temperatura_wywiewu')\
+        \ | float(none) %}\n{% set qm = states('sensor.airpack4_przeplyw_nawiewu') | float(0) %}\n{% set q = qm if 0 < qm < 2000 else states('sensor.airpack4_zadany_przeplyw_nawiewu') | float(0) %}\n{%\
+        \ if none in [tz2, tn, tp] %}\nBrak danych z czujników.\n{% elif (tp - tz2) | abs < 3 %}\nZa mała różnica temperatur między wywiewem a powietrzem z zewnątrz, żeby policzyć sprawność.\n{% else %}\n\
+        **Sprawność wymiennika:** {{ ((tn - tz2) / (tp - tz2) * 100) | round(0) | int }} %  \n**Moc odzysku:** ≈ {{ (q / 3600 * 1.2 * 1.005 * (tn - tz2)) | abs | round(2) }} kW przy {{ q | round(0) | int\
+        \ }} m³/h\n{% endif %}\n{% if not is_state('sensor.airpack4_bypass_status', 'nieaktywny') %}\n_Bypass aktywny – powietrze omija wymiennik, sprawność nie jest miarodajna._\n{% endif %}"
+      grid_options:
+        columns: 12
+    - type: gauge
+      entity: sensor.airpack4_przeplyw_nawiewu
+      name: Przepływ nawiewu
+      min: 0
+      max: 350
+      needle: true
+      grid_options:
+        columns: 6
+    - type: gauge
+      entity: sensor.airpack4_przeplyw_wywiewu
+      name: Przepływ wywiewu
+      min: 0
+      max: 350
+      needle: true
+      grid_options:
+        columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: Sterowanie
+      icon: mdi:tune-variant
+    - type: tile
+      entity: select.airpack4_tryb_pracy
+      features:
+      - type: select-options
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: switch.airpack4_zasilanie
+      tap_action:
+        action: toggle
+      icon_tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: select.airpack4_harmonogram_sezon
+      features:
+      - type: select-options
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: number.airpack4_intensywnosc_tryb_manualny
+      name: Intensywność – manualny
+      features:
+      - type: numeric-input
+        style: slider
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: number.airpack4_intensywnosc_chwilowa_wlacza_tryb_chwilowy
+      name: Intensywność chwilowa
+      features:
+      - type: numeric-input
+        style: slider
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Funkcje specjalne
+      icon: mdi:star-cog
+    - type: tile
+      entity: sensor.airpack4_funkcja_specjalna
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: switch.airpack4_wietrzenie
+      tap_action:
+        action: toggle
+      icon_tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: switch.airpack4_otwarte_okna
+      tap_action:
+        action: toggle
+      icon_tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: switch.airpack4_pusty_dom
+      tap_action:
+        action: toggle
+      icon_tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: switch.airpack4_kominek
+      tap_action:
+        action: toggle
+      icon_tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+    - type: entities
+      title: Ustawienia funkcji
+      state_color: true
+      entities:
+      - entity: number.airpack4_czas_wietrzenia
+        name: Czas wietrzenia
+      - entity: number.airpack4_intensywnosc_wietrzenia
+        name: Intensywność wietrzenia
+      - entity: number.airpack4_intensywnosc_otwarte_okna_101_jak_tryb
+        name: Intensywność – otwarte okna (101 = jak tryb)
+      - entity: number.airpack4_intensywnosc_pusty_dom
+        name: Intensywność – pusty dom
+      grid_options:
+        columns: 12
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Wykresy (24 h)
+      icon: mdi:chart-line
+    - type: history-graph
+      title: Temperatury
+      hours_to_show: 24
+      entities:
+      - entity: sensor.airpack4_temperatura_zewnetrzna
+        name: Zewnętrzna
+      - entity: sensor.airpack4_temperatura_za_nagrzewnica_fpx
+        name: Za FPX
+      - entity: sensor.airpack4_temperatura_nawiewu
+        name: Nawiew
+      - entity: sensor.airpack4_temperatura_wywiewu
+        name: Wywiew
+      grid_options:
+        columns: full
+    - type: history-graph
+      title: Przepływy – rzeczywiste i zadane
+      hours_to_show: 24
+      entities:
+      - entity: sensor.airpack4_przeplyw_nawiewu
+        name: Nawiew
+      - entity: sensor.airpack4_zadany_przeplyw_nawiewu
+        name: Nawiew zadany
+      - entity: sensor.airpack4_przeplyw_wywiewu
+        name: Wywiew
+      - entity: sensor.airpack4_zadany_przeplyw_wywiewu
+        name: Wywiew zadany
+      grid_options:
+        columns: 12
+    - type: history-graph
+      title: Intensywność i tryb
+      hours_to_show: 24
+      entities:
+      - entity: sensor.airpack4_intensywnosc_nawiewu
+        name: Nawiew %
+      - entity: sensor.airpack4_intensywnosc_wywiewu
+        name: Wywiew %
+      - entity: select.airpack4_tryb_pracy
+        name: Tryb
+      - entity: sensor.airpack4_funkcja_specjalna
+        name: Funkcja
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Bypass i FPX
+      icon: mdi:swap-horizontal
+    - type: tile
+      entity: sensor.airpack4_bypass_status
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: binary_sensor.airpack4_przepustnica_bypass_otwarta
+      name: Przepustnica
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: switch.airpack4_bypass_dozwolony
+      tap_action:
+        action: toggle
+      icon_tap_action:
+        action: toggle
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: select.airpack4_bypass_sposob_dzialania
+      name: Sposób działania
+      features:
+      - type: select-options
+      grid_options:
+        columns: 12
+    - type: entities
+      title: Progi bypass
+      entities:
+      - entity: number.airpack4_bypass_min_temp_zewnetrzna
+        name: Min. temp. zewnętrzna
+      - entity: number.airpack4_bypass_prog_grzania_temp_wywiewu
+        name: Próg grzania (wywiew)
+      - entity: number.airpack4_bypass_prog_chlodzenia_temp_wywiewu
+        name: Próg chłodzenia (wywiew)
+      - entity: number.airpack4_intensywnosc_nawiewu_przy_bypass_151_auto
+        name: Nawiew przy bypass (151 = auto)
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: binary_sensor.airpack4_system_fpx_aktywny
+      name: FPX
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.airpack4_tryb_fpx
+      grid_options:
+        columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: Alarmy
+      icon: mdi:alert-circle-outline
+    - type: tile
+      entity: binary_sensor.airpack4_alarm
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.airpack4_kody_alarmow
+      grid_options:
+        columns: 6

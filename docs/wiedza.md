@@ -122,7 +122,7 @@ return { topic: LAMP + "/set", payload: { state: next } };
 
 Ten sam wzorzec zastosowano do `oswietlenie-sypialniamala-biurko2` (pilot remote2) oraz lampy na Shelly (remote1).
 
-Inne flowy: `Oswietlenie-kotlownia` (kontaktron drzwi → lampa, wyłączenie po 5 min; uwagi N1–N4 w ustaleniach), automatyka jasności światła w salonie według czujnika lux (gotowa, nieuruchomiona). Pełna lista po eksporcie wszystkich flowów.
+Inne flowy: `Oswietlenie-kotlownia` (kontaktron drzwi → lampa, wyłączenie po 5 min; uwagi N1–N4 w ustaleniach), automatyka oświetlenia salonu według czujnika lux (`Flow 3`: **nieukończona**, nieuruchomiona; plan 2.7 i 2.13). Pełna lista po eksporcie wszystkich flowów.
 
 Fallbacki, o których trzeba pamiętać: sterowniki Gledopto w sypialni małej (niebo, biurko, lampa dół, lampa góra) mają też pilot 2,4 GHz, który działa bez Zigbee i bez Node-RED.
 
@@ -132,6 +132,8 @@ Fallbacki, o których trzeba pamiętać: sterowniki Gledopto w sypialni małej (
 - Stan: topic `<prefiks>/status/switch:0`, pole JSON `output: true/false`, a nie `"ON"/"OFF"`.
 - Zdarzenia przycisku: `<prefiks>/events/rpc`, `params.events[]` z `component: "input:0"` i `event: "single_push"`.
 - Przykład: `shelly/oswietlenie-kuchnia/events/rpc` → przycisk Shelly w kuchni przełącza Zigbee `oswietlenie-kuchnia-led`.
+- Polecenia RPC po MQTT (dowolna metoda, np. `Light.Set`, `Cover.GoToPosition`, `BluTrv.Call`): wiadomość `{"id":1,"src":"<temat-odpowiedzi>","method":"...","params":{...}}` na `<prefiks>/rpc`; odpowiedź przychodzi na `<temat-odpowiedzi>/rpc`. Adres IP urządzenia nie jest do tego potrzebny.
+- Bramka BLU: głowica na `<prefiks>/status/blutrv:<id>` (`pos` w %, `target_C`, `current_C`, `battery`, `connected`), czujniki sparowane z bramką na `status/bthomesensor:<id>` (wartość) i `status/bthomedevice:<id>` (bateria, RSSI).
 - Prefiks sprawdzisz w panelu Shelly: Settings → MQTT.
 
 ### Konwencja nazw urządzeń

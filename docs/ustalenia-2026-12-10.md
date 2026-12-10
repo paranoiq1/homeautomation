@@ -1,12 +1,12 @@
 # Ustalenia z drugiej partii eksportów (10.12.2026)
 
-Pliki: `exports/2026-12-10/` (wszystkie flowy Node-RED, MQTT retained + 300 s ruchu, DHCP z UniFi, lista encji HA). Inwentaryzacja sieci, Shelly i BT jest w [`siec-i-bluetooth.md`](siec-i-bluetooth.md).
+Pliki: `exports/2026-12-10/` (wszystkie flowy Node-RED, MQTT retained + 300 s ruchu, DHCP z UniFi, lista encji HA, konfiguracja 28 urządzeń Shelly, YAML panelu rekuperatora). Inwentaryzacja sieci, Shelly i BT jest w [`siec-i-bluetooth.md`](siec-i-bluetooth.md).
 
 ## 1. MQTT
 
 | # | Ustalenie | Działanie |
 |---|---|---|
-| M1 | **Zalew wyników skanowania BT:** około 3,9 tys. wiadomości w 5 min (≈ 11/s) z 5 urządzeń Shelly (`oswietlenie-antresola`, `oswietlenie-salon-szyna`, `oswietlenie-sypialniamala-awaryjne`, `sterownik-antresola-bluetooth`, `zaluzje-salon-prawa`). To skrypt skanera Bluetooth dla HA, którego zdarzenia przy okazji idą do MQTT. Flow `Global state` subskrybuje `shelly/#` i przetwarza każdą z nich. | etap 2: czujniki na bramki BLU, mniej skanerów; w Node-RED subskrypcje bez `shelly/#` |
+| M1 | **Zalew wyników skanowania BT:** około 3,9 tys. wiadomości w 5 min (12,8/s, 72% ruchu na żywo, 68% danych) z 5 urządzeń Shelly (`oswietlenie-antresola`, `oswietlenie-salon-szyna`, `oswietlenie-sypialniamala-awaryjne`, `sterownik-antresola-bluetooth`, `zaluzje-salon-prawa`). To skrypt skanera Bluetooth dla HA, którego zdarzenia przy okazji idą do MQTT. Flow `Global state` subskrybuje `shelly/#` i przetwarza każdą z nich. | plan 2.11 (krok po kroku) |
 | M2 | **Podwójne discovery EMS-ESP:** 232 zatrzymane konfiguracje pod `homeassistant/+/EMS/...` (stary prefiks, tematy stanu `EMS/...` już nie istnieją) i 227 pod `.../ems/...`. Stąd w HA niedostępne encje `sensor.ems_*`, `climate.ems_thermostat_hc1/hc2`. | usunąć retained `homeassistant/+/EMS/#` (skrypt, etap 2); HA usunie martwe encje |
 | M3 | Z2M 2.14.4 publikuje w `bridge/info` tylko `pan_id` i `ext_pan_id`, **bez klucza sieci** | OK |
 | M4 | EMS-ESP publikuje co około 10 s, rekuperator co około 27 s, liczniki Pro EM co około 5 s | OK; uwzględnić w retencji (etap 3) |
@@ -22,12 +22,12 @@ Pliki: `exports/2026-12-10/` (wszystkie flowy Node-RED, MQTT retained + 300 s ru
 | Zaluzje | 19 | Pilot `pilot-kotlownia-zaluzje` + RPC po MQTT (`shelly/+/rpc`) z callbackami w kontekście globalnym. Pomysł z RPC po MQTT jest dobry i przyda się dla głowic. | przejrzeć przy audycie |
 | Bawialnia - wlacznik dzieciecy | 6 | **Stary antywzorzec: TOGGLE + pętla retry + global** | przepisać na wzorzec |
 | SM - wlacznik dzieciecy lampka dol | 8 | **jak wyżej** (remote3) | przepisać na wzorzec |
-| Flow 3 | 19 | Scena i auto-jasność w salonie: używa **integracji HA** (`select.salon_scene_mode`, `input_boolean.salon_auto_mode`, czujnik lux), węzeł `api-call-service` z akcją `open_valve` (wygląda na pomyłkę), wysyła na `shelly/oswietlenie-salon-szyna/set` (**Shelly Gen2+ nie ma takiego tematu**: polecenia idą przez `<prefiks>/rpc` albo `<prefiks>/command/...`). Nieuruchomione. | przeprojektować według Twojego opisu (po MQTT, encje przez discovery z Node-RED) |
+| Flow 3 | 19 | **Nieukończona automatyka oświetlenia salonu** (potwierdzone 10.12). Scena i auto-jasność: używa **integracji HA** (`select.salon_scene_mode`, `input_boolean.salon_auto_mode`, czujnik lux), węzeł `api-call-service` z akcją `open_valve` (wygląda na pomyłkę), wysyła na `shelly/oswietlenie-salon-szyna/set` (**Shelly Gen2+ nie ma takiego tematu**: polecenia idą przez `<prefiks>/rpc` albo `<prefiks>/command/...`). Nieuruchomione. | przeprojektować według Twojego opisu (plan 2.7 i 2.13) |
 | Airpack4 | 191 | Rekuperator: Modbus TCP przez Elfin EW11, 92 funkcje, 69 opóźnień; publikuje `rekuperator/state/*` i własne discovery (nasłuchuje `homeassistant/status`). LWT `rekuperator/status` w głównej konfiguracji brokera ma tu sens, bo Node-RED jest mostem. Lepiej jednak wydzielić osobny status Node-RED. | osobny przegląd; działa, nie ruszać przed etapem 2 |
 | Flow 4 | 0 | pusta | usunąć |
 | Lazienka - wlacznik (on/off) | 6 | wzorzec docelowy | OK (aktywny debug) |
 | SM - wlacznik biurko (on/off) | 7 | wzorzec docelowy | OK |
-| SM - wlacznik lampa (on/off) | 7 | wzorzec docelowy; prefiks `oswietlenie-sypialniamala-lampa` należy do Shelly .75 (patrz niespójność nazw) | wyjaśnić, które urządzenie |
+| SM - wlacznik lampa (on/off) | 7 | wzorzec docelowy; prefiks `oswietlenie-sypialniamala-lampa` to Shelly .75 (wyjaśnione 10.12) | OK |
 
 Konfiguracje: 2 brokery (`mqtt_broker` z LWT rekuperatora, `mqtt_monitor`), serwer HA (integracja używana tylko we `Flow 3`), klient Modbus `Elfin EW11` 192.168.1.42:5001. W eksporcie nie ma haseł ani tokenów.
 
@@ -58,4 +58,18 @@ Konfiguracje: 2 brokery (`mqtt_broker` z LWT rekuperatora, `mqtt_monitor`), serw
 | D1 | **28/17** w trybie room, z obniżonym `maxflowtemp` HC1. Później test krzywej pogodowej. |
 | D2 | **Najpierw test emulacji pilota (RC100H) dla HC2.** Fallback, gdy czujniki nie odpowiadają (bateria, zasięg): wraca stara temperatura, czyli czujnik RC310 z korektą `intoffset` (około −1,5 K). Ograniczenie: korekta działa w zakresie ±3 K, a przy bardzo ciepłej ścianie (suszarka) to za mało. Dlatego fallback ma być tylko awaryjny. |
 | D3 | **Harmonogramy głowic zostają w Shelly**, a Shelly sam steruje głowicami. Node-RED niczego nie obchodzi, tylko tłumaczy: HA → Node-RED → zapis do harmonogramu Shelly; odczyt Shelly → encje w HA. |
-| D4 | brak odpowiedzi; zostaje rekomendacja (watchdog w EMS-ESP) |
+| D4 | **Watchdog w EMS-ESP (4a)**, do sprawdzenia, czy 3.8.6 ma potrzebne funkcje. |
+
+## 5. Korekty i eksport Shelly (10.12, druga część)
+
+- **Korekta: stan głowic jest w MQTT.** Bramki publikują `pos`, `target_C`, `current_C`, baterię i RSSI na `shelly/<bramka>/status/blutrv:<id>` (w zrzucie 300 s: 28 takich wiadomości, czyli co 40–60 s na głowicę). Wcześniej przeoczyłem ten temat i proponowałem odpytywanie przez RPC. Poprawione w `ogrzewanie-projekt.md` i `siec-i-bluetooth.md`.
+- **Pokoje do średniej HC2:** sypialnia, sypialnia mała, bawialnia (potwierdzone). Termometry w salonie i łazience dół: diagnostyka.
+- **AirGradient:** gabinet, sypialnia, salon, balkon; służą głównie do CO₂ i pyłów (plan 2.15).
+- **Eksport Shelly (28 urządzeń, `exports/2026-12-10/shelly/`):** bez haseł i tokenów (sprawdzone). Najważniejsze:
+  - `gniazdko-rack-gora` (.84, DS220 + HA + RPi4) po zaniku prądu startuje **wyłączone**. Pilne (plan 0.5).
+  - Skaner BT dla HA (`aioshelly_ble_integration`) działa na .37, .56, .73, .77, .81: to źródło zalewu M1. HA uruchamia ten skrypt sam, więc wyłącza się go w opcjach integracji Shelly w HA, nie w urządzeniu.
+  - Skrypt `shellies_discovery_gen2` na prawie wszystkich urządzeniach: co 30 s pełny stan na `status/rpc` (0,8 wiadomości/s).
+  - i4 `akcje-salon-stol` (.71): skrypt „Żaluzje bawialnia” steruje żaluzjami .57 i .58 po HTTP (adresy wpisane na sztywno).
+  - Bramki: `Schedule.List` pusty, więc harmonogramy głowic nie są zadaniami bramki. `Shelly.GetComponents` zwraca komponenty stronami (na .81: 8 z 37), a `Shelly.GetStatus` nie zawiera głowic. Skrypt eksportu poprawiony (pobiera wszystkie strony, bierze głowice z listy komponentów).
+  - Lista zmian do zrobienia w urządzeniach: `siec-i-bluetooth.md` §2.2 (S1–S7).
+- **Panel rekuperatora:** `exports/2026-12-10/homeassistant/airpack4_dashboard.yaml`. Wzorzec stylu dla etapu 4; brakuje grafiki `airpack4.svg`.
