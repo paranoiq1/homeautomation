@@ -83,13 +83,13 @@ Propozycja: głowicy „biuro lewy” przypisać ten sam zewnętrzny czujnik co 
 
 ### 3.2. Czujniki temperatury (BTHome)
 
-| MAC | Nazwa BLE | Pomieszczenie (encja HA) | Bateria | Najlepszy odbiór | Rola |
+| MAC | Nazwa BLE | Pomieszczenie (encja HA) | Bateria | Najlepszy odbiór (mediana z 5 min) | Rola |
 |---|---|---|---|---|---|
-| a4:c1:38:44:22:9e | ATC_44229E | sypialnia (`czujnik-sypialnia`) | 95% | salon-szyna −66 dBm | **średnia HC2** |
-| a4:c1:38:74:20:0f | ATC_sypialniamala | sypialnia mała (`czujnik-sypialniamala`) | 66% | antresola −76 dBm | **średnia HC2** |
-| a4:c1:38:a7:39:9b | ATC_bawialnia | bawialnia (`czujnik-bawialnia`) | **32%** | salon-szyna −73 dBm | **średnia HC2** |
-| a4:c1:38:ca:c9:0f | ATC_salon | salon (`czujnik_salon`) | 100% | salon-szyna −79 dBm | diagnostyka: porównanie z RC310 na ścianie kotłowni |
-| a4:c1:38:ac:8d:2c | ATC_AC8D2C | łazienka dół (`czujnik-lazienkadol`) | 97% | antresola −77 dBm | podgląd; porównanie z czujnikiem głowicy |
+| a4:c1:38:44:22:9e | ATC_44229E | sypialnia (`czujnik-sypialnia`) | 95% | salon-szyna (.77) −68 dBm | **średnia HC2** |
+| a4:c1:38:74:20:0f | ATC_sypialniamala | sypialnia mała (`czujnik-sypialniamala`) | 66% | sypialniamala-awaryjne (.37, Gen2) −73 dBm | **średnia HC2** |
+| a4:c1:38:a7:39:9b | ATC_bawialnia | bawialnia (`czujnik-bawialnia`) | **32%** | bramka antresola (.81) −73 dBm | **średnia HC2** |
+| a4:c1:38:ca:c9:0f | ATC_salon | salon (`czujnik_salon`) | 100% | zaluzje-salon-prawa (.56, Gen2) −79 dBm | diagnostyka: porównanie z RC310 na ścianie kotłowni |
+| a4:c1:38:ac:8d:2c | ATC_AC8D2C | łazienka dół (`czujnik-lazienkadol`) | 97% | salon-szyna (.77) i antresola (.73) −78 dBm | podgląd; porównanie z czujnikiem głowicy |
 | 7c:c6:b6:96:ee:04 | SBHT-003C (Shelly BLU H&T) | biuro (`biuro_sensor_ht`) | 96% | bramka antresola −61 dBm | czujnik głowic w biurze |
 | f8:44:77:1d:c5:cf | SBHT-203C (Shelly BLU H&T) | ? (prawdopodobnie łazienka góra) | 76% | antresola −51 dBm | czujnik głowicy |
 | f8:44:77:2c:cc:3f | SBHT-203C (Shelly BLU H&T) | łazienka dół | 92% | antresola −69 dBm | czujnik głowicy łazienka dół (bramka .60) |
@@ -128,6 +128,9 @@ Siła sygnału (mediana z 5 min zrzutu, z urządzeń, które skanują dla HA; .6
 | `czujnik-bawialnia` | .77 | **.81** (bramka antresola) | najlepszy odbiór ze wszystkich urządzeń: −73 dBm |
 | `czujnik-sypialnia` | .61 | **.77** | −68 dBm; bramka .81 słyszy go słabo (−85 dBm, 9 pakietów w 5 min) |
 | `czujnik-sypialniamala` | .61 | **.77** | −82 dBm; bramka .81 **nie słyszała go wcale** w 5-minutowym zrzucie |
+| `czujnik_salon` (diagnostyka) | **.77** | niepotrzebne | z urządzeń Gen3 słyszy go dobrze tylko .77 (−82 dBm); .81 słabo (−88 dBm, 9 pakietów) |
+
+**Bramka rekuperatora (.60) jako zapas dla sypialni:** technicznie można (bramka BLU Gen3 przyjmuje BTHome), ale z .60 nie ma pomiaru, bo nie skanuje dla HA. Głowica łazienki dół ma do niej −50 dBm, więc bramka stoi blisko łazienki dół. Sprawdzenie zajmuje minutę: w panelu .60 uruchomić wyszukiwanie BTHome (niżej, krok 1) i odczytać siłę sygnału `ATC_44229E` i `ATC_sypialniamala`. Jeśli .60 słyszy czujnik lepiej niż .77 (sypialnia −68 dBm, sypialnia mała −82 dBm), zapas na .60; jeśli gorzej, zostaje .77. Orientacyjnie: powyżej −80 dBm dobrze, −80 do −88 działa z gubieniem części pakietów (przy temperaturze pokoju to nie szkodzi), poniżej −90 nie.
 
 **W panelu WWW urządzenia** (np. `http://192.168.1.61`):
 1. Components → przy „Bluetooth (BTHome) devices” kliknąć **„+”**. Urządzenie przez około 30 s szuka urządzeń BTHome.

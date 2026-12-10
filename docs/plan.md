@@ -54,8 +54,8 @@ Pełny projekt: **[`ogrzewanie-projekt.md`](ogrzewanie-projekt.md)**. W skrócie
 |---|---|---|
 | 1.1 | Decyzje D1–D4 | podjęte 10.12 (D4: watchdog w EMS-ESP, do sprawdzenia, czy 3.8.6 to umożliwia) |
 | 1.2 | Flow HC1: zapotrzebowanie z głowic w trybie cienia. Położenie zaworów jest już w MQTT: `shelly/<bramka>/status/blutrv:<id>` (`pos`, `target_C`, `current_C`), co 40–60 s | nic, można zaczynać |
-| 1.3 | Czujniki do średniej HC2 (sypialnia, sypialnia mała, bawialnia): **dodane jako BTHome 10.12** (sypialnia i sypialnia mała → .61, bawialnia → .77). Zostało: zapasowe podpięcie (sypialnia i sypialnia mała → .77, bawialnia → .81; `siec-i-bluetooth.md` §3.4). Potem flow HC2: temperatura wirtualna w trybie cienia. | można zaczynać |
-| 1.3a | Czujnik ATC w salonie: rzeczywista temperatura salonu do porównania z RC310 na ścianie kotłowni, razem z mocą suszarki (`gniazdko-kotlownia-suszarka`). Pokaże, ile ściana zawyża odczyt. Na start bez wpływu na sterowanie. | 1.3 |
+| 1.3 | Czujniki do średniej HC2 (sypialnia, sypialnia mała, bawialnia): **dodane jako BTHome 10.12** (sypialnia i sypialnia mała → .61, bawialnia → .77). Zostało: zapasowe podpięcie (sypialnia i sypialnia mała → .77 albo .60, jeśli skan na .60 pokaże lepszy sygnał; bawialnia → .81; `siec-i-bluetooth.md` §3.4). Potem flow HC2: temperatura wirtualna w trybie cienia. | można zaczynać |
+| 1.3a | Czujnik ATC w salonie (`a4:c1:38:ca:c9:0f`, dodać jako BTHome do .77): rzeczywista temperatura salonu do porównania z RC310 na ścianie kotłowni, razem z mocą suszarki (`gniazdko-kotlownia-suszarka`). Pokaże, ile ściana zawyża odczyt. Na start bez wpływu na sterowanie. | 1.3 |
 | 1.4 | Encje w HA (MQTT discovery): automatyka on/off, parametry, wyniki | 1.2, 1.3 |
 | 1.5 | Testy na żywo: HC1 28/17, emulacja pilota HC2 | 1.4, Twoja obecność |
 | 1.6 | Włączenie sterowania HC1, potem HC2 | 1.5 |
