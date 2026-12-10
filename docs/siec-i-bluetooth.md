@@ -10,9 +10,8 @@ Stan na 10.12.2026. Źródła: eksport DHCP z UniFi, zrzut MQTT (retained + 300 
 | 192.168.1.41 | ZigStar UZG-01 (koordynator Zigbee) | `tcp://192.168.1.41:6638` |
 | 192.168.1.42 | Elfin EW11 (RS485 → Wi-Fi) | **rekuperator ThesslaGreen AirPack4 300**, Modbus RTU przez TCP, port 5001, unit id 10; obsługuje go zakładka Node-RED `Airpack4` (v8, `wiedza-salon-airpack4.md` §3) |
 | 192.168.1.43 | Home Assistant (HAOS) | osobny mini PC (MAC z puli Wyse, czyli prawdopodobnie terminal Dell Wyse) |
-| 192.168.1.45 | EMS-ESP (`ems-esp`) | **dzierżawa dynamiczna**, zalecana stała |
-| 192.168.1.9 | „Piec gazowy (EMS ESP Gateway)” | stała rezerwacja, inny MAC niż obecny EMS-ESP; stara bramka? do wyjaśnienia lub usunięcia |
-| 192.168.1.22 | Synology DS220 | dynamiczna; model (+/j) nadal do potwierdzenia |
+| 192.168.1.45 | EMS-ESP (`ems-esp`) | stała (od 10.12) |
+| 192.168.1.22 | Synology DS220 | **dynamiczna** (zalecana stała: cel kopii i przyszła baza danych); model (+/j) nadal do potwierdzenia |
 | 192.168.1.30 / .31 | Sonos (IKEA Symfonisk): salon, sypialnia | kandydaci na głośnik dzwonka |
 | 192.168.1.7 | Smart Unifon (ESP8266) | domofon |
 | 192.168.1.26–.29 | AirGradient ×4 (ONE, Open Air) | **głównie CO₂ i pyły (PM)**: gabinet, sypialnia, salon, balkon (Open Air, na zewnątrz). W HA: I-9PSL (ONE), O-1PP (Open Air) |
@@ -29,7 +28,8 @@ Pełna lista dla skryptu: `tools/shelly-ip.txt`. Stan z eksportu konfiguracji (`
 
 ### 2.1. Stan po poprawkach z 10.12
 
-- **Wszystkie 28 urządzeń publikują po MQTT** (broker 192.168.1.40:1883, polecenia przez MQTT włączone, `enable_control: true`) i mają **stałe adresy**.
+- **Wszystkie 28 urządzeń publikują po MQTT** (broker 192.168.1.40:1883, polecenia przez MQTT włączone, `enable_control: true`).
+- **Adresy** (DHCP z 10.12, 23:03): bramka `sterownik-rekuperator-bluetooth` przeniesiona z .225 na **.60** (stała). **Nadal dynamiczne:** .37 (`oswietlenie-sypialniamala-awaryjne`, bez nazwy w DHCP), .84 (`gniazdko-rack-gora`), .103, .165, .173 (gniazdka). W UniFi: klient → Settings → „Fixed IP Address”. Stara rezerwacja .9 („Piec gazowy”) zniknęła.
 - Usunięte albo już nieistniejące: .63 (Dimmer 2, Gen1), .69, .79, .82. Adres .170 nie odpowiedział na eksport (to nie Shelly albo urządzenie jest wyłączone).
 - MQTT włączone 10.12: .61 (`oswietlenie-sypialnia-lampa`), .68 (`oswietlenie-schowek-lampy`), .84 (`gniazdko-rack-gora`). .66 to `oswietlenie-kuchnia-wiszace` (miało MQTT).
 - .75 to `oswietlenie-sypialniamala-lampa`; nazwa w DHCP poprawiona. Kolizja nazw z .82 zniknęła razem z .82.
@@ -77,7 +77,7 @@ Node-RED rozmawia z Shelly **wyłącznie po MQTT**: stan z `shelly/<prefiks>/sta
 | biuro (antresola) prawy | antresola (.81) | blutrv:200 | f8:44:77:25:5f:89 | grzejnik_prawy | bthomesensor:210 | **25%** |
 | biuro (antresola) lewy | antresola (.81) | blutrv:201 | 28:68:47:fc:d4:00 | grzejnik_lewy | **brak**: reguluje według własnego czujnika przy grzejniku (zadana 15,5, odczyt 24,2) | 100% |
 | łazienka góra | antresola (.81) | blutrv:202 | f8:44:77:20:8d:29 | (bez nazwy) | bthomesensor:216 | 76% |
-| łazienka dół | rekuperator (.225) | blutrv:200 | f8:44:77:2d:02:fa | Shelly TRV łazienka dół | bthomesensor:206 (Shelly BLU H&T f8:44:77:2c:cc:3f, `bthomedevice:201`) | 62% |
+| łazienka dół | rekuperator (.60) | blutrv:200 | f8:44:77:2d:02:fa | Shelly TRV łazienka dół | bthomesensor:206 (Shelly BLU H&T f8:44:77:2c:cc:3f, `bthomedevice:201`) | 62% |
 
 Propozycja: głowicy „biuro lewy” przypisać ten sam zewnętrzny czujnik co „biuro prawy” (Shelly BLU H&T w biurze). Wtedy obie głowice w jednym pokoju regulują według jednej temperatury i nie walczą ze sobą. Pełne przypisanie czujników do pokoi da paginowany eksport bramek (patrz plan, E4).
 
@@ -92,7 +92,7 @@ Propozycja: głowicy „biuro lewy” przypisać ten sam zewnętrzny czujnik co 
 | a4:c1:38:ac:8d:2c | ATC_AC8D2C | łazienka dół (`czujnik-lazienkadol`) | 97% | antresola −77 dBm | podgląd; porównanie z czujnikiem głowicy |
 | 7c:c6:b6:96:ee:04 | SBHT-003C (Shelly BLU H&T) | biuro (`biuro_sensor_ht`) | 96% | bramka antresola −61 dBm | czujnik głowic w biurze |
 | f8:44:77:1d:c5:cf | SBHT-203C (Shelly BLU H&T) | ? (prawdopodobnie łazienka góra) | 76% | antresola −51 dBm | czujnik głowicy |
-| f8:44:77:2c:cc:3f | SBHT-203C (Shelly BLU H&T) | łazienka dół | 92% | antresola −69 dBm | czujnik głowicy łazienka dół (bramka .225) |
+| f8:44:77:2c:cc:3f | SBHT-203C (Shelly BLU H&T) | łazienka dół | 92% | antresola −69 dBm | czujnik głowicy łazienka dół (bramka .60) |
 
 Czujniki ATC to termometry Xiaomi z firmware pvvx, nadające w BTHome. Pola `opening` i `power` w ich pakietach to nieużywane wejście firmware, a nie czujnik okna.
 
@@ -107,9 +107,9 @@ Czujniki ATC to termometry Xiaomi z firmware pvvx, nadające w BTHome. Pola `ope
 
 Czujnik BTHome można dodać tylko do urządzenia Shelly **Gen3 albo Pro**. Starsze Plus (Gen2) nie mają komponentu BTHome. Wartości dodanego czujnika urządzenie publikuje na `shelly/<prefiks>/status/bthomesensor:<id>`, więc dla Node-RED nie ma znaczenia, które urządzenie go „trzyma”. Liczy się tylko zasięg.
 
-Urządzenia, które mogą przyjąć czujnik: bramki BLU .81 (antresola) i .225 (przy rekuperatorze), Dimmer Gen3 .61 (sypialnia) i .77 (salon), 1 Mini Gen3 .66 (kuchnia) i .239 (przedpokój), Plug S Gen3 .84, .103, .165, .173, Pro EM .74 i .78 (w rozdzielni, słaby kandydat).
+Urządzenia, które mogą przyjąć czujnik: bramki BLU .81 (antresola) i .60 (przy rekuperatorze; do 10.12 pod .225), Dimmer Gen3 .61 (sypialnia) i .77 (salon), 1 Mini Gen3 .66 (kuchnia) i .239 (przedpokój), Plug S Gen3 .84, .103, .165, .173, Pro EM .74 i .78 (w rozdzielni, słaby kandydat).
 
-Siła sygnału (mediana z 5 min zrzutu, z urządzeń, które skanują dla HA; .61, .225 i gniazdka nie skanują, więc dla nich brak pomiaru):
+Siła sygnału (mediana z 5 min zrzutu, z urządzeń, które skanują dla HA; .61, .60 i gniazdka nie skanują, więc dla nich brak pomiaru):
 
 | Czujnik | Najlepszy odbiór na urządzeniu Gen3 | Najlepszy odbiór w ogóle | Propozycja |
 |---|---|---|---|
@@ -117,7 +117,17 @@ Siła sygnału (mediana z 5 min zrzutu, z urządzeń, które skanują dla HA; .6
 | bawialnia `ATC_bawialnia` | .81 bramka antresola −73 dBm | to samo | **.81** |
 | sypialnia mała `ATC_sypialniamala` | .77 −82 dBm | .37 (Plus 1, Gen2) −73 dBm | do testu: najpierw .61, potem .77. −82 dBm wystarczy, jeśli dochodzi choć część pakietów |
 | salon `ATC_salon` (diagnostyka) | .77 −82 dBm | .56 (Gen2) −79 dBm | .77 |
-| łazienka dół `ATC_AC8D2C` (podgląd) | .77 −78 dBm | to samo | .77 albo .225 |
+| łazienka dół `ATC_AC8D2C` (podgląd) | .77 −78 dBm | to samo | .77 albo .60 |
+
+**Stan 10.12 wieczorem:** `czujnik-sypialnia` i `czujnik-sypialniamala` są dodane do .61 (`oswietlenie-sypialnia-lampa`), `czujnik-bawialnia` do .77 (`oswietlenie-salon-szyna`).
+
+**Zapasowe podpięcie** (ten sam czujnik dodany do drugiego urządzenia; oba publikują, Node-RED rozpoznaje czujnik po adresie MAC i bierze najświeższy odczyt):
+
+| Czujnik | Główne | Zapasowe | Dlaczego |
+|---|---|---|---|
+| `czujnik-bawialnia` | .77 | **.81** (bramka antresola) | najlepszy odbiór ze wszystkich urządzeń: −73 dBm |
+| `czujnik-sypialnia` | .61 | **.77** | −68 dBm; bramka .81 słyszy go słabo (−85 dBm, 9 pakietów w 5 min) |
+| `czujnik-sypialniamala` | .61 | **.77** | −82 dBm; bramka .81 **nie słyszała go wcale** w 5-minutowym zrzucie |
 
 **W panelu WWW urządzenia** (np. `http://192.168.1.61`):
 1. Components → przy „Bluetooth (BTHome) devices” kliknąć **„+”**. Urządzenie przez około 30 s szuka urządzeń BTHome.

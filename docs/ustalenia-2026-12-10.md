@@ -86,3 +86,13 @@ Konfiguracje: 2 brokery (`mqtt_broker` z LWT rekuperatora, `mqtt_monitor`), serw
 - **Drugi eksport bramek BLU** zrobiła jeszcze stara wersja skryptu (bez stronicowania i bez harmonogramów). Treść jest taka sama jak w pierwszym, więc nie trafił do repo. Skrypt wypisuje teraz na starcie „zbierz-shelly v2”, żeby było widać, która wersja działa.
 - **Harmonogramy głowic** (z dokumentacji Shelly): do 10 reguł w głowicy, `Trv.ListScheduleRules` i pokrewne przez `BluTrv.Call`. Szczegóły w `ogrzewanie-projekt.md` §3.
 - **BTHome:** czujnik można dodać tylko do urządzenia Shelly Gen3 albo Pro. Lista urządzeń, zasięg i instrukcja: `siec-i-bluetooth.md` §3.4.
+
+## 7. Wieczór 10.12: flowy, czujniki BTHome, nowy DHCP
+
+- **Flowy w repo:** `nodered/salon-oswietlenie-v1.json` (do wdrożenia), `nodered/airpack4.json` (wdrożona wersja, wyciągnięta z eksportu). Przesłany `flows_airpack4_v8_step2.json` to wersja pośrednia (157 węzłów, bez funkcji specjalnych, progów bypassu i otwartych okien), więc trafił tylko do `exports/`. `global_state_shelly.json` jest już wdrożony (zakładka Global state, ale na brokerze `mqtt_monitor`).
+- **Kto czyta `deviceStates`:** tabela w starym dashboardzie oraz zakładki „Bawialnia” i „SM lampka dół” (tylko lampy Zigbee). Część Shelly czyta wyłącznie tabela, więc subskrypcję `shelly/#` można usunąć bez skutków dla automatyki.
+- **Czujniki BTHome:** sypialnia i sypialnia mała → .61, bawialnia → .77. Propozycja zapasowych: `siec-i-bluetooth.md` §3.4.
+- **DHCP (23:03):** bramka rekuperatora jest teraz pod **.60** (była .225). Nadal dynamiczne: .37, .84, .103, .165, .173, DS220 (.22). Rezerwacja .9 usunięta, EMS-ESP stałe.
+- **Eksport .81** znów ze starej wersji skryptu (8 z 37 komponentów). Przyczyna: zmiany są na gałęzi `claude/dreamy-noether-4jxodb`, nie na `main`.
+- **Supabase** nie jest postawione: tabela `logs` trafi do własnej bazy (plan D5).
+

@@ -21,9 +21,10 @@ Dokumentacja, plan i konfiguracje automatyki domu: Zigbee2MQTT, Node-RED, Home A
 docs/       opisy, plan, projekty
 exports/    surowe eksporty z systemów, katalog na każdą datę (bez sekretów)
 tools/      skrypty do zbierania eksportów (uruchamiane w sieci domowej)
+nodered/    flowy Node-RED, jedna zakładka na plik (opis w nodered/README.md)
 ```
 
-Docelowo dojdą katalogi z konfiguracją jako kodem (`nodered/`, `zigbee2mqtt/`, `homeassistant/`, `ems-esp/`).
+Docelowo dojdą katalogi z konfiguracją jako kodem (`zigbee2mqtt/`, `homeassistant/`, `ems-esp/`).
 
 ## Zasada: żadnych sekretów w repo
 

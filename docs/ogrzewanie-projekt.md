@@ -19,7 +19,7 @@ Status: **projekt**. Nic jeszcze nie jest wdrożone. Decyzje D1–D4 podjęte 10
 
 | Grzejnik | Bramka BLU | Komponent | Zewnętrzny czujnik | Bateria |
 |---|---|---|---|---|
-| łazienka dół | `sterownik-rekuperator-bluetooth` (.225) | blutrv:200 | Shelly BLU H&T (bthomesensor:206) | 62% |
+| łazienka dół | `sterownik-rekuperator-bluetooth` (.60) | blutrv:200 | Shelly BLU H&T (bthomesensor:206) | 62% |
 | łazienka góra | `sterownik-antresola-bluetooth` (.81) | blutrv:202 | bthomesensor:216 | 76% |
 | biuro (antresola) lewy | `sterownik-antresola-bluetooth` (.81) | blutrv:201 | **brak** (reguluje według czujnika przy grzejniku) | 100% |
 | biuro (antresola) prawy | `sterownik-antresola-bluetooth` (.81) | blutrv:200 | bthomesensor:210 | **25%** |
@@ -36,6 +36,8 @@ Node-RED tylko subskrybuje te 4 tematy. RPC po MQTT jest potrzebne wyłącznie d
 **Czujniki pokojowe (Bluetooth, BTHome):** sypialnia, sypialnia mała, bawialnia, salon, łazienka dół (termometry Xiaomi z pvvx) oraz trzy Shelly BLU H&T przy głowicach (biuro, łazienki). Termometry Xiaomi widzi dziś tylko HA (dekoduje je u siebie ze skanerów BT). Żeby trafiły do Node-RED, trzeba je **sparować z bramką BLU jako urządzenia BTHome**; bramka opublikuje gotowe wartości na `status/bthomesensor:<id>`. Plan B, gdyby bramka ich nie przyjęła albo nie miała zasięgu: skrypt BLE na najbliższym urządzeniu Shelly, który publikuje tylko te czujniki.
 
 - **Średnia HC2 (potwierdzone 10.12): sypialnia, sypialnia mała, bawialnia.** Czujnik w bawialni ma 32% baterii.
+- **Stan 10.12 wieczorem:** czujniki sypialni i sypialni małej dodane jako BTHome do `oswietlenie-sypialnia-lampa` (.61), bawialni do `oswietlenie-salon-szyna` (.77). Zapasowo: sypialnia i sypialnia mała → .77, bawialnia → .81 (`siec-i-bluetooth.md` §3.4).
+- **Jak Node-RED czyta czujniki:** subskrypcja `shelly/+/status/bthomesensor:+`. Numer komponentu na każdym urządzeniu jest inny, więc przy starcie (i co godzinę) Node-RED pobiera przez RPC po MQTT konfigurację komponentów (`Shelly.GetComponents`, pole `addr` i `obj_id`) i mapuje każdy `bthomesensor` na adres MAC czujnika. Ten sam czujnik podpięty do dwóch urządzeń daje dwa źródła: liczy się najświeższy odczyt.
 - **Salon** (osobny termometr, nie RC310): diagnostyka. Porównanie z RC310 na ścianie kotłowni i z mocą suszarki pokaże, ile ściana zawyża odczyt. Ewentualnie później czwarty składnik średniej z małą wagą.
 - **Łazienka dół** (termometr Xiaomi obok Shelly H&T): podgląd i kontrola czujnika głowicy.
 - **AirGradient** (gabinet, sypialnia, salon, balkon): służą do CO₂ i pyłów (plan 2.15). Do ogrzewania tylko temperatura zewnętrzna z balkonu jako porównanie z czujnikiem kotła; temperatury wewnętrzne AirGradientów nie wchodzą do średniej (urządzenie samo się grzeje).
@@ -99,7 +101,7 @@ Shelly (odczyt harmonogramu) → Node-RED → encje w HA (podgląd)
 
 - Źródłem prawdy jest **harmonogram w Shelly**. Node-RED odczytuje go przy starcie, co godzinę i po każdej zmianie, więc zmiana zrobiona w aplikacji Shelly też będzie widoczna w HA.
 - Przy awarii Node-RED albo HA głowice dalej działają według harmonogramu. To jest fallback na poziomie urządzenia.
-- Gdzie dokładnie Shelly trzyma harmonogram głowicy? **W bramkach nie** (`Schedule.List` na obu bramkach jest pusty), więc najpewniej w samej głowicy. Od tego zależy, jakie wywołania RPC użyje Node-RED. Pierwszy eksport tego nie pokazał (stronicowanie listy komponentów), poprawiony skrypt pobiera reguły harmonogramu każdej głowicy: `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.225`.
+- Gdzie dokładnie Shelly trzyma harmonogram głowicy? **W bramkach nie** (`Schedule.List` na obu bramkach jest pusty), więc najpewniej w samej głowicy. Od tego zależy, jakie wywołania RPC użyje Node-RED. Pierwszy eksport tego nie pokazał (stronicowanie listy komponentów), poprawiony skrypt pobiera reguły harmonogramu każdej głowicy: `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.60`.
 - **Format harmonogramu** (dokumentacja Shelly BLU TRV): w głowicy jest do **10 reguł**. Każda ma `rule_id`, `enable`, `timespec` (cron z 6 polami: sekunda minuta godzina dzień miesiąc dzień_tygodnia, bez zer wiodących) i `target_C` (albo `pos`). Metody: `Trv.ListScheduleRules`, `Trv.AddScheduleRule`, `Trv.UpdateScheduleRule`, `Trv.RemoveScheduleRule`, wywoływane przez bramkę: `BluTrv.Call` z `{"id":<blutrv>,"method":"Trv.ListScheduleRules","params":{"id":0}}`. Odpowiedź idzie przez Bluetooth i może trwać do około minuty, więc Node-RED wysyła do bramki jedno wywołanie naraz i po każdym zapisie czyta reguły ponownie (potwierdzenie).
 - Edytor w HA: na start 10 „slotów” na głowicę z MQTT discovery (włączony, dni tygodnia, godzina, temperatura). Node-RED zamienia je na cron i z powrotem. W nowym HA (etap 4) własna karta z widokiem tygodnia.
 - Ręczna zmiana „do następnego punktu harmonogramu”: `TRV.SetTarget` przez bramkę, bez ruszania harmonogramu.
@@ -225,7 +227,7 @@ Kanał powiadomień do wyboru (`plan.md`, decyzja D8).
 | # | Co | Stan |
 |---|---|---|
 | 1 | Lista głowic i bramek | **jest** (punkt 0a) |
-| 2 | Eksport z bramek BLU: komponenty, harmonogramy głowic | pierwszy jest; ponowny poprawionym skryptem: `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.225` |
+| 2 | Eksport z bramek BLU: komponenty, harmonogramy głowic | pierwszy jest; ponowny poprawionym skryptem: `./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.60` |
 | 3 | Pokoje dla średniej HC2: sypialnia, sypialnia mała, bawialnia | **potwierdzone**; następny krok: test parowania czujników z bramką BLU |
 | 4 | Szkic wag i godzin profili | luźno, dopracujemy w trybie cienia |
 | 5 | Pompa HC1: model, bypass | pytanie |

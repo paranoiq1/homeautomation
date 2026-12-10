@@ -1,0 +1,329 @@
+[
+  {
+    "id": "a1b2c3d400000001",
+    "type": "tab",
+    "label": "Salon – oświetlenie",
+    "disabled": false,
+    "info": "Automatyka oświetlenia salonu v1 – niezależna od HA.\n\nNode-RED jest właścicielem stanu i logiki. HA tylko pokazuje i wysyła polecenia (MQTT Discovery, urządzenie \"Salon światło\").\nCała logika w węźle \"Salon – rdzeń\". Konfiguracja: sekcja CFG na początku kodu.\n\nWYMAGANIA\n1. settings.js:  contextStorage: { default: { module: \"memory\" }, persist: { module: \"localfilesystem\" } }\n2. Broker: birth i will na nodered/status (online / offline, retain, QoS 1).\n3. Shelly: włączone \"RPC status notifications over MQTT\" oraz \"Generic status update over MQTT\".\n4. Stary \"Flow 3\" wyłączony lub usunięty.\n\nTOPIKI\nsalon/swiatlo/state/<nazwa>  – stan (retained)\nsalon/swiatlo/set/<nazwa>    – polecenia: auto (ON/OFF), scene, target_lux, calibration (start/abort/restore)\nsalon/swiatlo/status         – dostępność modułu\n\nWYJŚCIA RDZENIA\n1 – MQTT, 2 – logi (format tabeli logs w Supabase), 3 – alerty (do podpięcia Telegram)",
+    "env": []
+  },
+  {
+    "id": "a1b2c3d400000006",
+    "type": "mqtt in",
+    "z": "a1b2c3d400000001",
+    "name": "Shelly – przycisk i statusy",
+    "topic": "shelly/oswietlenie-salon-szyna/events/rpc",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "aef2564a59ab60e2",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 80,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d400000007",
+    "type": "mqtt in",
+    "z": "a1b2c3d400000001",
+    "name": "Shelly – status lampy",
+    "topic": "shelly/oswietlenie-salon-szyna/status/light:0",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "aef2564a59ab60e2",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 130,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d400000008",
+    "type": "mqtt in",
+    "z": "a1b2c3d400000001",
+    "name": "Shelly – online",
+    "topic": "shelly/oswietlenie-salon-szyna/online",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "aef2564a59ab60e2",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 180,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d400000009",
+    "type": "mqtt in",
+    "z": "a1b2c3d400000001",
+    "name": "Shelly – odpowiedzi RPC",
+    "topic": "nodered-salon/rpc",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "aef2564a59ab60e2",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 230,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d40000000a",
+    "type": "mqtt in",
+    "z": "a1b2c3d400000001",
+    "name": "Czujnik lux (salon)",
+    "topic": "zigbee2mqtt/czujnik-salon-lux_indoor",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "aef2564a59ab60e2",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 280,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d40000000b",
+    "type": "mqtt in",
+    "z": "a1b2c3d400000001",
+    "name": "Czujnik lux 2 (ignorowany do dodania w CFG)",
+    "topic": "zigbee2mqtt/czujnik-salon-lux_outdoor",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "aef2564a59ab60e2",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 330,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d40000000c",
+    "type": "mqtt in",
+    "z": "a1b2c3d400000001",
+    "name": "Polecenia (HA i inne)",
+    "topic": "salon/swiatlo/set/#",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "aef2564a59ab60e2",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 380,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d40000000d",
+    "type": "mqtt in",
+    "z": "a1b2c3d400000001",
+    "name": "HA restart",
+    "topic": "homeassistant/status",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "aef2564a59ab60e2",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 220,
+    "y": 430,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d40000000e",
+    "type": "inject",
+    "z": "a1b2c3d400000001",
+    "name": "Start",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.5",
+    "topic": "__start",
+    "payload": "",
+    "payloadType": "date",
+    "x": 190,
+    "y": 500,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d40000000f",
+    "type": "inject",
+    "z": "a1b2c3d400000001",
+    "name": "Tick co 5 s",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "3",
+    "topic": "__tick",
+    "payload": "",
+    "payloadType": "date",
+    "x": 200,
+    "y": 550,
+    "wires": [
+      [
+        "a1b2c3d400000002"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d400000002",
+    "type": "function",
+    "z": "a1b2c3d400000001",
+    "name": "Salon – rdzeń",
+    "func": "// =====================================================================\n// SALON LIGHTING CORE  v1\n// One function node owns ALL state and logic. Every input (MQTT, ticks,\n// commands) enters here, so there are no races between nodes.\n// Outputs: [0] MQTT out (topic/payload/retain/qos from msg)\n//          [1] log records  (future: Supabase `logs` table)\n//          [2] alerts       (future: Telegram)\n// =====================================================================\n\n// ---------------------------------------------------------------- CONFIG\nconst CFG = {\n    STORE: 'persist',                       // localfilesystem store from settings.js\n    SHELLY: 'shelly/oswietlenie-salon-szyna',\n    RPC_SRC: 'nodered-salon',               // Shelly answers RPC on `${RPC_SRC}/rpc`\n    BASE: 'salon/swiatlo',\n    DISCOVERY: 'homeassistant',\n    NODE_ID: 'salon_swiatlo',\n    // Average of all listed sensors. Add 'zigbee2mqtt/czujnik-salon-lux_outdoor'\n    // once the second sensor is moved into the living room.\n    LUX_SENSORS: ['zigbee2mqtt/czujnik-salon-lux_indoor'],\n    LUX_MAX_AGE_MS: 2 * 3600 * 1000,        // older reading = sensor problem\n    LOOP_MS: 30000,                         // regulation interval\n    RESYNC_MS: 60000,                       // Light.GetStatus fallback poll\n    SETTLE_MS: 20000,                       // no correction this soon after a visible change\n    HYST_RATIO: 0.10,                       // deadband = 10% of target...\n    HYST_MIN_LUX: 3,                        // ...but never less than 3 lx\n    EXT_GRACE_MS: 5000,                     // status this soon after our command = echo, not manual change\n    STALE_STATUS_MS: 3000,                  // status contradicting a fresh command = stale, ignore\n    SCENES: { relax: 40, read: 90, work: 150, focus: 200, max: 450 },\n    SCENE_ORDER: ['relax', 'read', 'work', 'focus', 'max'],\n    DEFAULT_TARGET_LUX: 90,\n    TARGET_STEP: 5,\n    // Calibration\n    CAL_DARK_MS: 20000,                     // lamp off, wait, measure background\n    CAL_SETTLE_MS: 25000,                   // per step\n    CAL_MAX_BACKGROUND_LUX: 5,\n    CAL_BG_DRIFT_LUX: 3,                    // background at the end must match the start\n    CAL_MIN_WORKING_LUX: 2,                 // first level giving this much light = minimum\n    CAL_MIN_MAX_LUX: 50,                    // weaker result = bulbs not seen / failed run\n    CAL_PLATEAU_RATIO: 0.98,                // practical max = first level reaching 98% of max light\n    CAL_DROP_LUX: 5,                        // drop bigger than max(5 lx, 10%) = disturbed run\n    CAL_DROP_RATIO: 0.10,\n};\n\n// Initial table = Marcin's manual measurements, stored as percent -> lux.\nconst DEFAULT_TABLE = {\n    points: [[4,5],[6,10],[8,15],[10,20],[13,30],[16,40],[20,50],[24,60],[28,70],[33,80],\n             [38,90],[43,100],[48,120],[53,140],[58,160],[63,180],[68,200],[74,230],\n             [80,260],[86,300],[92,350],[97,400],[100,450]],\n    minPercent: 4, maxPercent: 100, maxLux: 450, background: 0,\n    date: null, source: 'manual measurements',\n};\nconst SCENE_OPTIONS = ['auto', ...CFG.SCENE_ORDER, 'manual'];\n\n// ---------------------------------------------------------------- STATE\nconst now = Date.now();\nconst OUT = { mqtt: [], log: [], alert: [] };\n\n// Persistent state (survives restarts)\nlet S = flow.get('salonState', CFG.STORE);\nif (!S || S.v !== 1) {\n    S = { v: 1, autoMode: true, scene: 'auto', targetLux: CFG.DEFAULT_TARGET_LUX,\n          table: DEFAULT_TABLE, tableBackup: null, lux: {}, lastCal: null };\n}\nif (!S.lux) S.lux = {};\n\n// Runtime state (rebuilt on every start)\nfunction freshRt(old) {\n    return {\n        lamp: (old && old.lamp) || { known: false, on: undefined, brightness: undefined, changedTs: 0 },\n        shellyOnline: old ? old.shellyOnline : undefined,\n        lastCmd: {}, rpcId: (old && old.rpcId) || 0, statusReqId: null,\n        lastLoopTs: 0, lastResyncTs: 0, lastEvTs: {},\n        luxProblem: undefined, pubCache: {}, logs: (old && old.logs) || [],\n        cal: { active: false },\n    };\n}\nlet rt = context.get('rt');\nif (!rt) rt = freshRt(null);\n\n// ---------------------------------------------------------------- HELPERS\nconst T = () => S.table;\nconst clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));\nconst r1 = v => Math.round(v * 10) / 10;\n\nfunction pub(topic, payload, retain, qos) {\n    OUT.mqtt.push({ topic, payload, retain: !!retain, qos: qos === undefined ? 0 : qos });\n}\n// Publish a state topic only when the value changed (retained).\nfunction state(key, value, force) {\n    const v = typeof value === 'object' ? JSON.stringify(value) : String(value);\n    if (!force && rt.pubCache[key] === v) return;\n    rt.pubCache[key] = v;\n    pub(`${CFG.BASE}/state/${key}`, v, true, 1);\n}\nfunction fmtTime() {\n    try {\n        return new Date(now).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw', hour12: false });\n    } catch (e) { return new Date(now).toISOString(); }\n}\n// level: debug (log output only) | info | warn (also shown in HA \"last event\")\nfunction log(text, level) {\n    level = level || 'info';\n    OUT.log.push({ topic: 'salon_swiatlo/log',\n        payload: { timestamp: new Date(now).toISOString(), source: 'salon_swiatlo', level, message: text } });\n    if (level === 'debug') return;\n    const line = `${fmtTime()} ${text}`;\n    rt.logs.unshift(line);\n    rt.logs = rt.logs.slice(0, 30);\n    state('last_event', line.slice(0, 250), true);\n}\nfunction alert(text) {\n    OUT.alert.push({ topic: 'salon_swiatlo/alert', payload: text });\n    log(text, 'warn');\n}\n\n// ---------------------------------------------------------------- TABLE MATH\n// Light produced by the lamp alone at a given level.\nfunction luxForPercent(p) {\n    const pts = T().points;\n    if (p <= 0) return 0;\n    if (p <= pts[0][0]) return pts[0][1] * p / pts[0][0];\n    for (let i = 1; i < pts.length; i++) {\n        const a = pts[i - 1], b = pts[i];\n        if (p <= b[0]) return a[1] + (p - a[0]) * (b[1] - a[1]) / (b[0] - a[0]);\n    }\n    return pts[pts.length - 1][1];\n}\n// Lowest level that gives at least `lux` from the lamp alone.\nfunction percentForLux(lux) {\n    const t = T(), pts = t.points;\n    const minP = t.minPercent, maxP = t.maxPercent;\n    if (lux <= luxForPercent(minP)) return minP;\n    if (lux >= t.maxLux * CFG.CAL_PLATEAU_RATIO) return maxP;\n    for (let i = 1; i < pts.length; i++) {\n        const a = pts[i - 1], b = pts[i];\n        if (b[1] >= lux && a[1] < lux) {      // first segment that reaches it -> lowest level\n            const p = a[0] + (lux - a[1]) * (b[0] - a[0]) / (b[1] - a[1]);\n            return clamp(Math.round(p), minP, maxP);\n        }\n    }\n    return maxP;\n}\nfunction maxTargetLux() {\n    return Math.max(CFG.TARGET_STEP, Math.floor(T().maxLux / CFG.TARGET_STEP) * CFG.TARGET_STEP);\n}\n\n// ---------------------------------------------------------------- LUX\nfunction currentLux() {\n    const vals = CFG.LUX_SENSORS.map(t => S.lux[t])\n        .filter(r => r && now - r.ts <= CFG.LUX_MAX_AGE_MS).map(r => r.v);\n    if (!vals.length) return null;\n    return vals.reduce((a, b) => a + b, 0) / vals.length;\n}\nfunction latestLux() {                       // calibration: newest value regardless of age\n    const vals = CFG.LUX_SENSORS.map(t => S.lux[t]).filter(Boolean).map(r => r.v);\n    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;\n}\nfunction checkLuxProblem() {\n    const problem = currentLux() === null;\n    if (problem !== rt.luxProblem) {\n        const first = rt.luxProblem === undefined;\n        rt.luxProblem = problem;\n        state('lux_problem', problem ? 'ON' : 'OFF');\n        if (!first || problem) {\n            if (problem) alert('Czujnik lux milczy ponad 2 h – automatyka wstrzymana');\n            else log('Czujnik lux znów nadaje – automatyka wznowiona');\n        }\n    }\n}\n\n// ---------------------------------------------------------------- SHELLY\nfunction rpc(method, params) {\n    rt.rpcId = (rt.rpcId % 1000000) + 1;\n    pub(`${CFG.SHELLY}/rpc`, { id: rt.rpcId, src: CFG.RPC_SRC, method, params }, false, 1);\n    return rt.rpcId;\n}\nfunction requestStatus() {\n    if (rt.shellyOnline === false) return;\n    rt.statusReqId = rpc('Light.GetStatus', { id: 0 });\n    rt.lastResyncTs = now;\n}\n// Every lamp command goes through here. Our view of the lamp is updated\n// optimistically; Shelly's status echo then just confirms it.\nfunction lightSet(params) {\n    const p = Object.assign({ id: 0 }, params);\n    const lamp = rt.lamp;\n    if (p.brightness !== undefined) {\n        p.brightness = clamp(Math.round(p.brightness), 1, 100);\n        if (lamp.on && p.brightness !== lamp.brightness) lamp.changedTs = now;\n        lamp.brightness = p.brightness;\n        rt.lastCmd.brightness = p.brightness;\n        rt.lastCmd.ts = now;\n    }\n    if (p.on !== undefined) {\n        if (lamp.on !== p.on) lamp.changedTs = now;\n        lamp.on = p.on;\n        rt.lastCmd.on = p.on;\n        rt.lastCmd.onTs = now;\n    }\n    rpc('Light.Set', p);\n}\n\nfunction onLightStatus(st) {\n    if (!st || typeof st !== 'object') return;\n    const lamp = rt.lamp, wasKnown = lamp.known;\n\n    if (typeof st.output === 'boolean' && st.output !== lamp.on) {\n        const freshCmd = rt.lastCmd.onTs && now - rt.lastCmd.onTs < CFG.STALE_STATUS_MS;\n        if (wasKnown && freshCmd && st.output !== rt.lastCmd.on) {\n            // stale status sent before our command was processed – ignore\n        } else {\n            lamp.on = st.output;\n            if (wasKnown) {\n                lamp.changedTs = now;\n                onExternalOnOff(st.output);\n            }\n        }\n    }\n    if (typeof st.brightness === 'number') {\n        const b = Math.round(st.brightness);\n        const recent = rt.lastCmd.ts && now - rt.lastCmd.ts < CFG.EXT_GRACE_MS;\n        if (!wasKnown || lamp.brightness === undefined) {\n            lamp.brightness = b;\n        } else if (Math.abs(b - lamp.brightness) > 1) {\n            if (recent && Math.abs(b - rt.lastCmd.brightness) > 1) {\n                // stale status from before our command – ignore\n            } else if (!recent) {\n                lamp.brightness = b;\n                if (lamp.on) { lamp.changedTs = now; onExternalBrightness(b); }\n            }\n        } else {\n            lamp.brightness = b;\n        }\n    }\n    lamp.known = typeof lamp.on === 'boolean' && typeof lamp.brightness === 'number';\n    if (lamp.known && !wasKnown) log(`Stan lampy: ${lamp.on ? 'włączona' : 'wyłączona'}, ${lamp.brightness}%`, 'debug');\n}\n\n// Lamp switched on/off by someone else (Button 1, Shelly app, HA Shelly entity).\nfunction onExternalOnOff(on) {\n    if (rt.cal.active) return calAbort(on ? 'lampę włączono ręcznie' : 'lampę wyłączono ręcznie');\n    if (on) { log('Lampa włączona', 'debug'); return; }\n    if (!S.autoMode) enableAuto('wyłączenie światła');\n    else rt.lastLoopTs = 0;                  // recompute the off-level right away\n}\n// Brightness changed by someone else while the lamp is on.\nfunction onExternalBrightness(b) {\n    if (rt.cal.active) return calAbort('ręczna zmiana jasności');\n    if (S.autoMode || S.scene !== 'manual') {\n        S.autoMode = false; S.scene = 'manual';\n        publishMode();\n        log(`Ręczna zmiana jasności na ${b}% – automatyka wyłączona`);\n    }\n}\n\nfunction onShellyOnline(v) {\n    const online = v === true || v === 'true' || v === 'online';\n    if (online === rt.shellyOnline) return;\n    const first = rt.shellyOnline === undefined;\n    rt.shellyOnline = online;\n    state('shelly_online', online ? 'ON' : 'OFF');\n    if (online) {\n        if (!first) log('Shelly znów online');\n        requestStatus();\n        rt.lastLoopTs = 0;\n    } else {\n        rt.lamp.known = false;\n        if (rt.cal.active) { rt.cal = { active: false }; publishCal('Przerwana: Shelly offline'); }\n        alert('Shelly offline – automatyka wstrzymana (przycisk fizyczny działa)');\n    }\n}\n\n// ---------------------------------------------------------------- MODES\nfunction publishMode() {\n    state('auto', S.autoMode ? 'ON' : 'OFF');\n    state('scene', S.scene);\n}\n// Computes what auto would set right now (works with lamp on or off).\nfunction autoCompute() {\n    const lux = currentLux(), lamp = rt.lamp;\n    if (lux === null || !lamp.known) return null;\n    const ambient = lamp.on ? Math.max(0, lux - luxForPercent(lamp.brightness)) : lux;\n    const missing = S.targetLux - ambient;\n    const percent = missing > 0 ? percentForLux(missing) : T().minPercent;\n    state('ambient_lux', Math.round(ambient));\n    state('auto_percent', percent);\n    return { lux, ambient, percent };\n}\nfunction enableAuto(reason) {\n    S.autoMode = true; S.scene = 'auto';\n    publishMode();\n    log(`Tryb auto włączony (${reason})`);\n    applyAutoNow();\n}\nfunction disableAuto(reason) {\n    S.autoMode = false; S.scene = 'manual';\n    publishMode();\n    log(`Tryb auto wyłączony (${reason})`);\n}\n// Entering auto: jump straight to the computed level (agreed: jumps are fine).\nfunction applyAutoNow() {\n    rt.lastLoopTs = now;\n    if (rt.shellyOnline === false) return;\n    const c = autoCompute();\n    if (!c) { rt.lastLoopTs = 0; return; }\n    if (c.percent !== rt.lamp.brightness) {\n        lightSet({ brightness: c.percent });\n        log(`Auto: ustawiam ${c.percent}% (cel ${S.targetLux} lx, dzienne ${Math.round(c.ambient)} lx)`, 'debug');\n    }\n}\nfunction applyScene(name, reason) {\n    const p = percentForLux(CFG.SCENES[name]);\n    S.autoMode = false; S.scene = name;\n    publishMode();\n    lightSet({ on: true, brightness: p });\n    log(`Scena ${name} (${CFG.SCENES[name]} lx → ${p}%) – ${reason}`);\n}\n\n// ---------------------------------------------------------------- REGULATION\nfunction regulate() {\n    const lamp = rt.lamp;\n    if (!lamp.known) return;\n    const c = autoCompute();\n    if (!c) return;\n    if (!S.autoMode || rt.shellyOnline === false) return;   // compute always, write only in auto\n\n    if (!lamp.on) {\n        // Lamp off: full recalculation, invisible to the user.\n        if (c.percent !== lamp.brightness) {\n            lightSet({ brightness: c.percent });\n            log(`Auto (zgaszona): poziom startowy ${c.percent}% (dzienne ${Math.round(c.ambient)} lx)`, 'debug');\n        }\n        return;\n    }\n    // Lamp on: gentle ±1% correction, only outside the deadband, after settling.\n    if (now - lamp.changedTs < CFG.SETTLE_MS) return;\n    const hyst = Math.max(CFG.HYST_MIN_LUX, S.targetLux * CFG.HYST_RATIO);\n    const dev = c.lux - S.targetLux;\n    if (Math.abs(dev) <= hyst) return;\n    const prev = lamp.brightness;\n    const next = clamp(prev + (dev < 0 ? 1 : -1), T().minPercent, T().maxPercent);\n    if (next !== prev) {\n        lightSet({ brightness: next });\n        log(`Auto: ${prev}% → ${next}% (${r1(c.lux)} lx, cel ${S.targetLux})`, 'debug');\n    }\n}\n\n// ---------------------------------------------------------------- BUTTON (input:1)\nfunction isDuplicate(ev) {\n    const key = ev.component;\n    const last = rt.lastEvTs[key];\n    if (typeof ev.ts === 'number') {\n        if (last && last.ts === ev.ts) return true;\n        rt.lastEvTs[key] = { ts: ev.ts, at: now };\n        return false;\n    }\n    if (last && now - last.at < 500) return true;\n    rt.lastEvTs[key] = { ts: null, at: now };\n    return false;\n}\nfunction onShellyRpcEvent(m) {\n    if (!m || typeof m !== 'object') return;\n    if (m.method === 'NotifyStatus' || m.method === 'NotifyFullStatus') {\n        const st = m.params && m.params['light:0'];\n        if (st) onLightStatus(st);\n        return;\n    }\n    if (m.method !== 'NotifyEvent') return;\n    const events = (m.params && m.params.events) || [];\n    for (const ev of events) {\n        if (ev.component !== 'input:1') continue;\n        if (!['single_push', 'double_push', 'long_push'].includes(ev.event)) continue;\n        if (isDuplicate(ev)) continue;\n        if (rt.cal.active) { calAbort('naciśnięto przycisk scen'); continue; }\n        if (ev.event === 'single_push') {\n            const i = CFG.SCENE_ORDER.indexOf(S.scene);\n            const next = i < 0 ? CFG.SCENE_ORDER[0] : CFG.SCENE_ORDER[(i + 1) % CFG.SCENE_ORDER.length];\n            applyScene(next, 'przycisk');\n        } else if (ev.event === 'double_push') {\n            S.autoMode = false; S.scene = 'manual';\n            publishMode();\n            lightSet({ on: true, brightness: 100 });\n            // TODO: LED RGB+CCT strips – white, max brightness\n            log('Pełne światło 100% (podwójne naciśnięcie)');\n        } else {\n            enableAuto('długie naciśnięcie');\n        }\n    }\n}\n\n// ---------------------------------------------------------------- COMMANDS\nfunction onCommand(key, raw) {\n    const val = String(raw).trim();\n    if (key === 'calibration') {\n        if (val === 'start') return calStart();\n        if (val === 'abort') return rt.cal.active ? calAbort('przerwana na żądanie') : null;\n        if (val === 'restore') return calRestorePrevious();\n        return;\n    }\n    if (rt.cal.active) return calAbort(`zmiana z HA (${key})`);   // any interaction aborts calibration\n\n    if (key === 'auto') {\n        if (val === 'ON' && !S.autoMode) enableAuto('HA');\n        else if (val === 'OFF' && S.autoMode) disableAuto('HA');\n        else publishMode();\n    } else if (key === 'scene') {\n        if (!SCENE_OPTIONS.includes(val)) return;\n        if (val === 'auto') { if (!S.autoMode) enableAuto('HA'); else publishMode(); }\n        else if (val === 'manual') { if (S.autoMode) disableAuto('HA'); else { S.scene = 'manual'; publishMode(); } }\n        else applyScene(val, 'HA');\n    } else if (key === 'target_lux') {\n        const n = parseFloat(val);\n        if (!isFinite(n)) return;\n        const t = clamp(Math.round(n / CFG.TARGET_STEP) * CFG.TARGET_STEP, CFG.TARGET_STEP, maxTargetLux());\n        S.targetLux = t;\n        state('target_lux', t);\n        log(`Cel auto: ${t} lx`);\n        rt.lastLoopTs = 0;\n    }\n}\n\n// ---------------------------------------------------------------- CALIBRATION\nfunction publishCal(status) {\n    if (status) { S.lastCal = status; state('calibration', status.slice(0, 250), true); }\n    const t = T();\n    state('calibration_attrs', {\n        status: S.lastCal, source: t.source, date: t.date,\n        min_percent: t.minPercent, max_percent: t.maxPercent, max_lux: t.maxLux,\n        background_lux: t.background, backup_available: !!S.tableBackup,\n        points: t.points.map(p => `${p[0]}%=${p[1]}lx`).join(' '),\n    });\n}\nfunction calStart() {\n    if (rt.cal.active) return log('Kalibracja już trwa');\n    if (rt.shellyOnline === false || !rt.lamp.known) return calFail('Shelly niedostępny lub nieznany stan lampy');\n    if (currentLux() === null) return calFail('brak aktualnego odczytu z czujnika lux');\n    const steps = [1];\n    for (let p = 2; p <= 100; p += 2) steps.push(p);\n    rt.cal = { active: true, phase: 'dark', idx: 0, steps, points: [], phaseTs: now,\n               saved: { on: rt.lamp.on, brightness: rt.lamp.brightness } };\n    lightSet({ on: false });\n    publishCal('Trwa: gaszę lampę i mierzę tło');\n    log('Kalibracja: start (ok. 22 min, w pomieszczeniu musi być ciemno)');\n}\nfunction calFail(reason) {\n    publishCal(`Nie wystartowała: ${reason}`);\n    log(`Kalibracja nie wystartowała: ${reason}`, 'warn');\n}\nfunction calRestoreLamp() {\n    const s = rt.cal.saved;\n    rt.cal = { active: false };\n    if (s && rt.shellyOnline !== false) lightSet({ on: s.on, brightness: s.brightness });\n    rt.lastLoopTs = 0;\n}\nfunction calAbort(reason) {\n    if (!rt.cal.active) return;\n    calRestoreLamp();\n    publishCal(`Przerwana: ${reason}`);\n    log(`Kalibracja przerwana: ${reason}`, 'warn');\n}\nfunction calTick() {\n    const c = rt.cal;\n    if (c.phase === 'dark') {\n        if (now - c.phaseTs < CFG.CAL_DARK_MS) return;\n        const bg = latestLux();\n        if (bg === null || bg > CFG.CAL_MAX_BACKGROUND_LUX)\n            return calAbort(`za jasno – tło ${bg === null ? '?' : r1(bg)} lx, wymagane ≤ ${CFG.CAL_MAX_BACKGROUND_LUX} lx`);\n        c.background = bg;\n        c.phase = 'step'; c.idx = 0; c.phaseTs = now;\n        lightSet({ on: true, brightness: c.steps[0] });\n        publishCal(`Trwa: krok 1/${c.steps.length} (${c.steps[0]}%)`);\n        return;\n    }\n    if (c.phase === 'step') {\n        if (now - c.phaseTs < CFG.CAL_SETTLE_MS) return;\n        const v = latestLux();\n        c.points.push([c.steps[c.idx], r1(Math.max(0, (v === null ? 0 : v) - c.background))]);\n        c.idx++;\n        c.phaseTs = now;\n        if (c.idx >= c.steps.length) {\n            // Final check: lamp off again, background must match the start.\n            c.phase = 'verify';\n            lightSet({ on: false });\n            publishCal('Trwa: końcowy pomiar tła');\n            return;\n        }\n        lightSet({ brightness: c.steps[c.idx] });\n        publishCal(`Trwa: krok ${c.idx + 1}/${c.steps.length} (${c.steps[c.idx]}%)`);\n        return;\n    }\n    if (c.phase === 'verify') {\n        if (now - c.phaseTs < CFG.CAL_DARK_MS) return;\n        const bg2 = latestLux();\n        if (bg2 === null || Math.abs(bg2 - c.background) > CFG.CAL_BG_DRIFT_LUX) {\n            calRestoreLamp();\n            publishCal(`Odrzucona: tło zmieniło się w trakcie (${r1(c.background)} → ${bg2 === null ? '?' : r1(bg2)} lx) – inne światło lub świt`);\n            return log('Kalibracja odrzucona: zmiana światła w pomieszczeniu w trakcie pomiaru', 'warn');\n        }\n        calFinish();\n    }\n}\nfunction calFinish() {\n    const c = rt.cal;\n    // 1. Smooth noise (no point may be darker than an earlier one); reject big drops.\n    const pts = [];\n    let runMax = 0;\n    for (const [p, lux] of c.points) {\n        const tol = Math.max(CFG.CAL_DROP_LUX, runMax * CFG.CAL_DROP_RATIO);\n        if (lux < runMax - tol) {\n            calRestoreLamp();\n            publishCal(`Odrzucona: spadek światła przy ${p}% (${lux} lx po ${runMax} lx) – zakłócony pomiar`);\n            return log('Kalibracja odrzucona: zakłócony pomiar, zostaje poprzednia tabela', 'warn');\n        }\n        runMax = Math.max(runMax, lux);\n        pts.push([p, runMax]);\n    }\n    const maxLux = runMax;\n    if (maxLux < CFG.CAL_MIN_MAX_LUX) {\n        calRestoreLamp();\n        publishCal(`Odrzucona: maksimum tylko ${maxLux} lx (wymagane ≥ ${CFG.CAL_MIN_MAX_LUX})`);\n        return log('Kalibracja odrzucona: czujnik nie widzi lampy?', 'warn');\n    }\n    // 2. Working minimum and practical maximum.\n    const minRow = pts.find(r => r[1] >= CFG.CAL_MIN_WORKING_LUX) || pts[0];\n    const maxRow = pts.find(r => r[1] >= maxLux * CFG.CAL_PLATEAU_RATIO) || pts[pts.length - 1];\n    // 3. Swap tables, keep the previous one as backup.\n    S.tableBackup = S.table;\n    S.table = { points: pts, minPercent: minRow[0], maxPercent: maxRow[0], maxLux,\n                background: r1(c.background), date: new Date(now).toISOString(), source: 'calibration' };\n    if (S.targetLux > maxTargetLux()) { S.targetLux = maxTargetLux(); state('target_lux', S.targetLux); }\n    calRestoreLamp();\n    publishDiscovery();                      // target_lux max follows the new table\n    publishCal(`OK ${fmtTime()}: zakres ${minRow[0]}–${maxRow[0]}%, max ${Math.round(maxLux)} lx`);\n    log(`Kalibracja zakończona: ${minRow[0]}–${maxRow[0]}%, max ${Math.round(maxLux)} lx`);\n}\nfunction calRestorePrevious() {\n    if (rt.cal.active) return log('Najpierw przerwij trwającą kalibrację');\n    if (!S.tableBackup) return log('Brak poprzedniej tabeli do przywrócenia');\n    const cur = S.table;\n    S.table = S.tableBackup; S.tableBackup = cur;\n    if (S.targetLux > maxTargetLux()) { S.targetLux = maxTargetLux(); state('target_lux', S.targetLux); }\n    publishDiscovery();\n    publishCal(`Przywrócono poprzednią tabelę (${S.table.source}${S.table.date ? ', ' + S.table.date.slice(0, 10) : ''})`);\n    log('Przywrócono poprzednią tabelę kalibracji');\n    rt.lastLoopTs = 0;\n}\n\n// ---------------------------------------------------------------- HA DISCOVERY\nfunction publishDiscovery() {\n    const dev = { identifiers: [CFG.NODE_ID + '_nodered'], name: 'Salon światło',\n                  manufacturer: 'Node-RED', model: 'Automatyka oświetlenia salonu', sw_version: 'v1' };\n    const avail = { availability: [{ topic: 'nodered/status' }, { topic: `${CFG.BASE}/status` }],\n                    availability_mode: 'all' };\n    const st = k => `${CFG.BASE}/state/${k}`, cmd = k => `${CFG.BASE}/set/${k}`;\n    const E = [\n        ['switch', 'auto', { name: 'Tryb automatyczny', icon: 'mdi:brightness-auto',\n            state_topic: st('auto'), command_topic: cmd('auto'), retain: false }],\n        ['select', 'scene', { name: 'Scena', icon: 'mdi:palette',\n            state_topic: st('scene'), command_topic: cmd('scene'), options: SCENE_OPTIONS, retain: false }],\n        ['number', 'target_lux', { name: 'Cel lux (tryb auto)', icon: 'mdi:target',\n            state_topic: st('target_lux'), command_topic: cmd('target_lux'),\n            min: CFG.TARGET_STEP, max: maxTargetLux(), step: CFG.TARGET_STEP,\n            unit_of_measurement: 'lx', mode: 'slider', retain: false }],\n        ['sensor', 'lux', { name: 'Natężenie światła', device_class: 'illuminance',\n            unit_of_measurement: 'lx', state_class: 'measurement', state_topic: st('lux') }],\n        ['sensor', 'ambient_lux', { name: 'Światło dzienne (szacunek)', icon: 'mdi:weather-sunset',\n            unit_of_measurement: 'lx', state_class: 'measurement', state_topic: st('ambient_lux') }],\n        ['sensor', 'auto_percent', { name: 'Jasność wyliczona przez automatykę', icon: 'mdi:brightness-percent',\n            unit_of_measurement: '%', state_topic: st('auto_percent') }],\n        ['sensor', 'last_event', { name: 'Ostatnie zdarzenie', icon: 'mdi:history', state_topic: st('last_event') }],\n        ['binary_sensor', 'shelly_online', { name: 'Shelly połączenie', device_class: 'connectivity',\n            state_topic: st('shelly_online'), payload_on: 'ON', payload_off: 'OFF' }],\n        ['binary_sensor', 'lux_problem', { name: 'Czujnik lux – brak danych', device_class: 'problem',\n            state_topic: st('lux_problem'), payload_on: 'ON', payload_off: 'OFF' }],\n        ['sensor', 'calibration', { name: 'Kalibracja', icon: 'mdi:tune-vertical',\n            state_topic: st('calibration'), json_attributes_topic: st('calibration_attrs') }],\n        ['button', 'cal_start', { name: 'Kalibracja – start', icon: 'mdi:play',\n            command_topic: cmd('calibration'), payload_press: 'start', entity_category: 'config' }],\n        ['button', 'cal_abort', { name: 'Kalibracja – przerwij', icon: 'mdi:stop',\n            command_topic: cmd('calibration'), payload_press: 'abort', entity_category: 'config' }],\n        ['button', 'cal_restore', { name: 'Kalibracja – przywróć poprzednią', icon: 'mdi:undo',\n            command_topic: cmd('calibration'), payload_press: 'restore', entity_category: 'config' }],\n    ];\n    for (const [comp, key, cfg] of E) {\n        const payload = Object.assign({ unique_id: `${CFG.NODE_ID}_${key}`, device: dev }, avail, cfg);\n        pub(`${CFG.DISCOVERY}/${comp}/${CFG.NODE_ID}/${key}/config`, JSON.stringify(payload), true, 1);\n    }\n}\nfunction publishAllStates() {\n    state('auto', S.autoMode ? 'ON' : 'OFF', true);\n    state('scene', S.scene, true);\n    state('target_lux', S.targetLux, true);\n    const lux = currentLux();\n    if (lux !== null) state('lux', Math.round(lux), true);\n    if (rt.shellyOnline !== undefined) state('shelly_online', rt.shellyOnline ? 'ON' : 'OFF', true);\n    if (rt.luxProblem !== undefined) state('lux_problem', rt.luxProblem ? 'ON' : 'OFF', true);\n    if (rt.logs[0]) state('last_event', rt.logs[0].slice(0, 250), true);\n    publishCal(S.lastCal || 'Brak kalibracji – tabela z pomiarów ręcznych');\n}\n\n// ---------------------------------------------------------------- DISPATCH\nconst topic = msg.topic || '';\nconst P = msg.payload;\n\nif (topic === '__start') {\n    rt = freshRt(rt);\n    pub(`${CFG.BASE}/status`, 'online', true, 1);\n    publishDiscovery();\n    publishAllStates();\n    requestStatus();\n    log(`Start automatyki (tryb ${S.autoMode ? 'auto' : S.scene}, cel ${S.targetLux} lx)`, 'debug');\n} else if (topic === '__tick') {\n    checkLuxProblem();\n    if (!rt.lamp.known || now - rt.lastResyncTs >= CFG.RESYNC_MS) requestStatus();\n    if (rt.cal.active) calTick();\n    else if (now - rt.lastLoopTs >= CFG.LOOP_MS) { rt.lastLoopTs = now; regulate(); }\n} else if (topic === `${CFG.SHELLY}/events/rpc`) {\n    onShellyRpcEvent(P);\n} else if (topic === `${CFG.SHELLY}/status/light:0`) {\n    onLightStatus(P);\n} else if (topic === `${CFG.SHELLY}/online`) {\n    onShellyOnline(P);\n} else if (topic === `${CFG.RPC_SRC}/rpc`) {\n    if (P && P.error) log(`Shelly odrzucił komendę: ${P.error.message || JSON.stringify(P.error)}`, 'warn');\n    else if (P && P.id === rt.statusReqId && P.result) onLightStatus(P.result);\n} else if (CFG.LUX_SENSORS.includes(topic)) {\n    const v = Number(P && (P.illuminance !== undefined ? P.illuminance : P.illuminance_lux));\n    if (isFinite(v) && v >= 0) {\n        S.lux[topic] = { v, ts: now };\n        const lux = currentLux();\n        if (lux !== null) state('lux', Math.round(lux));\n        checkLuxProblem();\n    }\n} else if (topic.startsWith(`${CFG.BASE}/set/`)) {\n    onCommand(topic.slice(`${CFG.BASE}/set/`.length), P);\n} else if (topic === 'homeassistant/status') {\n    if (String(P) === 'online') { publishDiscovery(); publishAllStates(); }\n}\n\n// ---------------------------------------------------------------- SAVE + SEND\nflow.set('salonState', S, CFG.STORE);\ncontext.set('rt', rt);\n\nconst lamp = rt.lamp;\nnode.status({\n    fill: rt.cal.active ? 'blue' : rt.shellyOnline === false || rt.luxProblem ? 'red' : S.autoMode ? 'green' : 'yellow',\n    shape: lamp.on ? 'dot' : 'ring',\n    text: rt.cal.active ? `kalibracja ${rt.cal.idx || 0}/${(rt.cal.steps || []).length}`\n        : `${S.autoMode ? 'auto' : S.scene} | ${lamp.known ? lamp.brightness + '%' : '?'} | ${currentLux() === null ? '?' : Math.round(currentLux())}→${S.targetLux} lx`,\n});\nif (OUT.mqtt.length || OUT.log.length || OUT.alert.length) node.send([OUT.mqtt, OUT.log, OUT.alert]);\nreturn null;\n",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "outputLabels": [
+      "MQTT",
+      "logi",
+      "alerty"
+    ],
+    "x": 560,
+    "y": 300,
+    "wires": [
+      [
+        "a1b2c3d400000003"
+      ],
+      [
+        "a1b2c3d400000004"
+      ],
+      [
+        "a1b2c3d400000005"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d400000003",
+    "type": "mqtt out",
+    "z": "a1b2c3d400000001",
+    "name": "MQTT (topic/retain z msg)",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "aef2564a59ab60e2",
+    "x": 840,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "a1b2c3d400000004",
+    "type": "debug",
+    "z": "a1b2c3d400000001",
+    "name": "Logi (TODO: Supabase logs)",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 860,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "a1b2c3d400000005",
+    "type": "debug",
+    "z": "a1b2c3d400000001",
+    "name": "Alerty (TODO: Telegram)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 850,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "a1b2c3d400000010",
+    "type": "comment",
+    "z": "a1b2c3d400000001",
+    "name": "Konfiguracja: sekcja CFG w węźle rdzenia. Opis: zakładka Info tej karty.",
+    "info": "",
+    "x": 600,
+    "y": 40,
+    "wires": []
+  }
+]

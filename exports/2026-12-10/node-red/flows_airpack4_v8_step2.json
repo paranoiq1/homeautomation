@@ -1,0 +1,3626 @@
+[
+    {
+        "id": "e804ae1a64827f6f",
+        "type": "tab",
+        "label": "Airpack4",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "680d37bdca9c62e0",
+        "type": "inject",
+        "z": "e804ae1a64827f6f",
+        "name": "Start ",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "str",
+        "x": 110,
+        "y": 220,
+        "wires": [
+            [
+                "a8f1c0de00000004"
+            ]
+        ]
+    },
+    {
+        "id": "ad6f4044391448a7",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "TRYB_PRACY",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4208,\n  quantity: 1,\n  target: \"rekuperator/state/tryb_pracy\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 1880,
+        "wires": [
+            [
+                "5497cc32af2c75cf"
+            ],
+            [
+                "3daa6fa6072a24ae"
+            ]
+        ]
+    },
+    {
+        "id": "5497cc32af2c75cf",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 565,
+        "y": 1860,
+        "wires": [
+            [
+                "faa1f5b16e2e2d93"
+            ]
+        ]
+    },
+    {
+        "id": "3daa6fa6072a24ae",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 565,
+        "y": 1900,
+        "wires": [
+            [
+                "faa1f5b16e2e2d93"
+            ]
+        ]
+    },
+    {
+        "id": "e5aa96198f62fac1",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET on_off",
+        "topic": "rekuperator/set/on_off",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 470,
+        "y": 2320,
+        "wires": [
+            [
+                "da0473d393dca389"
+            ]
+        ]
+    },
+    {
+        "id": "da0473d393dca389",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET on_off",
+        "func": "var v = msg.payload;\nif (v === true || v === 'ON' || v === 'on') v = 1;\nif (v === false || v === 'OFF' || v === 'off') v = 0;\nv = Number(v);\nif (!Number.isInteger(v) || v < 0 || v > 1) {\n    node.warn('on_off: invalid value ' + msg.payload + ' (allowed 0-1)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4387,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 2320,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "23472604523de7d4",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FIFO kolejka 100ms",
+        "pauseType": "rate",
+        "timeout": "100",
+        "timeoutUnits": "milliseconds",
+        "rate": "10",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1340,
+        "y": 640,
+        "wires": [
+            [
+                "d41cecc99c978414",
+                "935b49a9d94b42b8"
+            ]
+        ]
+    },
+    {
+        "id": "d41cecc99c978414",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Dispatcher GET/SET",
+        "func": "if (msg.payload.type === \"get\") {\n    msg._target   = msg.payload.target;\n    msg._returnTo = msg.payload.returnTo;\n    msg._scale    = (typeof msg.payload.scale === \"number\") ? msg.payload.scale : null;\n    msg._signed   = msg.payload.signed === true;\n    msg.payload = {\n        fc: msg.payload.fc,\n        unitid: msg.payload.unitid,\n        address: msg.payload.address,\n        quantity: msg.payload.quantity\n    };\n    return [msg, null];\n} else if (msg.payload.type === \"set\") {\n    msg.payload = {\n        value: msg.payload.value,\n        fc: msg.payload.fc,\n        unitid: msg.payload.unitid,\n        address: msg.payload.address,\n        quantity: msg.payload.quantity\n    };\n    return [null, msg];\n}\nreturn [null, null];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1600,
+        "y": 640,
+        "wires": [
+            [
+                "57bca7c331fce2e9"
+            ],
+            [
+                "d2d330c32bb3d892"
+            ]
+        ]
+    },
+    {
+        "id": "57bca7c331fce2e9",
+        "type": "modbus-flex-getter",
+        "z": "e804ae1a64827f6f",
+        "name": "Modbus GET",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "server": "1ab285bb2ccb21cf",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": true,
+        "delayOnStart": true,
+        "startDelayTime": "2",
+        "x": 1890,
+        "y": 600,
+        "wires": [
+            [
+                "af05e7bd2e4bf5f1"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "d2d330c32bb3d892",
+        "type": "modbus-flex-write",
+        "z": "e804ae1a64827f6f",
+        "name": "Modbus SET",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "1ab285bb2ccb21cf",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": true,
+        "startDelayTime": "2",
+        "x": 1890,
+        "y": 660,
+        "wires": [
+            [
+                "366d51438fd5a471"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "af05e7bd2e4bf5f1",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "extract + return",
+        "func": "// Modbus answered -> device reachable (used by availability watchdog)\nflow.set('last_modbus_ok', Date.now());\n// Alarm blocks: whole register array goes to the aggregator (output 3)\nif (typeof msg._target === 'string' && msg._target.startsWith('alarm_block/')) {\n    if (!Array.isArray(msg.payload)) return null;\n    node.send([null, null, { block: msg._target.split('/')[1], payload: msg.payload }]);\n    return null;\n}\nlet val;\nif (Array.isArray(msg.payload) && msg.payload[0] != null) {\n    val = msg.payload[0];\n} else if (\n    typeof msg.payload === 'number' ||\n    typeof msg.payload === 'boolean' ||\n    (typeof msg.payload === 'string' && msg.payload.trim() !== '')\n) {\n    val = msg.payload;\n} else {\n    return null;\n}\nif (msg._signed && typeof val === 'number') {\n    // 0x8000 (32768) = no sensor reading -> do not publish\n    if (val === 32768) {\n        node.status({fill:'yellow', shape:'ring', text:'no reading: ' + msg._target});\n        return null;\n    }\n    if (val > 32767) val = val - 65536;   // uint16 -> int16 (negative temps)\n}\nif (typeof msg._scale === 'number' && typeof val === 'number') {\n    val = Math.round(val * msg._scale * 100) / 100;   // avoid 21.500000000000004\n}\n// cache last value per entity (used e.g. when switching to temporary mode)\nif (typeof msg._target === 'string') flow.set('st_' + msg._target.split('/').pop(), val);\nlet out = { payload: val, topic: msg._target };\nnode.send([out, { returnTo: msg._returnTo }, null]);\nreturn null;",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2110,
+        "y": 600,
+        "wires": [
+            [
+                "d06dca137790b568"
+            ],
+            [],
+            [
+                "a8f1c0de000000a2"
+            ]
+        ]
+    },
+    {
+        "id": "d06dca137790b568",
+        "type": "mqtt out",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT OUT",
+        "topic": "",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "aef2564a59ab60e2",
+        "x": 2320,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "faa1f5b16e2e2d93",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 1880,
+        "wires": [
+            [
+                "ad6f4044391448a7"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "da70237c8ba68f6b",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "outside_temperature",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 4,\n  unitid: 10,\n  address: 16,\n  quantity: 1,\n  target: \"rekuperator/state/outside_temperature\",\n  scale: 0.1,\n  signed: true\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 180,
+        "wires": [
+            [
+                "cbf003fb3d4cd81e"
+            ],
+            [
+                "49d829ee3962530a"
+            ]
+        ]
+    },
+    {
+        "id": "cbf003fb3d4cd81e",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 160,
+        "wires": [
+            [
+                "b9a1bb5192ccdbd0"
+            ]
+        ]
+    },
+    {
+        "id": "49d829ee3962530a",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 200,
+        "wires": [
+            [
+                "b9a1bb5192ccdbd0"
+            ]
+        ]
+    },
+    {
+        "id": "b9a1bb5192ccdbd0",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 180,
+        "wires": [
+            [
+                "da70237c8ba68f6b"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "366d51438fd5a471",
+        "type": "change",
+        "z": "e804ae1a64827f6f",
+        "name": "SET fast polling flag",
+        "rules": [
+            {
+                "t": "set",
+                "p": "fast_polling",
+                "pt": "flow",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "x": 2085,
+        "y": 660,
+        "wires": [
+            [
+                "c5b0f93a3f2a9ad2",
+                "a8f1c0de00000001"
+            ]
+        ]
+    },
+    {
+        "id": "c5b0f93a3f2a9ad2",
+        "type": "trigger",
+        "z": "e804ae1a64827f6f",
+        "name": "RESET fast polling po 30s",
+        "op1": "",
+        "op2": "false",
+        "op1type": "nul",
+        "op2type": "bool",
+        "duration": "30",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "",
+        "outputs": 1,
+        "x": 2375,
+        "y": 660,
+        "wires": [
+            [
+                "76c3c747bda553e0"
+            ]
+        ]
+    },
+    {
+        "id": "76c3c747bda553e0",
+        "type": "change",
+        "z": "e804ae1a64827f6f",
+        "name": "CLEAR fast polling flag",
+        "rules": [
+            {
+                "t": "set",
+                "p": "fast_polling",
+                "pt": "flow",
+                "to": "false",
+                "tot": "bool"
+            }
+        ],
+        "x": 2675,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "91ae528a88837040",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "supply_temperature",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 4,\n  unitid: 10,\n  address: 17,\n  quantity: 1,\n  target: \"rekuperator/state/supply_temperature\",\n  scale: 0.1,\n  signed: true\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 280,
+        "wires": [
+            [
+                "55a1dc7fa889f565"
+            ],
+            [
+                "e13d7f708b5a437a"
+            ]
+        ]
+    },
+    {
+        "id": "55a1dc7fa889f565",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 260,
+        "wires": [
+            [
+                "ddc73a306465d734"
+            ]
+        ]
+    },
+    {
+        "id": "e13d7f708b5a437a",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 300,
+        "wires": [
+            [
+                "ddc73a306465d734"
+            ]
+        ]
+    },
+    {
+        "id": "ddc73a306465d734",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 280,
+        "wires": [
+            [
+                "91ae528a88837040"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "22eaa73eb20101d0",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "exhaust_temperature",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 4,\n  unitid: 10,\n  address: 18,\n  quantity: 1,\n  target: \"rekuperator/state/exhaust_temperature\",\n  scale: 0.1,\n  signed: true\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 380,
+        "wires": [
+            [
+                "e99481349f0dbfcf"
+            ],
+            [
+                "340807731cf3dd84"
+            ]
+        ]
+    },
+    {
+        "id": "e99481349f0dbfcf",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 360,
+        "wires": [
+            [
+                "1d7e3f1224a5eea9"
+            ]
+        ]
+    },
+    {
+        "id": "340807731cf3dd84",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 400,
+        "wires": [
+            [
+                "1d7e3f1224a5eea9"
+            ]
+        ]
+    },
+    {
+        "id": "1d7e3f1224a5eea9",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 380,
+        "wires": [
+            [
+                "22eaa73eb20101d0"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "d6f31255c42b69cd",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "fpx_temperature",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 4,\n  unitid: 10,\n  address: 19,\n  quantity: 1,\n  target: \"rekuperator/state/fpx_temperature\",\n  scale: 0.1,\n  signed: true\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 480,
+        "wires": [
+            [
+                "7043416c4ceee971"
+            ],
+            [
+                "5eb785a748cf19df"
+            ]
+        ]
+    },
+    {
+        "id": "7043416c4ceee971",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 460,
+        "wires": [
+            [
+                "56e6fad58d393616"
+            ]
+        ]
+    },
+    {
+        "id": "5eb785a748cf19df",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 500,
+        "wires": [
+            [
+                "56e6fad58d393616"
+            ]
+        ]
+    },
+    {
+        "id": "56e6fad58d393616",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 480,
+        "wires": [
+            [
+                "d6f31255c42b69cd"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "d5b377603f487945",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "supply_flow",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 256,\n  quantity: 1,\n  target: \"rekuperator/state/supply_flow\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 580,
+        "wires": [
+            [
+                "a63b7362a7374338"
+            ],
+            [
+                "dd65a466bf54a981"
+            ]
+        ]
+    },
+    {
+        "id": "a63b7362a7374338",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 560,
+        "wires": [
+            [
+                "4dac6c11c62f8952"
+            ]
+        ]
+    },
+    {
+        "id": "dd65a466bf54a981",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 600,
+        "wires": [
+            [
+                "4dac6c11c62f8952"
+            ]
+        ]
+    },
+    {
+        "id": "4dac6c11c62f8952",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 580,
+        "wires": [
+            [
+                "d5b377603f487945"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "d626f8d8f2bcc5c0",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "exhaust_flow",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 257,\n  quantity: 1,\n  target: \"rekuperator/state/exhaust_flow\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 680,
+        "wires": [
+            [
+                "655f68fa3d3e0ce8"
+            ],
+            [
+                "acde359a02ccfb70"
+            ]
+        ]
+    },
+    {
+        "id": "655f68fa3d3e0ce8",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 660,
+        "wires": [
+            [
+                "c30d4e90d3b2d141"
+            ]
+        ]
+    },
+    {
+        "id": "acde359a02ccfb70",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 700,
+        "wires": [
+            [
+                "c30d4e90d3b2d141"
+            ]
+        ]
+    },
+    {
+        "id": "c30d4e90d3b2d141",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 680,
+        "wires": [
+            [
+                "d626f8d8f2bcc5c0"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "1d3833408dce3237",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "supply_intensity",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 4,\n  unitid: 10,\n  address: 272,\n  quantity: 1,\n  target: \"rekuperator/state/supply_intensity\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 780,
+        "wires": [
+            [
+                "bfbc796349f55996"
+            ],
+            [
+                "27e8c7b09da32a20"
+            ]
+        ]
+    },
+    {
+        "id": "bfbc796349f55996",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 760,
+        "wires": [
+            [
+                "2477a0459efb4a6a"
+            ]
+        ]
+    },
+    {
+        "id": "27e8c7b09da32a20",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 800,
+        "wires": [
+            [
+                "2477a0459efb4a6a"
+            ]
+        ]
+    },
+    {
+        "id": "2477a0459efb4a6a",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 780,
+        "wires": [
+            [
+                "1d3833408dce3237"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "7190e9449eaf8fda",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "exhaust_intensity",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 4,\n  unitid: 10,\n  address: 273,\n  quantity: 1,\n  target: \"rekuperator/state/exhaust_intensity\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 880,
+        "wires": [
+            [
+                "31f3b17439cba7dd"
+            ],
+            [
+                "4984950ac18cec0a"
+            ]
+        ]
+    },
+    {
+        "id": "31f3b17439cba7dd",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 860,
+        "wires": [
+            [
+                "b823fef280fd9463"
+            ]
+        ]
+    },
+    {
+        "id": "4984950ac18cec0a",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 900,
+        "wires": [
+            [
+                "b823fef280fd9463"
+            ]
+        ]
+    },
+    {
+        "id": "b823fef280fd9463",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 880,
+        "wires": [
+            [
+                "7190e9449eaf8fda"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "5b5054df40231636",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "supply_flowrate_raw",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 4,\n  unitid: 10,\n  address: 274,\n  quantity: 1,\n  target: \"rekuperator/state/supply_flowrate_raw\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 980,
+        "wires": [
+            [
+                "2ef1678500e220f6"
+            ],
+            [
+                "32f614405c16084d"
+            ]
+        ]
+    },
+    {
+        "id": "2ef1678500e220f6",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 960,
+        "wires": [
+            [
+                "74577aaa2b99bbb0"
+            ]
+        ]
+    },
+    {
+        "id": "32f614405c16084d",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 1000,
+        "wires": [
+            [
+                "74577aaa2b99bbb0"
+            ]
+        ]
+    },
+    {
+        "id": "74577aaa2b99bbb0",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 980,
+        "wires": [
+            [
+                "5b5054df40231636"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "ceb08d8197afcc68",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "exhaust_flowrate_raw",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 4,\n  unitid: 10,\n  address: 275,\n  quantity: 1,\n  target: \"rekuperator/state/exhaust_flowrate_raw\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 1080,
+        "wires": [
+            [
+                "714684b46c43ffd8"
+            ],
+            [
+                "87b744f577f22373"
+            ]
+        ]
+    },
+    {
+        "id": "714684b46c43ffd8",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 1060,
+        "wires": [
+            [
+                "b18d5591488dce28"
+            ]
+        ]
+    },
+    {
+        "id": "87b744f577f22373",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 30sec",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 1100,
+        "wires": [
+            [
+                "b18d5591488dce28"
+            ]
+        ]
+    },
+    {
+        "id": "b18d5591488dce28",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 1080,
+        "wires": [
+            [
+                "ceb08d8197afcc68"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "7782a493a2ef1f92",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "temp_fan_speed",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4211,\n  quantity: 1,\n  target: \"rekuperator/state/temp_fan_speed\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 1200,
+        "wires": [
+            [
+                "029eaa1ec7a9c9fd"
+            ],
+            [
+                "024695d33bcb2f5d"
+            ]
+        ]
+    },
+    {
+        "id": "029eaa1ec7a9c9fd",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 1180,
+        "wires": [
+            [
+                "2e86dd48896c651b"
+            ]
+        ]
+    },
+    {
+        "id": "024695d33bcb2f5d",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 1220,
+        "wires": [
+            [
+                "2e86dd48896c651b"
+            ]
+        ]
+    },
+    {
+        "id": "2e86dd48896c651b",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 1200,
+        "wires": [
+            [
+                "7782a493a2ef1f92"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "c96200a5c7e06025",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "manual_supply_rate",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4210,\n  quantity: 1,\n  target: \"rekuperator/state/manual_supply_rate\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 1340,
+        "wires": [
+            [
+                "2fae1249c00a326c"
+            ],
+            [
+                "a33d55c2a5c16fbf"
+            ]
+        ]
+    },
+    {
+        "id": "2fae1249c00a326c",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 1320,
+        "wires": [
+            [
+                "36ef57c763eea2aa"
+            ]
+        ]
+    },
+    {
+        "id": "a33d55c2a5c16fbf",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 625,
+        "y": 1360,
+        "wires": [
+            [
+                "36ef57c763eea2aa"
+            ]
+        ]
+    },
+    {
+        "id": "36ef57c763eea2aa",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 1340,
+        "wires": [
+            [
+                "c96200a5c7e06025"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "63778297226e33bd",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET manual_supply_rate",
+        "topic": "rekuperator/set/manual_supply_rate",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2220,
+        "wires": [
+            [
+                "977daf0e879a3407"
+            ]
+        ]
+    },
+    {
+        "id": "977daf0e879a3407",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET manual_supply_rate",
+        "func": "var v = Number(msg.payload);\nif (!Number.isInteger(v) || v < 10 || v > 100) {\n    node.warn('manual_supply_rate: invalid value ' + msg.payload + ' (allowed 10-100)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4210,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2220,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "d3cc9f8ecca6eeb7",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET temp_fan_speed",
+        "topic": "rekuperator/set/temp_fan_speed",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 440,
+        "y": 2260,
+        "wires": [
+            [
+                "a4b4c658d2546ae1"
+            ]
+        ]
+    },
+    {
+        "id": "a4b4c658d2546ae1",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET temp_fan_speed",
+        "func": "var v = Number(msg.payload);\nif (!Number.isInteger(v) || v < 10 || v > 100) {\n    node.warn('temp_fan_speed: invalid value ' + msg.payload + ' (allowed 10-100)');\n    return null;\n}\n// remember the requested intensity (used when tryb_pracy is switched to 2)\nflow.set('st_temp_fan_speed', v);\n// Temporary mode needs 3 registers written in ONE operation (protocol 0x1130-0x1132):\n// 4400 cfgMode1 = 2 (temporary), 4401 airFlowRateTemporary = v, 4402 change flag = 1\nmsg.payload = {\n  type: \"set\",\n  value: [2, v, 1],\n  fc: 16,           // write multiple holding registers\n  unitid: 10,\n  address: 4400,\n  quantity: 3\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 2260,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "935b49a9d94b42b8",
+        "type": "debug",
+        "z": "e804ae1a64827f6f",
+        "name": "debug 24",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1660,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "aef2564a59ab60e2",
+        "type": "mqtt-broker",
+        "name": "mqtt_broker",
+        "broker": "mqtt",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "1ab285bb2ccb21cf",
+        "type": "modbus-client",
+        "name": "Elfin EW11",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": true,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.42",
+        "tcpPort": "5001",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 10,
+        "commandDelay": 1,
+        "clientTimeout": 3000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "a8f1c0de00000001",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Build flush msg",
+        "func": "// Releases loops parked in SLOW delays so fast polling starts now,\n// not after up to 5 min. The flush msg itself is not forwarded by delay nodes.\nreturn { flush: true };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2375,
+        "y": 720,
+        "wires": [
+            [
+                "a8f1c0de00000002"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000002",
+        "type": "link out",
+        "z": "e804ae1a64827f6f",
+        "name": "to slow delays",
+        "mode": "link",
+        "links": [
+            "a8f1c0de00000003",
+            "a8f1c0de000000a1"
+        ],
+        "x": 2535,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "a8f1c0de00000003",
+        "type": "link in",
+        "z": "e804ae1a64827f6f",
+        "name": "flush slow delays",
+        "links": [
+            "a8f1c0de00000002"
+        ],
+        "x": 495,
+        "y": 120,
+        "wires": [
+            [
+                "3daa6fa6072a24ae",
+                "49d829ee3962530a",
+                "e13d7f708b5a437a",
+                "340807731cf3dd84",
+                "5eb785a748cf19df",
+                "dd65a466bf54a981",
+                "acde359a02ccfb70",
+                "27e8c7b09da32a20",
+                "4984950ac18cec0a",
+                "32f614405c16084d",
+                "87b744f577f22373",
+                "024695d33bcb2f5d",
+                "a33d55c2a5c16fbf"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000004",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Init loops (generation)",
+        "func": "// New generation on every Start: tokens from older generations die in 'Prepare'.\n// Protects against duplicated loops after partial deploys.\nconst gen = Date.now();\nflow.set('loop_gen', gen);\nflow.set('fast_polling', true);   // first readings after ~5 s, not 30 s / 5 min\nreturn { _gen: gen, payload: '' };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 230,
+        "y": 260,
+        "wires": [
+            [
+                "ad6f4044391448a7",
+                "da70237c8ba68f6b",
+                "91ae528a88837040",
+                "22eaa73eb20101d0",
+                "d6f31255c42b69cd",
+                "d5b377603f487945",
+                "d626f8d8f2bcc5c0",
+                "1d3833408dce3237",
+                "7190e9449eaf8fda",
+                "5b5054df40231636",
+                "ceb08d8197afcc68",
+                "7782a493a2ef1f92",
+                "c96200a5c7e06025",
+                "366d51438fd5a471",
+                "a8f1c0de00000065",
+                "a8f1c0de00000069",
+                "a8f1c0de0000006d",
+                "a8f1c0de00000071",
+                "a8f1c0de00000075",
+                "a8f1c0de00000079",
+                "a8f1c0de0000007d",
+                "a8f1c0de00000081",
+                "a8f1c0de00000085",
+                "a8f1c0de00000089",
+                "a8f1c0de0000008d",
+                "a8f1c0de00000091",
+                "a8f1c0de00000095",
+                "a8f1c0de00000099",
+                "a8f1c0de0000009d"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000065",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "on_off",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4387,\n  quantity: 1,\n  target: \"rekuperator/state/on_off\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 900,
+        "wires": [
+            [
+                "a8f1c0de00000066"
+            ],
+            [
+                "a8f1c0de00000067"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000066",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 880,
+        "wires": [
+            [
+                "a8f1c0de00000068"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000067",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 1min",
+        "pauseType": "delay",
+        "timeout": "60",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 920,
+        "wires": [
+            [
+                "a8f1c0de00000068"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000068",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 900,
+        "wires": [
+            [
+                "a8f1c0de00000065"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000069",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "season_mode",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4209,\n  quantity: 1,\n  target: \"rekuperator/state/season_mode\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1000,
+        "wires": [
+            [
+                "a8f1c0de0000006a"
+            ],
+            [
+                "a8f1c0de0000006b"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000006a",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 980,
+        "wires": [
+            [
+                "a8f1c0de0000006c"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000006b",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1020,
+        "wires": [
+            [
+                "a8f1c0de0000006c"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000006c",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1000,
+        "wires": [
+            [
+                "a8f1c0de00000069"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000006d",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "airing_coef",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4230,\n  quantity: 1,\n  target: \"rekuperator/state/airing_coef\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1100,
+        "wires": [
+            [
+                "a8f1c0de0000006e"
+            ],
+            [
+                "a8f1c0de0000006f"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000006e",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1080,
+        "wires": [
+            [
+                "a8f1c0de00000070"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000006f",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1120,
+        "wires": [
+            [
+                "a8f1c0de00000070"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000070",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1100,
+        "wires": [
+            [
+                "a8f1c0de0000006d"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000071",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "empty_house_coef",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4232,\n  quantity: 1,\n  target: \"rekuperator/state/empty_house_coef\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1200,
+        "wires": [
+            [
+                "a8f1c0de00000072"
+            ],
+            [
+                "a8f1c0de00000073"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000072",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1180,
+        "wires": [
+            [
+                "a8f1c0de00000074"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000073",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1220,
+        "wires": [
+            [
+                "a8f1c0de00000074"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000074",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1200,
+        "wires": [
+            [
+                "a8f1c0de00000071"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000075",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "airing_panel_time",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4233,\n  quantity: 1,\n  target: \"rekuperator/state/airing_panel_time\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1300,
+        "wires": [
+            [
+                "a8f1c0de00000076"
+            ],
+            [
+                "a8f1c0de00000077"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000076",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1280,
+        "wires": [
+            [
+                "a8f1c0de00000078"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000077",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1320,
+        "wires": [
+            [
+                "a8f1c0de00000078"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000078",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1300,
+        "wires": [
+            [
+                "a8f1c0de00000075"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000079",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "antifreeze_mode",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4192,\n  quantity: 1,\n  target: \"rekuperator/state/antifreeze_mode\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1400,
+        "wires": [
+            [
+                "a8f1c0de0000007a"
+            ],
+            [
+                "a8f1c0de0000007b"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000007a",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1380,
+        "wires": [
+            [
+                "a8f1c0de0000007c"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000007b",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1420,
+        "wires": [
+            [
+                "a8f1c0de0000007c"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000007c",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1400,
+        "wires": [
+            [
+                "a8f1c0de00000079"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000007d",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "antifreeze_stage",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4198,\n  quantity: 1,\n  target: \"rekuperator/state/antifreeze_stage\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1500,
+        "wires": [
+            [
+                "a8f1c0de0000007e"
+            ],
+            [
+                "a8f1c0de0000007f"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000007e",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1480,
+        "wires": [
+            [
+                "a8f1c0de00000080"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000007f",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1520,
+        "wires": [
+            [
+                "a8f1c0de00000080"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000080",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1500,
+        "wires": [
+            [
+                "a8f1c0de0000007d"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000081",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "bypass_off",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4320,\n  quantity: 1,\n  target: \"rekuperator/state/bypass_off\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1600,
+        "wires": [
+            [
+                "a8f1c0de00000082"
+            ],
+            [
+                "a8f1c0de00000083"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000082",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1580,
+        "wires": [
+            [
+                "a8f1c0de00000084"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000083",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1620,
+        "wires": [
+            [
+                "a8f1c0de00000084"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000084",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1600,
+        "wires": [
+            [
+                "a8f1c0de00000081"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000085",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "bypass_mode",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4330,\n  quantity: 1,\n  target: \"rekuperator/state/bypass_mode\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1700,
+        "wires": [
+            [
+                "a8f1c0de00000086"
+            ],
+            [
+                "a8f1c0de00000087"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000086",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1680,
+        "wires": [
+            [
+                "a8f1c0de00000088"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000087",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1720,
+        "wires": [
+            [
+                "a8f1c0de00000088"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000088",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1700,
+        "wires": [
+            [
+                "a8f1c0de00000085"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000089",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "bypass_user_mode",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4331,\n  quantity: 1,\n  target: \"rekuperator/state/bypass_user_mode\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1800,
+        "wires": [
+            [
+                "a8f1c0de0000008a"
+            ],
+            [
+                "a8f1c0de0000008b"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000008a",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1780,
+        "wires": [
+            [
+                "a8f1c0de0000008c"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000008b",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1820,
+        "wires": [
+            [
+                "a8f1c0de0000008c"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000008c",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1800,
+        "wires": [
+            [
+                "a8f1c0de00000089"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000008d",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "bypass_coef2",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 4333,\n  quantity: 1,\n  target: \"rekuperator/state/bypass_coef2\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1900,
+        "wires": [
+            [
+                "a8f1c0de0000008e"
+            ],
+            [
+                "a8f1c0de0000008f"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000008e",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1880,
+        "wires": [
+            [
+                "a8f1c0de00000090"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000008f",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 5min",
+        "pauseType": "delay",
+        "timeout": "300",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1920,
+        "wires": [
+            [
+                "a8f1c0de00000090"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000090",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 1900,
+        "wires": [
+            [
+                "a8f1c0de0000008d"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000091",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "alarm_block_a",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 8192,\n  quantity: 16,\n  target: \"alarm_block/alarm_block_a\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 2000,
+        "wires": [
+            [
+                "a8f1c0de00000092"
+            ],
+            [
+                "a8f1c0de00000093"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000092",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 1980,
+        "wires": [
+            [
+                "a8f1c0de00000094"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000093",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 1min",
+        "pauseType": "delay",
+        "timeout": "60",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 2020,
+        "wires": [
+            [
+                "a8f1c0de00000094"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000094",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 2000,
+        "wires": [
+            [
+                "a8f1c0de00000091"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000095",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "alarm_block_b",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 8208,\n  quantity: 16,\n  target: \"alarm_block/alarm_block_b\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 2100,
+        "wires": [
+            [
+                "a8f1c0de00000096"
+            ],
+            [
+                "a8f1c0de00000097"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000096",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 2080,
+        "wires": [
+            [
+                "a8f1c0de00000098"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000097",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 1min",
+        "pauseType": "delay",
+        "timeout": "60",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 2120,
+        "wires": [
+            [
+                "a8f1c0de00000098"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000098",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 2100,
+        "wires": [
+            [
+                "a8f1c0de00000095"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de00000099",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "alarm_block_c",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 8291,\n  quantity: 10,\n  target: \"alarm_block/alarm_block_c\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 2200,
+        "wires": [
+            [
+                "a8f1c0de0000009a"
+            ],
+            [
+                "a8f1c0de0000009b"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000009a",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 2180,
+        "wires": [
+            [
+                "a8f1c0de0000009c"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000009b",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 1min",
+        "pauseType": "delay",
+        "timeout": "60",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 2220,
+        "wires": [
+            [
+                "a8f1c0de0000009c"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000009c",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 2200,
+        "wires": [
+            [
+                "a8f1c0de00000099"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000009d",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "alarm_block_d",
+        "func": "// Rebuild msg so no stray property (e.g. flush) can travel with the loop token\nmsg = { _gen: msg._gen };\nvar fast = flow.get('fast_polling') || false;\nmsg.payload = {\n  type: \"get\",\n  fc: 3,\n  unitid: 10,\n  address: 8330,\n  quantity: 16,\n  target: \"alarm_block/alarm_block_d\"\n};\nreturn fast ? [msg, null] : [null, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 2300,
+        "wires": [
+            [
+                "a8f1c0de0000009e"
+            ],
+            [
+                "a8f1c0de0000009f"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000009e",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "FAST delay 5s",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 2280,
+        "wires": [
+            [
+                "a8f1c0de000000a0"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de0000009f",
+        "type": "delay",
+        "z": "e804ae1a64827f6f",
+        "name": "SLOW delay 1min",
+        "pauseType": "delay",
+        "timeout": "60",
+        "timeoutUnits": "seconds",
+        "rate": "",
+        "nbRateUnits": "",
+        "randomFirst": "",
+        "randomLast": "",
+        "randomUnits": "seconds",
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1225,
+        "y": 2320,
+        "wires": [
+            [
+                "a8f1c0de000000a0"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a0",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare",
+        "func": "// Only tokens of the current loop generation may continue\nif (msg._gen === undefined || msg._gen !== flow.get('loop_gen')) {\n    return null;\n}\nreturn [msg, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 2300,
+        "wires": [
+            [
+                "a8f1c0de0000009d"
+            ],
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a1",
+        "type": "link in",
+        "z": "e804ae1a64827f6f",
+        "name": "flush slow delays (2)",
+        "links": [
+            "a8f1c0de00000002"
+        ],
+        "x": 955,
+        "y": 840,
+        "wires": [
+            [
+                "a8f1c0de00000067",
+                "a8f1c0de0000006b",
+                "a8f1c0de0000006f",
+                "a8f1c0de00000073",
+                "a8f1c0de00000077",
+                "a8f1c0de0000007b",
+                "a8f1c0de0000007f",
+                "a8f1c0de00000083",
+                "a8f1c0de00000087",
+                "a8f1c0de0000008b",
+                "a8f1c0de0000008f",
+                "a8f1c0de00000093",
+                "a8f1c0de00000097",
+                "a8f1c0de0000009b",
+                "a8f1c0de0000009f"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a2",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Aggregate alarms",
+        "func": "// Register map: block -> offset -> [code, description] (generated from protocol addresses)\nconst MAP = {\"alarm_block_a\": {\"2\": [\"S2\", \"Błąd komunikacji I2C\"], \"6\": [\"S6\", \"Zabezpieczenie termiczne FPX – max. liczba zadziałań\"], \"7\": [\"S7\", \"Brak kalibracji – zbyt niska temperatura zewnętrzna\"], \"8\": [\"S8\", \"Wymagany klucz produktu\"], \"9\": [\"S9\", \"Centrala zatrzymana z panelu AirS\"], \"10\": [\"S10\", \"Zadziałał czujnik PPOŻ\"], \"13\": [\"S13\", \"Centrala zatrzymana z panelu Air+/AirL+/Air++/AirMobile\"], \"14\": [\"S14\", \"Ochrona przeciwzamrożeniowa nagrzewnicy wodnej – max. zadziałań\"], \"15\": [\"S15\", \"Ochrona przeciwzamrożeniowa nagrzewnicy wodnej – bez efektu\"]}, \"alarm_block_b\": {\"0\": [\"S16\", \"Zabezpieczenie termiczne nagrzewnicy elektrycznej przy FPX\"], \"1\": [\"S17\", \"Niewymienione filtry (z presostatem)\"], \"3\": [\"S19\", \"Niewymienione filtry (bez presostatu)\"], \"4\": [\"S20\", \"Niewymieniony filtr kanałowy\"], \"6\": [\"S22\", \"Nie zadziałało zabezpieczenie przeciwzamrożeniowe FPX\"], \"7\": [\"S23\", \"Uszkodzony czujnik na wlocie wymiennika (warunki FPX)\"], \"8\": [\"S24\", \"Uszkodzony czujnik za nagrzewnicą wodną\"], \"9\": [\"S25\", \"Uszkodzony czujnik temperatury zewnętrznej\"], \"10\": [\"S26\", \"Uszkodzone czujniki TZ1 i GWC\"], \"12\": [\"S28\", \"Awaria sterowania nagrzewnicy wtórnej\"], \"13\": [\"S29\", \"Zbyt wysoka temperatura przed rekuperatorem\"], \"14\": [\"S30\", \"Nie działa wentylator nawiewny\"], \"15\": [\"S31\", \"Nie działa wentylator wywiewny\"]}, \"alarm_block_c\": {\"0\": [\"E99\", \"Wymagany klucz produktu\"], \"1\": [\"E100\", \"Brak odczytu TZ1 (czerpnia)\"], \"2\": [\"E101\", \"Brak odczytu TN1 (nawiew)\"], \"3\": [\"E102\", \"Brak odczytu TP (wywiew)\"], \"4\": [\"E103\", \"Brak odczytu TZ2 (FPX)\"], \"5\": [\"E104\", \"Brak odczytu TO (otoczenie)\"], \"6\": [\"E105\", \"Brak odczytu TN2 (za wymiennikiem kanałowym)\"], \"7\": [\"E106\", \"Brak odczytu TZ3 (GWC)\"], \"9\": [\"E108\", \"Brak odczytu TW (za wymiennikiem)\"]}, \"alarm_block_d\": {\"0\": [\"E138\", \"Awaria czujnika CF wentylatora nawiewnego\"], \"1\": [\"E139\", \"Awaria czujnika CF wentylatora wywiewnego\"], \"2\": [\"E140\", \"Awaria czujnika CF filtra nawiewnego\"], \"3\": [\"E141\", \"Awaria czujnika CF filtra wywiewnego\"], \"4\": [\"F142\", \"Brak filtra nawiewnego\"], \"5\": [\"F143\", \"Brak filtra wywiewnego\"], \"6\": [\"E144\", \"Błąd utrzymania przepływu – nawiew\"], \"7\": [\"E145\", \"Błąd utrzymania przepływu – wywiew\"], \"8\": [\"F146\", \"Konieczna wymiana filtra nawiewnego\"], \"9\": [\"F147\", \"Konieczna wymiana filtra wywiewnego\"], \"10\": [\"E148\", \"Zużycie filtra nawiewnego powyżej granicy\"], \"11\": [\"E149\", \"Zużycie filtra wywiewnego powyżej granicy\"], \"12\": [\"E150\", \"Konieczna wymiana filtra nawiewnego\"], \"13\": [\"E151\", \"Konieczna wymiana filtra wywiewnego\"], \"14\": [\"E152\", \"Temperatura wywiewu wyższa od maksymalnej\"]}};\nconst BLOCKS = [\"alarm_block_a\", \"alarm_block_b\", \"alarm_block_c\", \"alarm_block_d\"];\nconst store = flow.get('alarm_blocks') || {};\nstore[msg.block] = msg.payload;\nflow.set('alarm_blocks', store);\nif (!BLOCKS.every(b => Array.isArray(store[b]))) return null;   // wait until every block was read once\nconst a = store.alarm_block_a;\nconst active = [];\nfor (const b of BLOCKS) {\n    store[b].forEach((v, i) => {\n        const m = MAP[b] && MAP[b][String(i)];\n        if (m && v === 1) active.push({ code: m[0], type: m[0][0], description: m[1] });\n    });\n}\nconst warning_flag = a[0] === 1, error_flag = a[1] === 1;\n// flag set but no mapped code -> alarm outside the mapped registers, still report it\nif (warning_flag && !active.some(x => x.type !== 'S')) active.push({ code: 'E?', type: 'E', description: 'Nieznane ostrzeżenie (poza mapowanymi rejestrami)' });\nif (error_flag && !active.some(x => x.type === 'S')) active.push({ code: 'S?', type: 'S', description: 'Nieznany błąd (poza mapowanymi rejestrami)' });\nconst result = { problem: active.length > 0, warning: warning_flag, error: error_flag, count: active.length,\n                 codes: active.map(x => x.code).join(', ') || 'brak', alarms: active };\nconst sig = JSON.stringify(result);\nif (sig === context.get('last') && Date.now() - (context.get('last_t') || 0) < 300000) return null;  // publish on change or every 5 min\ncontext.set('last', sig); context.set('last_t', Date.now());\nreturn { topic: 'rekuperator/state/alarms', payload: JSON.stringify(result) };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2330,
+        "y": 520,
+        "wires": [
+            [
+                "d06dca137790b568"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a3",
+        "type": "inject",
+        "z": "e804ae1a64827f6f",
+        "name": "every 30 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "8",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1730,
+        "y": 440,
+        "wires": [
+            [
+                "a8f1c0de000000a4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a4",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Availability watchdog",
+        "func": "// online = Modbus answered within the last 90 s\nconst last = flow.get('last_modbus_ok') || 0;\nconst state = (Date.now() - last < 90000) ? 'online' : 'offline';\nnode.status({ fill: state === 'online' ? 'green' : 'red', shape: 'dot', text: state });\nreturn { topic: 'rekuperator/status', payload: state };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1950,
+        "y": 440,
+        "wires": [
+            [
+                "d06dca137790b568"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a7",
+        "type": "inject",
+        "z": "e804ae1a64827f6f",
+        "name": "Discovery on start",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1730,
+        "y": 320,
+        "wires": [
+            [
+                "a8f1c0de000000a8"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a5",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "HA birth",
+        "topic": "homeassistant/status",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 1720,
+        "y": 380,
+        "wires": [
+            [
+                "a8f1c0de000000a6"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a6",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "HA online?",
+        "func": "// HA restarted -> re-send discovery and availability\nreturn msg.payload === 'online' ? msg : null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1900,
+        "y": 380,
+        "wires": [
+            [
+                "a8f1c0de000000a8",
+                "a8f1c0de000000a4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a8",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Publish HA Discovery",
+        "func": "// One retained config per entity. Generated from a single table - edit there, not by hand.\nconst MSGS = [{\"topic\": \"homeassistant/sensor/airpack4_outside_temperature/config\", \"payload\": \"{\\\"name\\\": \\\"Temperatura zewnętrzna\\\", \\\"unique_id\\\": \\\"airpack4_outside_temperature\\\", \\\"state_topic\\\": \\\"rekuperator/state/outside_temperature\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"°C\\\", \\\"device_class\\\": \\\"temperature\\\", \\\"state_class\\\": \\\"measurement\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_supply_temperature/config\", \"payload\": \"{\\\"name\\\": \\\"Temperatura nawiewu\\\", \\\"unique_id\\\": \\\"airpack4_supply_temperature\\\", \\\"state_topic\\\": \\\"rekuperator/state/supply_temperature\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"°C\\\", \\\"device_class\\\": \\\"temperature\\\", \\\"state_class\\\": \\\"measurement\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_exhaust_temperature/config\", \"payload\": \"{\\\"name\\\": \\\"Temperatura wywiewu\\\", \\\"unique_id\\\": \\\"airpack4_exhaust_temperature\\\", \\\"state_topic\\\": \\\"rekuperator/state/exhaust_temperature\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"°C\\\", \\\"device_class\\\": \\\"temperature\\\", \\\"state_class\\\": \\\"measurement\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_fpx_temperature/config\", \"payload\": \"{\\\"name\\\": \\\"Temperatura za nagrzewnicą FPX\\\", \\\"unique_id\\\": \\\"airpack4_fpx_temperature\\\", \\\"state_topic\\\": \\\"rekuperator/state/fpx_temperature\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"°C\\\", \\\"device_class\\\": \\\"temperature\\\", \\\"state_class\\\": \\\"measurement\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_supply_flow/config\", \"payload\": \"{\\\"name\\\": \\\"Przepływ nawiewu\\\", \\\"unique_id\\\": \\\"airpack4_supply_flow\\\", \\\"state_topic\\\": \\\"rekuperator/state/supply_flow\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"m³/h\\\", \\\"device_class\\\": \\\"volume_flow_rate\\\", \\\"state_class\\\": \\\"measurement\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_exhaust_flow/config\", \"payload\": \"{\\\"name\\\": \\\"Przepływ wywiewu\\\", \\\"unique_id\\\": \\\"airpack4_exhaust_flow\\\", \\\"state_topic\\\": \\\"rekuperator/state/exhaust_flow\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"m³/h\\\", \\\"device_class\\\": \\\"volume_flow_rate\\\", \\\"state_class\\\": \\\"measurement\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_supply_intensity/config\", \"payload\": \"{\\\"name\\\": \\\"Intensywność nawiewu\\\", \\\"unique_id\\\": \\\"airpack4_supply_intensity\\\", \\\"state_topic\\\": \\\"rekuperator/state/supply_intensity\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"%\\\", \\\"state_class\\\": \\\"measurement\\\", \\\"icon\\\": \\\"mdi:fan\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_exhaust_intensity/config\", \"payload\": \"{\\\"name\\\": \\\"Intensywność wywiewu\\\", \\\"unique_id\\\": \\\"airpack4_exhaust_intensity\\\", \\\"state_topic\\\": \\\"rekuperator/state/exhaust_intensity\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"%\\\", \\\"state_class\\\": \\\"measurement\\\", \\\"icon\\\": \\\"mdi:fan\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_supply_flowrate_raw/config\", \"payload\": \"{\\\"name\\\": \\\"Zadany przepływ nawiewu\\\", \\\"unique_id\\\": \\\"airpack4_supply_flowrate_raw\\\", \\\"state_topic\\\": \\\"rekuperator/state/supply_flowrate_raw\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"m³/h\\\", \\\"device_class\\\": \\\"volume_flow_rate\\\", \\\"state_class\\\": \\\"measurement\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_exhaust_flowrate_raw/config\", \"payload\": \"{\\\"name\\\": \\\"Zadany przepływ wywiewu\\\", \\\"unique_id\\\": \\\"airpack4_exhaust_flowrate_raw\\\", \\\"state_topic\\\": \\\"rekuperator/state/exhaust_flowrate_raw\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"unit_of_measurement\\\": \\\"m³/h\\\", \\\"device_class\\\": \\\"volume_flow_rate\\\", \\\"state_class\\\": \\\"measurement\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_antifreeze_stage/config\", \"payload\": \"{\\\"name\\\": \\\"Tryb FPX\\\", \\\"unique_id\\\": \\\"airpack4_antifreeze_stage\\\", \\\"state_topic\\\": \\\"rekuperator/state/antifreeze_stage\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"value_template\\\": \\\"{{ {'0':'wyłączony','1':'FPX1','2':'FPX2'}.get(value, value) }}\\\", \\\"icon\\\": \\\"mdi:snowflake-alert\\\"}\"}, {\"topic\": \"homeassistant/sensor/airpack4_bypass_mode/config\", \"payload\": \"{\\\"name\\\": \\\"Bypass – status\\\", \\\"unique_id\\\": \\\"airpack4_bypass_mode\\\", \\\"state_topic\\\": \\\"rekuperator/state/bypass_mode\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"value_template\\\": \\\"{{ {'0':'nieaktywny','1':'grzanie (freeheating)','2':'chłodzenie (freecooling)'}.get(value, value) }}\\\", \\\"icon\\\": \\\"mdi:swap-horizontal\\\"}\"}, {\"topic\": \"homeassistant/binary_sensor/airpack4_antifreeze_mode/config\", \"payload\": \"{\\\"name\\\": \\\"System FPX aktywny\\\", \\\"unique_id\\\": \\\"airpack4_antifreeze_mode\\\", \\\"state_topic\\\": \\\"rekuperator/state/antifreeze_mode\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"payload_on\\\": \\\"1\\\", \\\"payload_off\\\": \\\"0\\\", \\\"device_class\\\": \\\"running\\\"}\"}, {\"topic\": \"homeassistant/switch/airpack4_on_off/config\", \"payload\": \"{\\\"name\\\": \\\"Zasilanie\\\", \\\"unique_id\\\": \\\"airpack4_on_off\\\", \\\"state_topic\\\": \\\"rekuperator/state/on_off\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"command_topic\\\": \\\"rekuperator/set/on_off\\\", \\\"payload_on\\\": \\\"1\\\", \\\"payload_off\\\": \\\"0\\\", \\\"icon\\\": \\\"mdi:power\\\"}\"}, {\"topic\": \"homeassistant/switch/airpack4_bypass_off/config\", \"payload\": \"{\\\"name\\\": \\\"Bypass dozwolony\\\", \\\"unique_id\\\": \\\"airpack4_bypass_off\\\", \\\"state_topic\\\": \\\"rekuperator/state/bypass_off\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"command_topic\\\": \\\"rekuperator/set/bypass_off\\\", \\\"payload_on\\\": \\\"0\\\", \\\"payload_off\\\": \\\"1\\\", \\\"icon\\\": \\\"mdi:swap-horizontal\\\"}\"}, {\"topic\": \"homeassistant/number/airpack4_manual_supply_rate/config\", \"payload\": \"{\\\"name\\\": \\\"Intensywność – tryb manualny\\\", \\\"unique_id\\\": \\\"airpack4_manual_supply_rate\\\", \\\"state_topic\\\": \\\"rekuperator/state/manual_supply_rate\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"command_topic\\\": \\\"rekuperator/set/manual_supply_rate\\\", \\\"min\\\": 10, \\\"max\\\": 100, \\\"step\\\": 1, \\\"unit_of_measurement\\\": \\\"%\\\", \\\"mode\\\": \\\"slider\\\"}\"}, {\"topic\": \"homeassistant/number/airpack4_temp_fan_speed/config\", \"payload\": \"{\\\"name\\\": \\\"Intensywność chwilowa (włącza tryb chwilowy)\\\", \\\"unique_id\\\": \\\"airpack4_temp_fan_speed\\\", \\\"state_topic\\\": \\\"rekuperator/state/temp_fan_speed\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"command_topic\\\": \\\"rekuperator/set/temp_fan_speed\\\", \\\"min\\\": 10, \\\"max\\\": 100, \\\"step\\\": 1, \\\"unit_of_measurement\\\": \\\"%\\\", \\\"mode\\\": \\\"slider\\\"}\"}, {\"topic\": \"homeassistant/number/airpack4_airing_coef/config\", \"payload\": \"{\\\"name\\\": \\\"Intensywność wietrzenia\\\", \\\"unique_id\\\": \\\"airpack4_airing_coef\\\", \\\"state_topic\\\": \\\"rekuperator/state/airing_coef\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"command_topic\\\": \\\"rekuperator/set/airing_coef\\\", \\\"min\\\": 100, \\\"max\\\": 150, \\\"step\\\": 1, \\\"unit_of_measurement\\\": \\\"%\\\", \\\"mode\\\": \\\"box\\\"}\"}, {\"topic\": \"homeassistant/number/airpack4_empty_house_coef/config\", \"payload\": \"{\\\"name\\\": \\\"Intensywność – pusty dom\\\", \\\"unique_id\\\": \\\"airpack4_empty_house_coef\\\", \\\"state_topic\\\": \\\"rekuperator/state/empty_house_coef\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"command_topic\\\": \\\"rekuperator/set/empty_house_coef\\\", \\\"min\\\": 10, \\\"max\\\": 50, \\\"step\\\": 1, \\\"unit_of_measurement\\\": \\\"%\\\", \\\"mode\\\": \\\"box\\\"}\"}, {\"topic\": \"homeassistant/number/airpack4_airing_panel_time/config\", \"payload\": \"{\\\"name\\\": \\\"Czas wietrzenia\\\", \\\"unique_id\\\": \\\"airpack4_airing_panel_time\\\", \\\"state_topic\\\": \\\"rekuperator/state/airing_panel_time\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"command_topic\\\": \\\"rekuperator/set/airing_panel_time\\\", \\\"min\\\": 1, \\\"max\\\": 45, \\\"step\\\": 1, \\\"unit_of_measurement\\\": \\\"min\\\", \\\"mode\\\": \\\"box\\\"}\"}, {\"topic\": \"homeassistant/number/airpack4_bypass_coef2/config\", \"payload\": \"{\\\"name\\\": \\\"Intensywność nawiewu przy bypass (151 = auto)\\\", \\\"unique_id\\\": \\\"airpack4_bypass_coef2\\\", \\\"state_topic\\\": \\\"rekuperator/state/bypass_coef2\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"command_topic\\\": \\\"rekuperator/set/bypass_coef2\\\", \\\"min\\\": 10, \\\"max\\\": 151, \\\"step\\\": 1, \\\"unit_of_measurement\\\": \\\"%\\\", \\\"mode\\\": \\\"box\\\"}\"}, {\"topic\": \"homeassistant/select/airpack4_tryb_pracy/config\", \"payload\": \"{\\\"name\\\": \\\"Tryb pracy\\\", \\\"unique_id\\\": \\\"airpack4_tryb_pracy\\\", \\\"state_topic\\\": \\\"rekuperator/state/tryb_pracy\\\", \\\"command_topic\\\": \\\"rekuperator/set/tryb_pracy\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"options\\\": [\\\"automatyczny\\\", \\\"manualny\\\", \\\"chwilowy\\\"], \\\"value_template\\\": \\\"{{ {\\\\\\\"0\\\\\\\": \\\\\\\"automatyczny\\\\\\\", \\\\\\\"1\\\\\\\": \\\\\\\"manualny\\\\\\\", \\\\\\\"2\\\\\\\": \\\\\\\"chwilowy\\\\\\\"}.get(value, value) }}\\\", \\\"command_template\\\": \\\"{{ {\\\\\\\"automatyczny\\\\\\\": \\\\\\\"0\\\\\\\", \\\\\\\"manualny\\\\\\\": \\\\\\\"1\\\\\\\", \\\\\\\"chwilowy\\\\\\\": \\\\\\\"2\\\\\\\"}[value] }}\\\"}\"}, {\"topic\": \"homeassistant/select/airpack4_season_mode/config\", \"payload\": \"{\\\"name\\\": \\\"Harmonogram (sezon)\\\", \\\"unique_id\\\": \\\"airpack4_season_mode\\\", \\\"state_topic\\\": \\\"rekuperator/state/season_mode\\\", \\\"command_topic\\\": \\\"rekuperator/set/season_mode\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"options\\\": [\\\"lato\\\", \\\"zima\\\"], \\\"value_template\\\": \\\"{{ {\\\\\\\"0\\\\\\\": \\\\\\\"lato\\\\\\\", \\\\\\\"1\\\\\\\": \\\\\\\"zima\\\\\\\"}.get(value, value) }}\\\", \\\"command_template\\\": \\\"{{ {\\\\\\\"lato\\\\\\\": \\\\\\\"0\\\\\\\", \\\\\\\"zima\\\\\\\": \\\\\\\"1\\\\\\\"}[value] }}\\\"}\"}, {\"topic\": \"homeassistant/select/airpack4_bypass_user_mode/config\", \"payload\": \"{\\\"name\\\": \\\"Bypass – sposób działania\\\", \\\"unique_id\\\": \\\"airpack4_bypass_user_mode\\\", \\\"state_topic\\\": \\\"rekuperator/state/bypass_user_mode\\\", \\\"command_topic\\\": \\\"rekuperator/set/bypass_user_mode\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}, \\\"options\\\": [\\\"tylko przepustnica\\\", \\\"przepustnica + różnicowanie\\\", \\\"przepustnica + stop wywiewu\\\"], \\\"value_template\\\": \\\"{{ {\\\\\\\"1\\\\\\\": \\\\\\\"tylko przepustnica\\\\\\\", \\\\\\\"2\\\\\\\": \\\\\\\"przepustnica + różnicowanie\\\\\\\", \\\\\\\"3\\\\\\\": \\\\\\\"przepustnica + stop wywiewu\\\\\\\"}.get(value, value) }}\\\", \\\"command_template\\\": \\\"{{ {\\\\\\\"tylko przepustnica\\\\\\\": \\\\\\\"1\\\\\\\", \\\\\\\"przepustnica + różnicowanie\\\\\\\": \\\\\\\"2\\\\\\\", \\\\\\\"przepustnica + stop wywiewu\\\\\\\": \\\\\\\"3\\\\\\\"}[value] }}\\\"}\"}, {\"topic\": \"homeassistant/binary_sensor/airpack4_alarm/config\", \"payload\": \"{\\\"name\\\": \\\"Alarm\\\", \\\"unique_id\\\": \\\"airpack4_alarm\\\", \\\"state_topic\\\": \\\"rekuperator/state/alarms\\\", \\\"value_template\\\": \\\"{{ 'ON' if value_json.problem else 'OFF' }}\\\", \\\"device_class\\\": \\\"problem\\\", \\\"json_attributes_topic\\\": \\\"rekuperator/state/alarms\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}}\"}, {\"topic\": \"homeassistant/sensor/airpack4_alarm_codes/config\", \"payload\": \"{\\\"name\\\": \\\"Kody alarmów\\\", \\\"unique_id\\\": \\\"airpack4_alarm_codes\\\", \\\"state_topic\\\": \\\"rekuperator/state/alarms\\\", \\\"value_template\\\": \\\"{{ value_json.codes }}\\\", \\\"icon\\\": \\\"mdi:alert-circle-outline\\\", \\\"json_attributes_topic\\\": \\\"rekuperator/state/alarms\\\", \\\"availability_topic\\\": \\\"rekuperator/status\\\", \\\"has_entity_name\\\": true, \\\"device\\\": {\\\"identifiers\\\": [\\\"airpack4\\\"], \\\"name\\\": \\\"AirPack4\\\", \\\"manufacturer\\\": \\\"Thessla Green\\\", \\\"model\\\": \\\"AirPack4\\\"}}\"}];\nnode.status({ fill: 'green', shape: 'dot', text: MSGS.length + ' entities' });\nreturn [MSGS];",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2110,
+        "y": 340,
+        "wires": [
+            [
+                "d06dca137790b568"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000a9",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET season_mode",
+        "topic": "rekuperator/set/season_mode",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2380,
+        "wires": [
+            [
+                "a8f1c0de000000aa"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000aa",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET season_mode",
+        "func": "var v = Number(msg.payload);\nif (![0, 1].includes(v)) {\n    node.warn('season_mode: invalid value ' + msg.payload + ' (allowed 0,1)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4209,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2380,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000ab",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET airing_coef",
+        "topic": "rekuperator/set/airing_coef",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2420,
+        "wires": [
+            [
+                "a8f1c0de000000ac"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000ac",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET airing_coef",
+        "func": "var v = Number(msg.payload);\nif (!Number.isInteger(v) || v < 100 || v > 150) {\n    node.warn('airing_coef: invalid value ' + msg.payload + ' (allowed 100-150)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4230,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2420,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000ad",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET empty_house_coef",
+        "topic": "rekuperator/set/empty_house_coef",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2460,
+        "wires": [
+            [
+                "a8f1c0de000000ae"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000ae",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET empty_house_coef",
+        "func": "var v = Number(msg.payload);\nif (!Number.isInteger(v) || v < 10 || v > 50) {\n    node.warn('empty_house_coef: invalid value ' + msg.payload + ' (allowed 10-50)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4232,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2460,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000af",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET airing_panel_time",
+        "topic": "rekuperator/set/airing_panel_time",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2500,
+        "wires": [
+            [
+                "a8f1c0de000000b0"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b0",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET airing_panel_time",
+        "func": "var v = Number(msg.payload);\nif (!Number.isInteger(v) || v < 1 || v > 45) {\n    node.warn('airing_panel_time: invalid value ' + msg.payload + ' (allowed 1-45)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4233,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2500,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b1",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET bypass_off",
+        "topic": "rekuperator/set/bypass_off",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2540,
+        "wires": [
+            [
+                "a8f1c0de000000b2"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b2",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET bypass_off",
+        "func": "var v = Number(msg.payload);\nif (![0, 1].includes(v)) {\n    node.warn('bypass_off: invalid value ' + msg.payload + ' (allowed 0,1)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4320,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2540,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b3",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET bypass_user_mode",
+        "topic": "rekuperator/set/bypass_user_mode",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2580,
+        "wires": [
+            [
+                "a8f1c0de000000b4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b4",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET bypass_user_mode",
+        "func": "var v = Number(msg.payload);\nif (![1, 2, 3].includes(v)) {\n    node.warn('bypass_user_mode: invalid value ' + msg.payload + ' (allowed 1,2,3)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4331,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2580,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b5",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET bypass_coef2",
+        "topic": "rekuperator/set/bypass_coef2",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2620,
+        "wires": [
+            [
+                "a8f1c0de000000b6"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b6",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET bypass_coef2",
+        "func": "var v = Number(msg.payload);\nif (!Number.isInteger(v) || v < 10 || v > 151) {\n    node.warn('bypass_coef2: invalid value ' + msg.payload + ' (allowed 10-151)');\n    return null;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // write single holding register\n  unitid: 10,\n  address: 4333,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2620,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b7",
+        "type": "mqtt in",
+        "z": "e804ae1a64827f6f",
+        "name": "MQTT SET tryb_pracy",
+        "topic": "rekuperator/set/tryb_pracy",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 450,
+        "y": 2660,
+        "wires": [
+            [
+                "a8f1c0de000000b8"
+            ]
+        ]
+    },
+    {
+        "id": "a8f1c0de000000b8",
+        "type": "function",
+        "z": "e804ae1a64827f6f",
+        "name": "Prepare SET tryb_pracy",
+        "func": "var v = Number(msg.payload);\nif (![0, 1, 2].includes(v)) {\n    node.warn('tryb_pracy: invalid value ' + msg.payload + ' (allowed 0,1,2)');\n    return null;\n}\nif (v === 2) {\n    // Temporary mode needs intensity + activation flag in one write (4400-4402).\n    // Use the last known temporary intensity, fall back to the current manual one.\n    var rate = Number(flow.get('st_temp_fan_speed')) || Number(flow.get('st_manual_supply_rate')) || 50;\n    rate = Math.min(100, Math.max(10, Math.round(rate)));\n    msg.payload = { type: \"set\", value: [2, rate, 1], fc: 16, unitid: 10, address: 4400, quantity: 3 };\n    return msg;\n}\nmsg.payload = {\n  type: \"set\",\n  value: v,\n  fc: 6,            // 0 = automatic, 1 = manual\n  unitid: 10,\n  address: 4208,\n  quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 2660,
+        "wires": [
+            [
+                "23472604523de7d4"
+            ]
+        ]
+    }
+]

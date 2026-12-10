@@ -20,7 +20,7 @@ Stan na 9 grudnia 2026 (wieczorem uzupełniony o odpowiedzi na pytania i eksport
 | Shelly | Przekaźniki/wejścia przez MQTT; głowice **Shelly BLU TRV** (Bluetooth) przez bramkę BLU | prefiks `shelly/...` |
 | Sieć | UniFi (punkty dostępowe U6+), żaden AP nie pracuje na kanale 1 w 2,4 GHz | — |
 | Rekuperator | **Thessla Green AirPack4**, Modbus TCP przez Elfin EW11; obsługuje go Node-RED (zakładka `Airpack4`), publikuje `rekuperator/state/*` i własne discovery. Jedyna ładna karta w HA. | EW11: `192.168.1.42:5001` |
-| Bramki Shelly BLU | `sterownik-antresola-bluetooth` (.81) i `sterownik-rekuperator-bluetooth` (.225); 4 głowice BLU TRV i czujniki BT | patrz `siec-i-bluetooth.md` |
+| Bramki Shelly BLU | `sterownik-antresola-bluetooth` (.81) i `sterownik-rekuperator-bluetooth` (.60); 4 głowice BLU TRV i czujniki BT | patrz `siec-i-bluetooth.md` |
 | Pozostałe | Synology DS220 (.22, Docker), kamery Reolink (.11–.13), Sonos Symfonisk salon/sypialnia (.30/.31), AirGradient ×4 (.26–.29), liczniki ZAMEL MEW-01 i Shelly Pro EM, Smart Unifon (domofon, .7), Tailscale, ESPHome | pełna lista: `siec-i-bluetooth.md` |
 
 Zasada ogólna: urządzenia rozmawiają przez MQTT, Node-RED subskrybuje i publikuje na brokerze, a HA tylko wyświetla to, co dostaje przez MQTT discovery.

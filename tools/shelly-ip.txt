@@ -1,19 +1,20 @@
-# Urządzenia Shelly. Stan 10.12.2026 (eksport Shelly + Twoje poprawki): 28 urządzeń, wszystkie z MQTT, wszystkie z adresem stałym.
+# Urządzenia Shelly. Stan 10.12.2026 wieczorem (eksport Shelly, Twoje poprawki, DHCP z 23:03): 28 urządzeń, wszystkie z MQTT.
+# Wg DHCP nadal dynamiczne: .37, .84, .103, .165, .173 (oznaczone [DYNAMICZNA]).
 # Lista dla tools/zbierz-shelly.sh:
 #   ./tools/zbierz-shelly.sh -f tools/shelly-ip.txt
 # Tylko bramki BLU (głowice, harmonogramy):
-#   ./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.225
+#   ./tools/zbierz-shelly.sh 192.168.1.81 192.168.1.60
 # Kolumny po IP to tylko komentarz (skrypt bierze pierwszą kolumnę).
 # Format: IP  model  prefiks MQTT (shelly/<prefiks>)  uwagi
 #
 # Bramki BLU (głowice i czujniki BT): najważniejsze dla ogrzewania
 192.168.1.81    BluGwG3     sterownik-antresola-bluetooth        głowice: biuro lewy, biuro prawy, łazienka góra
-192.168.1.225   BluGwG3     sterownik-rekuperator-bluetooth      głowica: łazienka dół
+192.168.1.60    BluGwG3     sterownik-rekuperator-bluetooth      głowica: łazienka dół (do 10.12 pod .225)
 #
 # Oświetlenie
-192.168.1.37    Plus1       oswietlenie-sypialniamala-awaryjne   skaner BT dla HA
+192.168.1.37    Plus1       oswietlenie-sypialniamala-awaryjne   skaner BT dla HA; [DYNAMICZNA], bez nazwy w DHCP
 192.168.1.59    Plus2PM     oswietlenie-kuchnia-led              nazwa urządzenia: oswietlenie-kuchnia-puste
-192.168.1.61    DimmerG3    oswietlenie-sypialnia-lampa          MQTT włączone 10.12; status_ntf wyłączone
+192.168.1.61    DimmerG3    oswietlenie-sypialnia-lampa          BTHome: czujnik-sypialnia, czujnik-sypialniamala; status_ntf wyłączone
 192.168.1.66    Mini1G3     oswietlenie-kuchnia-wiszace          fw 2.0.3
 192.168.1.67    Plus2PM     oswietlenie-kuchnia                  nazwa urządzenia: oswietlenie-kuchnia-szyna
 192.168.1.68    Mini1G3     oswietlenie-schowek-lampy            MQTT włączone 10.12; stary fw 1.1.99-minig3prod1
@@ -21,7 +22,7 @@
 192.168.1.71    PlusI4      akcje-salon-stol                     skrypt „Żaluzje bawialnia” (HTTP do .57 i .58)
 192.168.1.73    Plus2PM     oswietlenie-antresola                skaner BT dla HA
 192.168.1.75    Plus2PM     oswietlenie-sypialniamala-lampa      DHCP poprawione 10.12; stary fw 1.3.3; status_ntf wyłączone
-192.168.1.77    DimmerG3    oswietlenie-salon-szyna              skaner BT dla HA
+192.168.1.77    DimmerG3    oswietlenie-salon-szyna              BTHome: czujnik-bawialnia; skaner BT dla HA
 192.168.1.239   Mini1G3     oswietlenie-przedpokoj-lampa         nazwa urządzenia: oswietlenie-przedpokoj-lampy
 #
 # Żaluzje
@@ -35,10 +36,10 @@
 192.168.1.58    Plus2PM     zaluzje-bawialnia-prawa              adres używany przez skrypt na .71
 #
 # Gniazdka
-192.168.1.84    PlugSG3     gniazdko-rack-gora                   DS220 + HA + RPi4. Po zaniku prądu startuje WYŁĄCZONE (do zmiany na ON)
-192.168.1.103   PlugSG3     gniazdko-antresola-rekuperator
-192.168.1.165   PlugSG3     gniazdko-kotlownia-suszarka          moc suszarki = sygnał „ciepła ściana” dla RC310
-192.168.1.173   PlugSG3     gniazdko-kotlownia-pralka            brak nazwy urządzenia; stary fw 1.2.3-matter22; po zaniku prądu OFF
+192.168.1.84    PlugSG3     gniazdko-rack-gora                   DS220 + HA + RPi4. Po zaniku prądu startuje WYŁĄCZONE (do zmiany na ON); [DYNAMICZNA]
+192.168.1.103   PlugSG3     gniazdko-antresola-rekuperator       [DYNAMICZNA]
+192.168.1.165   PlugSG3     gniazdko-kotlownia-suszarka          moc suszarki = sygnał „ciepła ściana” dla RC310; [DYNAMICZNA]
+192.168.1.173   PlugSG3     gniazdko-kotlownia-pralka            brak nazwy urządzenia; stary fw 1.2.3-matter22; po zaniku prądu OFF; [DYNAMICZNA]
 #
 # Liczniki energii
 192.168.1.74    ProEM       licznik-rozdzielnia-prad_1           kanały: salon, gabinet

@@ -1,0 +1,97 @@
+[
+    {
+        "id": "a1b2c3d4e5f60001",
+        "type": "mqtt in",
+        "z": "c43ebb9f3fb700ba",
+        "name": "All Shelly States",
+        "topic": "shelly/#",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "aef2564a59ab60e2",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 500,
+        "y": 780,
+        "wires": [
+            [
+                "a1b2c3d4e5f60002"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60002",
+        "type": "function",
+        "z": "c43ebb9f3fb700ba",
+        "name": "Update Global Device States (Shelly)",
+        "func": "// Shelly Gen2/Gen3 -> global deviceStates (same structure as Zigbee devices)\n// Topics: shelly/<device>/status/<component>   (Generic status update over MQTT)\n//         shelly/<device>/events/rpc            (RPC status notifications, NotifyStatus)\n// Key: <device>/<type>/<id>, e.g. oswietlenie-sypialniamala-lampa/switch/0\nconst parts = msg.topic.split('/');\nconst device = parts[1];\nif (!device || !device.startsWith(\"oswietlenie-\")) return null;\n\nlet p = msg.payload;\nif (typeof p === 'string') {\n    try { p = JSON.parse(p); } catch (e) { return null; }   // e.g. \".../online\" = true/false\n}\nif (typeof p !== 'object' || p === null) return null;\n\n// collect component statuses, e.g. { \"switch:0\": {...} }\nconst comps = {};\nif (parts[2] === 'status' && parts[3]) {\n    comps[parts[3]] = p;\n} else if (parts[2] === 'events' && parts[3] === 'rpc' && p.method === 'NotifyStatus' && p.params) {\n    for (const [k, v] of Object.entries(p.params)) {\n        if (k !== 'ts' && typeof v === 'object' && v !== null) comps[k] = v;\n    }\n} else {\n    return null;\n}\n\nconst deviceStates = global.get(\"deviceStates\") || {};\nlet changed = false;\nfor (const [comp, data] of Object.entries(comps)) {\n    const m = comp.match(/^(switch|light):(\\d+)$/);      // relays and dimmers only\n    if (!m) continue;\n    const key = `${device}/${m[1]}/${m[2]}`;\n    const prev = deviceStates[key] || {};\n    // merge: NotifyStatus often carries only the changed fields (e.g. power without output)\n    const next = { ...prev, ...data, last_seen: new Date().toLocaleString(\"pl-PL\") };\n    if (typeof data.output === 'boolean') next.state = data.output ? \"ON\" : \"OFF\";\n    deviceStates[key] = next;\n    changed = true;\n}\nif (changed) global.set(\"deviceStates\", deviceStates);\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60003",
+        "type": "inject",
+        "z": "c43ebb9f3fb700ba",
+        "name": "start + co 5 min",
+        "props": [],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "x": 290,
+        "y": 860,
+        "wires": [
+            [
+                "a1b2c3d4e5f60004"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60004",
+        "type": "function",
+        "z": "c43ebb9f3fb700ba",
+        "name": "Shelly status_update",
+        "func": "// Ask Shelly devices to publish their full status (fills deviceStates after a restart)\n// Add every Shelly prefix here.\nconst prefixes = [\n    \"shelly/oswietlenie-sypialniamala-lampa\"\n];\nprefixes.forEach(pfx => node.send({ topic: `${pfx}/command`, payload: \"status_update\" }));\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 860,
+        "wires": [
+            [
+                "a1b2c3d4e5f60005"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60005",
+        "type": "mqtt out",
+        "z": "c43ebb9f3fb700ba",
+        "name": "MQTT → Shelly",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "aef2564a59ab60e2",
+        "x": 720,
+        "y": 860,
+        "wires": []
+    }
+]
